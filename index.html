@@ -266,6 +266,27 @@ header,.list{padding:14px max(calc((100% - 1160px)/2),16px);background:#192a3b;b
 .photo.photo-react{padding:24px;gap:20px}
 .photo .pic.react-card{width:min(28vh,190px);height:min(28vh,190px);border-radius:18px}
 @media(max-width:640px){.room{aspect-ratio:16/9;height:auto;min-height:190px}.react-stage{gap:12px;padding:14px}.react-stage .pic.react-card,.photo .pic.react-card{width:136px;height:136px}.stamp{font-size:15px;padding:8px 14px}.opts button .pic{width:88px;height:88px}.photo .pic.tray-card{width:96px;height:96px}.modes .day:before{height:54px}}
+ /* beginner English glosses */
+ .en{display:block;font-size:13px;font-weight:500;line-height:1.25;color:inherit;opacity:.82;letter-spacing:.01em;overflow-wrap:anywhere}
+ .toks button,.built button{align-content:center;gap:1px}
+ .toks button .en,.built button .en{font-size:12px;max-width:12ch;text-align:center}
+ .opts button .en{font-size:14px;opacity:.85}
+ .opts:not(.sent) button .en{text-align:center}
+ .opts.sent button{gap:2px}
+ .opts.sent button .en{font-style:italic;font-size:14px;text-align:left}
+ .opts button.wrong .en{opacity:.95}
+ .en-line{margin-top:6px;font-size:17px;font-weight:600;line-height:1.35;color:inherit}
+ .answer .en-line{color:#7a3b2a}
+ .ear .en-line{color:var(--gold);font-size:19px}
+ .ans-bar{display:grid;gap:2px;border-left:6px solid var(--gold)}
+ .ans-bar .en-line{margin-top:4px}
+ .prompt .say-en{color:var(--paper);font-weight:800}
+ .prompt .cue{display:block;margin-top:4px;font-size:14px;font-weight:500;color:var(--muted)}
+ .cap-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:10px;max-width:100%}
+ .photo-cap{display:inline-block;max-width:100%;padding:5px 14px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:16px;font-weight:800;line-height:1.25;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.35);overflow-wrap:anywhere}
+ .peek-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+ .peek-btn{min-height:38px;padding:4px 12px;font-size:14px}
+ @media(max-width:640px){.en{font-size:12px}.opts button .en,.opts.sent button .en{font-size:13px}.en-line{font-size:15px}.ear .en-line{font-size:17px}.photo-cap{font-size:14px;padding:4px 12px}.toks button,.built button{min-width:56px;padding:6px 8px}.toks button .en,.built button .en{font-size:11px;max-width:10ch}.peek-btn{font-size:13px;min-height:36px}}
 </style>
 <link rel="icon" type="image/png" href="icon.png">
 </head>
@@ -404,7 +425,7 @@ const qPy=(n,mw)=>n===1?yi(mw):n===2?'liǎng':num(n).py;
 const qHz=n=>n===2?'两':num(n).hz;
 
 /* ================= settings, progress, weak-spot weights ================= */
-const O={hz:true,eng:true,slow:false,deck:'all'};
+const O={hz:true,eng:true,slow:false,deck:'all',peek:false};
 let PROG={stars:[0,0,0],pets:0,dojo:{},album:0,plays:0,seen:{}};
 const WEAK={
  liu:['六 liù (6)','六'],jiajian:['加 jiā vs 减 jiǎn','加减'],ling:['零 líng (0)','零'],liang:['两杯 liǎng bēi (two cups)','两杯'],
@@ -463,7 +484,7 @@ let SCREEN='hub';
 const hzSpan=t=>`<span class="hz">${esc(t)}</span>`;
 function topbar(title,hz,right=''){
  return `<div class="lanterns"></div><header><div><button class="ghost" data-act="hub" style="min-height:40px;padding:4px 12px;margin-right:8px">← Arcade</button><span class="ttl">${title}</span> ${hzSpan(hz)}</div>${right}
- <div class="tools"><button data-act="hz" aria-pressed="${O.hz}">汉字 ${O.hz?'shown':'hidden'}</button><button data-act="eng" aria-pressed="${!O.eng}">Immersion ${O.eng?'off':'on'}</button><button data-act="slow" aria-pressed="${O.slow}">Slow voice</button></div></header>`;
+ <div class="tools"><button data-act="hz" aria-pressed="${O.hz}">汉字 ${O.hz?'shown':'hidden'}</button><button data-act="eng" aria-pressed="${O.eng}" title="Show English translations (turn off for Chinese-only immersion)">English ${O.eng?'on':'off'}</button><button data-act="slow" aria-pressed="${O.slow}">Slow voice</button></div></header>`;
 }
 function openOv(html){$('#ovc').innerHTML=html;$('#ov').hidden=false;const f=$('#ovc button');if(f)f.focus()}
 function closeOv(){$('#ov').hidden=true;if(S&&!S.over)S.paused=false}
@@ -501,7 +522,7 @@ function renderHub(){
  <section class="hero"><div class="hero-in"><div>
   <p class="big hz" lang="zh">夜市</p><h1>Mandarin Arcade</h1>
   <p>Order breakfast, meet the pets or practice by ear. Words you miss come back more often.</p>
-  <p style="display:flex;flex-wrap:wrap;gap:8px">${appBtn}<button class="ghost" data-act="hz" aria-pressed="${O.hz}">汉字 ${O.hz?'shown':'hidden'}</button><button class="ghost" data-act="eng" aria-pressed="${!O.eng}">Immersion ${O.eng?'off':'on'}</button><button class="ghost" data-act="slow" aria-pressed="${O.slow}">Slow voice</button></p>
+  <p style="display:flex;flex-wrap:wrap;gap:8px">${appBtn}<button class="ghost" data-act="hz" aria-pressed="${O.hz}">汉字 ${O.hz?'shown':'hidden'}</button><button class="ghost" data-act="eng" aria-pressed="${O.eng}" title="Show English translations (turn off for Chinese-only immersion)">English ${O.eng?'on':'off'}</button><button class="ghost" data-act="slow" aria-pressed="${O.slow}">Slow voice</button></p>
  </div></div></section>
  <section class="games">${GAMES.map(g=>`<button class="game" data-act="open" data-v="${g.id}"><span class="pics" aria-hidden="true"></span><b>${g.name}</b><span class="hz">${g.hz} · ${g.py}</span><span>${g.txt}</span><span class="st">${gameStat(g.id)}</span></button>`).join('')}</section>
  <section class="lower">
@@ -773,8 +794,18 @@ function endDay(win,why){
 
 /* ================= PET CORNER ================= */
 let P=null;
-const TK={wo:['我','wǒ'],xihuan:['喜欢','xǐhuan'],bxh:['不喜欢','bù xǐhuan'],shi:['是','shì'],zhe:['这','zhè'],na:['那','nà'],zhi:['只','zhī'],ge:['个','gè'],hen:['很','hěn'],henduo:['很多','hěnduō'],keai:['可爱','kě\'ài']};
-const tok=id=>TK[id]||[W[id].hz,W[id].py];
+const TK={wo:['我','wǒ','I / me'],xihuan:['喜欢','xǐhuan','like'],bxh:['不喜欢','bù xǐhuan',"don't like"],shi:['是','shì','am / is'],zhe:['这','zhè','this'],na:['那','nà','that'],zhi:['只','zhī','MW (pet)'],ge:['个','gè','MW (general)'],hen:['很','hěn','very / really'],henduo:['很多','hěnduō','many'],keai:['可爱','kě\'ài','cute']};
+const tok=id=>TK[id]||[W[id].hz,W[id].py,W[id].en];
+const enTok=t=>O.eng?`<span class="en">${esc(tok(t)[2])}</span>`:'';
+/* natural English for things you can like: countable pets pluralize, the rest stay as-is */
+const likeEn=x=>({mao:'cats',gou:'dogs'}[x]||W[x].en);
+const petName=a=>a==='mao'?'cat':'dog';
+function petEn(q){
+ if(q.kind==='cute')return `${q.pos==='near'?'This':'That'} ${petName(q.a)} is very cute.`;
+ if(q.kind==='many')return `Many ${petName(q.a)}s.`;
+ if(q.kind==='like')return `I ${q.up?'like':"don't like"} ${likeEn(q.x)}.`;
+ return `I really like ${petName(q.x)}s.`;
+}
 const LIKES=['mao','gou','qishui','kekoukele','sudashui','qipaoshui','bingqilin','chaogu','rinei'];
 const SIB={qishui:['qipaoshui','sudashui'],qipaoshui:['qishui','sudashui'],sudashui:['qishui','qipaoshui'],chaogu:['rinei'],rinei:['chaogu'],mao:['gou'],gou:['mao'],kekoukele:['qishui'],bingqilin:['kekoukele']};
 const sentPy=ids=>cap(ids.map(i=>tok(i)[1]).join(' '))+'.';
@@ -814,7 +845,7 @@ function petScene(){
   inner=`${sceneArt(`pet-many-${pets}`)}<div class="scene-badges"><span class="scene-pill pill-many">${O.eng?'SO MANY':'×14'}</span></div>`;
  }else if(q.kind==='like'){
   const lbl=O.eng?(q.up?'✓ LIKE':'✕ DON\'T LIKE'):(q.up?'✓ ♥':'✕');
-  inner=`<div class="react-stage">${picHtml(q.x,'react-card')}<span class="stamp ${q.up?'stamp-like':'stamp-dislike'}">${lbl}</span></div>`;
+  inner=`<div class="react-stage"><span class="cap-wrap">${picHtml(q.x,'react-card')}${O.eng?`<span class="photo-cap">${esc(W[q.x].en)}</span>`:''}</span><span class="stamp ${q.up?'stamp-like':'stamp-dislike'}">${lbl}</span></div>`;
  }else{
   const pet=q.x==='mao'?'cat':'dog';
   inner=`${sceneArt(`pet-really-${pet}`)}<div class="scene-badges"><span class="scene-pill pill-really">${O.eng?'♥♥ REALLY LIKE':'♥♥'}</span></div>`;
@@ -825,10 +856,11 @@ function petScene(){
 }
 function petPrompt(q){
  if(!O.eng)return 'Build the sentence for this scene.';
- if(q.kind==='cute')return q.pos==='near'?'Describe the pet right next to the visitor (this one is very cute).':'Describe the pet far across the room (that one is very cute).';
- if(q.kind==='many')return 'Describe what fills the room (so many!).';
- if(q.kind==='like')return q.up?"Say that you like what's shown. Start with 我.":"Say that you don't like what's shown. Start with 我.";
- return 'Say that you REALLY like this pet (use 很 before 喜欢).';
+ const s=`Say: <q class="say-en">${esc(petEn(q))}</q>`,cue=t=>` <small class="cue">${t}</small>`;
+ if(q.kind==='cute')return s+cue(q.pos==='near'?'Near → 这只 zhè zhī (this one). Pets take the measure word 只.':'Far → 那只 nà zhī (that one). Pets take the measure word 只.');
+ if(q.kind==='many')return s+cue('"Many" is one word: 很多 hěnduō, then the animal.');
+ if(q.kind==='like')return s+cue(q.up?'Start with 我 wǒ (I), then 喜欢 xǐhuan (like).':'Start with 我 wǒ (I), then 不喜欢 bù xǐhuan (don\'t like).');
+ return s+cue('Put 很 hěn before 喜欢: 我很喜欢… (no 很多).');
 }
 function renderPets(){
  if(!P)return '';
@@ -837,10 +869,10 @@ function renderPets(){
  const right=`<div class="score"><span>Visitor <b>${Math.min(P.i+1,P.total)}</b>/${P.total}</span><span>First try <b>${P.first}</b></span></div>`;
  return topbar('Pet Corner','宠物角',right)+`<main><div class="scene">${petScene()}<div class="panel">
  <p class="prompt">${petPrompt(q)}</p>
- <div class="built" aria-live="polite">${P.built.length?P.built.map((t,i)=>`<button data-act="untok" data-v="${i}" ${ok?'disabled':''}><span class="py">${tok(t)[1]}</span>${hzSpan(tok(t)[0])}</button>`).join(''):'<span class="ph">Tap the words below in order…</span>'}</div>
- ${ok?'':`<div class="toks">${q.toks.map(t=>`<button data-act="tok" data-v="${t}"><span class="py">${tok(t)[1]}</span>${hzSpan(tok(t)[0])}</button>`).join('')}</div>`}
+ <div class="built" aria-live="polite">${P.built.length?P.built.map((t,i)=>`<button data-act="untok" data-v="${i}" ${ok?'disabled':''}><span class="py">${tok(t)[1]}</span>${hzSpan(tok(t)[0])}${enTok(t)}</button>`).join(''):'<span class="ph">Tap the words below in order…</span>'}</div>
+ ${ok?'':`<div class="toks">${q.toks.map(t=>`<button data-act="tok" data-v="${t}"><span class="py">${tok(t)[1]}</span>${hzSpan(tok(t)[0])}${enTok(t)}</button>`).join('')}</div>`}
  ${P.tip?`<p class="tip">${P.tip}</p>`:''}
- ${ok?`<div class="answer"><span class="py">${sentPy(q.ans[0])}</span>${hzSpan(sentHz(q.ans[0]))}<div class="btns" style="margin-top:8px"><button data-act="phear">▶ Hear it</button><button class="gold" data-act="pnext">${P.i+1>=P.total?'See results':'Next visitor'}</button></div></div>`
+ ${ok?`<div class="answer"><span class="py">${sentPy(q.ans[0])}</span>${hzSpan(sentHz(q.ans[0]))}${O.eng?`<div class="en-line">${esc(petEn(q))}</div>`:''}<div class="btns" style="margin-top:8px"><button data-act="phear">▶ Hear it</button><button class="gold" data-act="pnext">${P.i+1>=P.total?'See results':'Next visitor'}</button></div></div>`
   :`<div class="btns" style="margin-top:0"><button class="gold" data-act="psay" ${P.built.length?'':'disabled'}>Say it</button><button class="ghost" data-act="pclear">Clear</button></div>`}
  </div></div></main>`;
 }
@@ -869,9 +901,9 @@ function petsAct(a,v){
   say(sentHz(P.built));
   const r=petCheck();P.tries++;
   if(r.ok){P.done=true;P.effect='love';P.tip=P.tries===1?null:null;if(P.tries===1){P.first++;P.q.keys.forEach(hit)}
-   P.log.push({ids:P.q.ans[0],first:P.tries===1})}
+   P.log.push({ids:P.q.ans[0],en:petEn(P.q),first:P.tries===1})}
   else{P.effect=r.effect||null;P.tip=O.eng?r.tip:`→ ${sentPy(P.q.ans[0])}`.replace(/\.$/,'');miss(r.key,P.tries===1?2:1);
-   if(P.tries>=2){P.done=true;P.log.push({ids:P.q.ans[0],first:false})}else P.built=[]}
+   if(P.tries>=2){P.done=true;P.log.push({ids:P.q.ans[0],en:petEn(P.q),first:false})}else P.built=[]}
   render();return}
  if(a==='pnext'){P.i++;if(P.i>=P.total){endPets();return}nextPet();render();return}
 }
@@ -880,7 +912,7 @@ function endPets(){
  const stars=P.first>=7?3:P.first>=5?2:P.first>=3?1:0;
  openOv(`<h2>${P.first>=6?'The pets love you!':'Corner closed for today'}</h2><div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
  <p><b>${P.first}/${P.total}</b> right on the first try.</p><h3>Today's sentences</h3>
- ${wordRows(P.log.map(l=>({py:(l.first?'✓ ':'↻ ')+sentPy(l.ids),hz:sentHz(l.ids),en:''})))}
+ ${wordRows(P.log.map(l=>({py:(l.first?'✓ ':'↻ ')+sentPy(l.ids),hz:sentHz(l.ids),en:l.en})))}
  <div class="btns"><button class="gold" data-act="petsagain">Play again</button><button data-act="hub">Arcade</button></div>`);
 }
 
@@ -1019,7 +1051,8 @@ function sentenceQ(sentMode){
  const t=pickW(choices);
  if(t==='order'){
   const d=pickW(['shui','pijiu','qishui','kele','naicha','lvcha'].map(x=>[x,1+(WT[x]||1)])),q=pickW([[1,1],[2,2+w('liang')/2],[3,1.5]]);
-  const mk=(n,item,yao)=>({py:`Qǐng gěi wǒ ${yao?'yào ':''}${n===1?'yì':n===2?'liǎng':'sān'} bēi ${W[item].py}.`,hz:`请给我${yao?'要':''}${n===1?'一':n===2?'两':'三'}杯${W[item].hz}。`});
+  const mk=(n,item,yao)=>({py:`Qǐng gěi wǒ ${yao?'yào ':''}${n===1?'yì':n===2?'liǎng':'sān'} bēi ${W[item].py}.`,hz:`请给我${yao?'要':''}${n===1?'一':n===2?'两':'三'}杯${W[item].hz}。`,
+   en:`Please give me ${yao?'[want] ':''}${n===1?'a cup':n===2?'two cups':'three cups'} of ${W[item].en}.${yao?' (extra 要)':''}`});
   const right=mk(q,d,false),sib=confusers(d,1,['shui','pijiu','qishui','kele','naicha','lvcha'])[0]||confusers(d,1)[0];
   const opts=[right,mk(q===2?3:2,d,false),mk(q,sib,false),mk(q,d,true)];
   const keys=[q===2?'liang':d,'qingyao'];
@@ -1027,19 +1060,21 @@ function sentenceQ(sentMode){
  }
  if(t==='pet'){
   const a=pick(['mao','gou']),far=Math.random()<.5;
-  const mk=(d,duo)=>({py:`${d?'Zhè':'Nà'} zhī ${W[a].py} ${duo?'hěnduō':'hěn'} kě'ài.`,hz:`${d?'这':'那'}只${W[a].hz}${duo?'很多':'很'}可爱。`});
+  const mk=(d,duo)=>({py:`${d?'Zhè':'Nà'} zhī ${W[a].py} ${duo?'hěnduō':'hěn'} kě'ài.`,hz:`${d?'这':'那'}只${W[a].hz}${duo?'很多':'很'}可爱。`,
+   en:duo?`${d?'This':'That'} ${petName(a)} is [many] cute. (很多 = many)`:`${d?'This':'That'} ${petName(a)} is very cute.`});
   const right=mk(!far,false);
   return{kind:'sent',stype:'pet',a,far,right,opts:shuffle([right,mk(far,false),mk(!far,true)]),keys:[far?'nazhi':'zhezhi','hen']};
  }
  const likePool=sentMode==='drinks'?['qishui','kekoukele','sudashui','qipaoshui','bingqilin']:LIKES;
  const x=pick(likePool),up=Math.random()<.5;
- const mk=(u,shi)=>({py:`Wǒ ${shi?'shì ':''}${u?'':'bù '}xǐhuan ${W[x].py}.`,hz:`我${shi?'是':''}${u?'':'不'}喜欢${W[x].hz}。`});
+ const mk=(u,shi)=>({py:`Wǒ ${shi?'shì ':''}${u?'':'bù '}xǐhuan ${W[x].py}.`,hz:`我${shi?'是':''}${u?'':'不'}喜欢${W[x].hz}。`,
+  en:shi?`I [am] ${u?'like':"don't like"} ${likeEn(x)}. (extra 是)`:`I ${u?'like':"don't like"} ${likeEn(x)}.`});
  const right=mk(up,false);
  return{kind:'sent',stype:'like',x,up,right,opts:shuffle([right,mk(!up,false),mk(up,true)]),keys:['xihuan',x]};
 }
 function albumSentScene(q){
  if(q.stype==='order'){
-  const badge=O.eng?`ORDER ×${q.qty}`:`×${q.qty}`;
+  const badge=O.eng?`ORDER · ${q.qty} ${q.qty===1?'cup':'cups'} of ${esc(W[q.d].en)}`:`×${q.qty}`;
   return `<div class="photo photo-tray"><div class="scene-badges"><span class="scene-pill pill-order">${badge}</span></div><div class="tray-items">${Array.from({length:q.qty},()=>picHtml(q.d,'tray-card')).join('')}</div><div class="tray-bar" aria-hidden="true"></div></div>`;
  }
  if(q.stype==='pet'){
@@ -1048,7 +1083,7 @@ function albumSentScene(q){
   return `<div class="photo photo-scene">${sceneArt(`pet-${q.far?'far':'near'}-${pet}`)}<div class="scene-badges"><span class="scene-pill ${q.far?'pill-far':'pill-near'}">${badge}</span></div></div>`;
  }
  const lbl=O.eng?(q.up?'✓ LIKE':'✕ DON\'T LIKE'):(q.up?'✓ ♥':'✕');
- return `<div class="photo photo-react">${picHtml(q.x,'react-card')}<span class="stamp ${q.up?'stamp-like':'stamp-dislike'}">${lbl}</span></div>`;
+ return `<div class="photo photo-react"><span class="cap-wrap">${picHtml(q.x,'react-card')}${O.eng?`<span class="photo-cap">${esc(W[q.x].en)}</span>`:''}</span><span class="stamp ${q.up?'stamp-like':'stamp-dislike'}">${lbl}</span></div>`;
 }
 function albumSentPrompt(q){
  if(!O.eng)return 'Choose the matching sentence.';
@@ -1059,7 +1094,7 @@ function albumSentPrompt(q){
 function newAlbum(deckId){
  const dk=getDeck(deckId);
  O.deck=dk.id;save();
- A={deck:dk.id,i:0,n:10,score:0,streak:0,best:0,q:null,done:false,picked:[],used:new Set(),log:[],over:false};
+ A={deck:dk.id,i:0,n:10,score:0,streak:0,best:0,q:null,done:false,peek:false,picked:[],used:new Set(),log:[],over:false};
  nextAlbum();SCREEN='album';render();
 }
 function nextAlbum(){
@@ -1074,7 +1109,7 @@ function nextAlbum(){
   A.used.add(id);
   q={kind:t,id,opts:shuffle([id,...confusers(id,3,dk.ids)]),keys:[id]};
  }
- A.q=q;A.done=false;A.picked=[];A.tries=0;
+ A.q=q;A.done=false;A.picked=[];A.tries=0;A.peek=false;
  if(t==='hear')setTimeout(()=>say(W[q.id].hz),300);
 }
 function renderAlbum(){
@@ -1084,40 +1119,57 @@ function renderAlbum(){
  const mastered=dk.ids.filter(id=>(PROG.seen[id]||0)>0).length;
  const deckBar=`<div class="deckbar"><div class="deck-meta"><span>Deck: <b>${dk.name}</b> (${dk.ids.length} cards)</span><span><b>${mastered}/${dk.ids.length}</b> mastered</span></div>${DECKS.map(d=>`<button class="deckbtn" data-act="adeck" data-v="${d.id}" aria-pressed="${d.id===dk.id}">${d.name} (${d.ids.length})</button>`).join('')}</div>`;
  const right=`<div class="score"><span>Card <b>${A.i+1}</b>/${A.n}</span><span>Score <b>${A.score}</b></span><span>Streak <b>${A.streak}</b></span></div>`;
- let body='';
+ // English on choices: after the card ends, on peek / study mode, or on a choice you already tried
+ const showEn=k=>O.eng&&(A.done||A.peek||O.peek||A.picked.includes(k));
+ const enSpan=t=>`<span class="en">${esc(t)}</span>`;
+ const cls=(isRight,k)=>A.done&&isRight?'right':A.picked.includes(k)?'wrong':'';
+ const peekBtn=lbl=>!A.done&&!A.peek&&(q.kind==='hear'?hasVoice():(O.eng&&!O.peek))?`<button class="ghost peek-btn" data-act="apeek">💡 ${lbl}</button>`:'';
+ const studyBtn=O.eng&&q.kind!=='hear'?`<button class="ghost peek-btn" data-act="astudy" aria-pressed="${!!O.peek}" title="Keep English visible on every choice while you learn a deck">Show EN on choices: ${O.peek?'on':'off'}</button>`:'';
+ const peekBar=btn=>btn||studyBtn?`<div class="peek-bar">${btn}${studyBtn}</div>`:'';
+ let body='',answer='';
  if(q.kind==='see'){
-  body=`<div class="photo">${picHtml(q.id)}</div><p class="prompt">What is this?</p>
-  <div class="opts">${q.opts.map(o=>`<button data-act="aans" data-v="${o}" class="${A.done&&o===q.id?'right':A.picked.includes(o)?'wrong':''}" ${A.done?'disabled':''}><span class="py">${W[o].py}</span>${hzSpan(W[o].hz)}</button>`).join('')}</div>`;
+  body=`<div class="photo"><span class="cap-wrap">${picHtml(q.id)}${O.eng?`<span class="photo-cap">${esc(W[q.id].en)}</span>`:''}</span></div><p class="prompt">What is this?${O.eng?` <small class="cue">Pick the Chinese word for “${esc(W[q.id].en)}”.</small>`:''}</p>
+  ${peekBar(peekBtn('Peek English'))}
+  <div class="opts">${q.opts.map(o=>`<button data-act="aans" data-v="${o}" class="${cls(o===q.id,o)}" ${A.done?'disabled':''}><span class="py">${W[o].py}</span>${hzSpan(W[o].hz)}${showEn(o)?enSpan(W[o].en):''}</button>`).join('')}</div>`;
  }else if(q.kind==='hear'){
-  body=`<div class="ear"><button class="play" data-act="ahear">▶ Listen</button>${A.done||!hasVoice()?`<div class="shown">${W[q.id].py}</div>${hzSpan(W[q.id].hz)}`:''}</div><p class="prompt">Tap the picture you heard.</p>
-  <div class="opts">${q.opts.map(o=>`<button data-act="aans" data-v="${o}" aria-label="picture ${A.done?W[o].py:''}" class="${A.done&&o===q.id?'right':A.picked.includes(o)?'wrong':''}" ${A.done?'disabled':''}>${picHtml(o)}${A.done?`<span class="py">${W[o].py}</span>`:''}</button>`).join('')}</div>`;
+  const reveal=A.done||!hasVoice()||A.peek;
+  body=`<div class="ear"><button class="play" data-act="ahear">▶ Listen</button>${reveal?`<div class="shown">${W[q.id].py}</div>${hzSpan(W[q.id].hz)}`:''}${A.done&&O.eng?`<div class="en-line">${esc(W[q.id].en)}</div>`:''}${A.peek&&!A.done?'<small class="cue">Pinyin peeked: now match it to a picture.</small>':''}</div><p class="prompt">Tap the picture you heard.</p>
+  ${peekBar(peekBtn('Peek pinyin'))}
+  <div class="opts">${q.opts.map(o=>{const sh=A.done||A.picked.includes(o);return `<button data-act="aans" data-v="${o}" aria-label="picture${O.eng?' '+esc(W[o].en):''}${sh?' '+esc(W[o].py):''}" class="${cls(o===q.id,o)}" ${A.done?'disabled':''}>${picHtml(o)}${sh?`<span class="py">${W[o].py}</span>${hzSpan(W[o].hz)}`:''}${O.eng?enSpan(W[o].en):''}</button>`}).join('')}</div>`;
  }else{
   body=`${albumSentScene(q)}<p class="prompt">${albumSentPrompt(q)}</p>
-  <div class="opts sent">${q.opts.map((o,i)=>`<button data-act="aans" data-v="${i}" class="${A.done&&o===q.right?'right':A.picked.includes(String(i))?'wrong':''}" ${A.done?'disabled':''}><span class="py">${o.py}</span>${hzSpan(o.hz)}</button>`).join('')}</div>`;
+  ${peekBar(peekBtn('Peek English'))}
+  <div class="opts sent">${q.opts.map((o,i)=>`<button data-act="aans" data-v="${i}" class="${cls(o===q.right,String(i))}" ${A.done?'disabled':''}><span class="py">${o.py}</span>${hzSpan(o.hz)}${showEn(String(i))?enSpan(o.en):''}</button>`).join('')}</div>`;
  }
- const en=A.done&&O.eng&&q.kind!=='sent'?` <small style="color:var(--muted)">(${W[q.id].en})</small>`:'';
- return topbar('Picture Words','看图说话',right)+`<main style="display:grid;gap:14px;max-width:900px">${deckBar}${body}
- ${A.done?`<div class="btns" style="margin-top:0"><button data-act="ahear">▶ Hear it</button><button class="gold" data-act="anext">${A.i+1>=A.n?'See results':'Next card'}</button>${en}</div>`:''}</main>`;
+ if(A.done&&O.eng){
+  const r=q.kind==='sent'?q.right:W[q.id];
+  answer=`<div class="answer ans-bar"><span class="py">${r.py}</span>${hzSpan(r.hz)}<div class="en-line">${esc(r.en)}</div></div>`;
+ }
+ return topbar('Picture Words','看图说话',right)+`<main style="display:grid;gap:14px;max-width:900px">${deckBar}${body}${answer}
+ ${A.done?`<div class="btns" style="margin-top:0"><button data-act="ahear">▶ Hear it</button><button class="gold" data-act="anext">${A.i+1>=A.n?'See results':'Next card'}</button></div>`:''}</main>`;
 }
 function albumAct(a,v){
  if(!A)return;
  if(a==='adeck'){newAlbum(v);return}
  const q=A.q,word=()=>q.kind==='sent'?q.right.hz:W[q.id].hz;
+ const enOf=()=>q.kind==='sent'?q.right.en:W[q.id].en;
  if(a==='ahear'){say(word());return}
+ if(a==='apeek'&&!A.done){A.peek=true;render();return}
+ if(a==='astudy'){O.peek=!O.peek;save();render();return}
  if(a==='aans'&&!A.done){
   A.tries++;
   const ok=q.kind==='sent'?q.opts[+v]===q.right:v===q.id;
   if(ok){A.done=true;if(A.tries===1){A.score++;A.streak++;A.best=Math.max(A.best,A.streak);q.keys.forEach(hit);if(q.kind!=='sent'){PROG.seen[q.id]=(PROG.seen[q.id]||0)+1;save()}}else A.streak=0;
-   A.log.push({py:q.kind==='sent'?q.right.py:W[q.id].py,hz:word(),pic:q.kind==='sent'?undefined:picHtml(q.id),first:A.tries===1});say(word())}
+   A.log.push({py:q.kind==='sent'?q.right.py:W[q.id].py,hz:word(),pic:q.kind==='sent'?undefined:picHtml(q.id),en:enOf(),first:A.tries===1});say(word())}
   else{A.picked.push(String(v));A.streak=0;q.keys.forEach(k=>miss(k,A.tries===1?2:1));
-   if(q.kind==='see')say(W[v].hz);if(A.tries>=2){A.done=true;A.log.push({py:q.kind==='sent'?q.right.py:W[q.id].py,hz:word(),first:false});say(word())}}
+   if(q.kind==='see')say(W[v].hz);if(A.tries>=2){A.done=true;A.log.push({py:q.kind==='sent'?q.right.py:W[q.id].py,hz:word(),en:enOf(),first:false});say(word())}}
   render();return}
  if(a==='anext'){A.i++;if(A.i>=A.n){endAlbum();return}nextAlbum();render();return}
 }
 function endAlbum(){
  A.over=true;if(A.score>PROG.album)PROG.album=A.score;PROG.plays++;save();
  openOv(`<h2>${A.score>=8?'Sharp eyes, sharp ears!':'Album closed'}</h2><p><b>${A.score}/${A.n}</b> first try · best streak ${A.best}.</p>
- <h3>Cards this round</h3>${wordRows(A.log.map(l=>({py:(l.first?'✓ ':'↻ ')+l.py,hz:l.hz,en:''})))}
+ <h3>Cards this round</h3>${wordRows(A.log.map(l=>({py:(l.first?'✓ ':'↻ ')+l.py,hz:l.hz,en:l.en})))}
  <div class="btns"><button class="gold" data-act="aagain">Play again</button><button data-act="hub">Arcade</button></div>`);
 }
 
