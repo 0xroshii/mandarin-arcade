@@ -1,0 +1,16 @@
+{
+  "name": "Mandarin Arcade",
+  "short_name": "Mandarin Arcade",
+  "description": "Beginner Mandarin browser arcade with four mini-games - Night Market ordering, Pet Corner measure words, Number Dojo listening arithmetic, and Picture Words.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101b2a",
+  "theme_color": "#101b2a",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}
