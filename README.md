@@ -5,19 +5,23 @@
 Beginner Mandarin browser arcade with four mini-games - Night Market ordering, Pet Corner measure words, Number Dojo listening arithmetic, and Picture Words.
 
 ## Highlights
-- Night Market: order drinks with 我要 / 请给我, handle prices to 100, 两 vs 二, and measure words
-- Pet Corner: picture-only practice for 这只 / 那只, 很可爱 vs 很多, and 喜欢
-- Number Dojo: listening-only spoken arithmetic and tricky sound pairs (liu/jiu, jia/jian, bei/bai)
-- Picture Words: visual vocabulary and whole-sentence drills with browser zh-CN speech synthesis
+- **Night Market:** order drinks and food with 我要 / 请给我, handle prices to 100, 两 vs 二, and measure words
+- **Pet Corner:** illustrated scenes with clear near/far and reaction cues for 这只 / 那只, 很可爱 vs 很多, and 喜欢 / 很喜欢 / 不喜欢
+- **Number Dojo:** listening-only spoken arithmetic and tricky sound pairs (liù/jiǔ, jiā/jiǎn, bēi/bǎi)
+- **Picture Words (75 illustrated cards + HSK 1 decks):** selectable decks covering Starter Notes, Drinks & Food, Transport, HSK 1 People, HSK 1 Things, HSK 1 Places & Weather, and HSK 1 Actions, plus illustrated sentence matching and browser `zh-CN` speech synthesis
 
-## Run Locally
-Single self-contained HTML browser game — no build step or backend required.
+## Run Locally & Offline Build
+No build step or backend required — serve the repo root locally:
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Then open `http://localhost:8080` in your browser (or open `index.html` directly).
+To bundle all 83 WebP illustrations inline into a single offline `.html` file:
+
+```bash
+python3 scripts/build_offline.py --strict --output mandarin-arcade-offline.html
+```
 
 ## License
 [MIT License](LICENSE)

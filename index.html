@@ -221,11 +221,51 @@ header,.list{padding:14px max(calc((100% - 1160px)/2),16px);background:#192a3b;b
 @media(max-width:990px){.games{grid-template-columns:repeat(2,1fr)}.game .pics{height:165px}.lower{grid-template-columns:1fr}.hero-in{background-position:center,70% center}.hero-in>div{max-width:46%}.hero h1{font-size:42px}.hero p{font-size:15px}}
 @media(max-width:640px){.hero-in{display:block;background:linear-gradient(0deg,#0b1422 44%,transparent 78%),var(--market) 81% top/auto 58% no-repeat;padding:146px 16px 15px}.hero-in>div{max-width:none}.hero h1{font-size:37px;margin:0 0 6px}.hero .big{display:none}.hero p:last-child{margin-top:12px;gap:5px!important}.hero button,.tools button{font-size:13px;padding:6px 9px}.games{gap:10px;padding:14px 10px}.game{padding:0 10px 12px}.game .pics{margin:0 -10px 6px;height:28vw}.game b{font-size:19px}.game .hz{font-size:13px}.game span,.game .st{font-size:13px}.game .st{padding-top:6px}.game .st:after{display:none}.weak{grid-template-columns:1fr}.lower{padding-inline:10px}.days .day:before{height:100px}.days,.street{gap:12px}.stall{padding:10px}.stall .art{width:145px}.stage .art{max-width:135px}.ttl{font-size:20px}header,.list{padding:9px 12px}.stat b{font-size:19px}.stage{padding:10px}.bubble .py{font-size:19px}main{padding:12px}.scene{gap:12px}.say{padding:8px 12px}.acts{grid-template-columns:repeat(auto-fit,minmax(min(100%,157px),1fr))}}
 
-.room{background:linear-gradient(0deg,#613b2a55,transparent 40%),repeating-linear-gradient(90deg,transparent 0 48px,#10172922 49px 51px),linear-gradient(#2d4753 0 54%,#c88851 54% 56%,#80503b 56%);isolation:isolate}.room .win{box-shadow:0 0 35px #ffc96522}.room .shelf{box-shadow:0 5px 0 #331e1a55;background:#b2764d}.room .peticon{height:1em;width:1em;filter:drop-shadow(0 4px 3px #170e1d47)}.room .center .pic>.peticon{width:100%;height:100%}.room .visitor{font-size:min(9vh,64px);bottom:3%;right:3%}.room .thought{margin-bottom:0}.room .spot.far{right:19%;top:17%}.room .spot.near{bottom:5%}.room .crowd{padding-right:12%;align-content:center}.room .crowd span{line-height:1}.room .center{left:42%}.spot .hand{top:-.65em;z-index:1}
 .modes .day:before{display:block;content:"";height:84px;background:linear-gradient(90deg,#1423330a,#14233333),var(--dojo) center/cover;border-radius:7px;margin-bottom:10px}.modes .day:nth-child(2):before{background-position:50% 10%}.modes .day:nth-child(3):before{background-position:50% 95%}.modes .day:nth-child(4):before{background-position:50% 70%}.modes .day span:last-child{color:var(--gold)}.modes .day span:empty{display:none}
-@media(max-width:640px){.room{height:min(40svh,300px)}.room .spot.near{font-size:29vw}.room .spot.far{font-size:13vw}.room .visitor{font-size:12vw}.room .crowd{font-size:13vw}.room .center .pic{width:26vw;height:26vw}.room .center .face{font-size:12vw}.modes .day:before{height:54px}}
-
-
+/* illustrated cards, pet corner & picture words */
+.pic{border-radius:12px;overflow:hidden;background:#162535}
+.card-art{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit;border:1.5px solid rgba(255,243,223,.22);box-shadow:0 3px 10px rgba(0,0,0,.32)}
+.li .pic{width:34px;height:34px;border-radius:9px}
+.li .card-art{border-color:rgba(43,20,14,.18);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.tag .pic{width:32px;height:32px;border-radius:8px}
+.say .pic{width:52px;height:52px;border-radius:10px;margin-bottom:4px}
+.chip .pic{width:40px;height:40px;border-radius:9px;margin-bottom:2px}
+.words .pic{width:44px;height:44px;border-radius:10px}
+.opts button .pic{width:108px;height:108px;border-radius:14px}
+.room{position:relative;width:100%;aspect-ratio:16/9;height:auto;min-height:220px;max-height:420px;border-radius:16px;overflow:hidden;border:2px solid var(--line);background:radial-gradient(circle at 50% 40%,#243a4f,#132030);box-shadow:0 10px 28px rgba(0,0,0,.35);isolation:isolate}
+.room .scene-art,.photo-scene .scene-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.scene-badges{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;z-index:2}
+.scene-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:.04em;background:rgba(13,24,38,.86);color:var(--paper);border:1.5px solid rgba(255,243,223,.34);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.38)}
+.scene-pill.pill-near{border-color:#53d6a7;color:#c9ffea}
+.scene-pill.pill-far{border-color:#7fb2ff;color:#dbeaff}
+.scene-pill.pill-cute{border-color:rgba(255,198,61,.65);color:#ffe49e}
+.scene-pill.pill-many{border-color:#ffc63d;color:#ffe6a3}
+.scene-pill.pill-really{background:linear-gradient(135deg,#f5b82e,#ffd970);color:#2b140e;border-color:#fff3df;box-shadow:0 4px 16px rgba(255,198,61,.45)}
+.scene-pill.pill-order{border-color:#ffc63d;color:#ffe6a3}
+.react-stage{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px;padding:18px;background:radial-gradient(circle at 50% 45%,#284057 0%,#152434 70%,#0e1925 100%)}
+.react-stage .pic.react-card{width:min(28vh,188px);height:min(28vh,188px);border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.stamp{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:14px;font-size:17px;font-weight:900;letter-spacing:.06em;border:2.5px solid currentColor;box-shadow:0 6px 18px rgba(0,0,0,.35);transform:rotate(-2deg)}
+.stamp-like{background:rgba(24,114,72,.92);color:#d7ffe8;border-color:#58e09c}
+.stamp-dislike{background:rgba(176,42,55,.92);color:#ffe2e4;border-color:#ff7b82}
+.flood span{position:absolute;width:48px;height:48px;border-radius:10px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.4);animation:drop .8s ease-in both}
+.flood span .card-art{border-radius:10px}
+.hearts{position:absolute;inset:0;display:grid;place-items:center;font-size:52px;font-weight:800;color:#ffc63d;text-shadow:0 4px 18px rgba(0,0,0,.6);pointer-events:none;z-index:4;animation:up 1.2s ease-out both}
+.deckbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.deckbar .deck-meta{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:2px}
+.deckbar .deck-meta b{color:var(--gold)}
+.deckbtn{min-height:34px;padding:4px 10px;font-size:13px;font-weight:700;border-radius:999px;background:rgba(255,243,223,.09);color:var(--paper);border:1px solid rgba(255,243,223,.2)}
+.deckbtn:hover{border-color:var(--gold)}
+.deckbtn[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.photo{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;background:radial-gradient(circle at 50% 40%,#243a4f,#132030);border:2px solid var(--line);border-radius:18px;padding:22px;min-height:220px;color:var(--paper);overflow:hidden}
+.photo .pic{width:min(32vh,220px);height:min(32vh,220px);border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.photo.photo-scene{padding:0;width:100%;max-width:640px;margin:0 auto;aspect-ratio:16/9;min-height:200px}
+.photo.photo-tray{flex-direction:column;gap:14px;padding:52px 18px 18px}
+.tray-items{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:14px}
+.photo .pic.tray-card{width:min(22vh,138px);height:min(22vh,138px);border-radius:15px}
+.tray-bar{width:min(100%,440px);height:10px;border-radius:999px;background:linear-gradient(90deg,#6e4028,#b57444,#6e4028);box-shadow:0 4px 12px rgba(0,0,0,.45)}
+.photo.photo-react{padding:24px;gap:20px}
+.photo .pic.react-card{width:min(28vh,190px);height:min(28vh,190px);border-radius:18px}
+@media(max-width:640px){.room{aspect-ratio:16/9;height:auto;min-height:190px}.react-stage{gap:12px;padding:14px}.react-stage .pic.react-card,.photo .pic.react-card{width:136px;height:136px}.stamp{font-size:15px;padding:8px 14px}.opts button .pic{width:88px;height:88px}.photo .pic.tray-card{width:96px;height:96px}.modes .day:before{height:54px}}
 </style>
 <link rel="icon" type="image/png" href="icon.png">
 </head>
@@ -243,87 +283,101 @@ function shuffle(a,R=Math.random){a=a.slice();for(let i=a.length-1;i>0;i--){cons
 function pickW(pairs){const t=pairs.reduce((s,p)=>s+p[1],0);let r=Math.random()*t;for(const p of pairs){if((r-=p[1])<=0)return p[0]}return pairs[pairs.length-1][0]}
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
-/* ================= pictures ================= */
-function drink(kind,c,o={}){
- const bub=n=>Array.from({length:n},(_,i)=>`<circle cx="${40+((i*37)%22)}" cy="${44+((i*23)%38)}" r="${1.6+(i%3)*.9}" fill="#fff" opacity=".9"/>`).join('');
- let s='';
- if(kind==='glass'){
-  s=`<path d="M27 20h46l-6 68H33z" fill="#eaf4f8" stroke="#9fb7c2" stroke-width="2"/><path d="M29.6 34h40.8l-4.8 52H34.4z" fill="${c}"/>`;
-  if(o.ice)s+=`<rect x="38" y="37" width="11" height="11" rx="2" fill="#fff" opacity=".55"/><rect x="52" y="41" width="11" height="11" rx="2" fill="#fff" opacity=".45"/>`;
-  if(o.bubbles)s+=bub(o.bubbles===2?16:8);
-  if(o.straw)s+=`<path d="M60 6l-7 62" stroke="#e2372c" stroke-width="4" stroke-linecap="round"/>`;
-  if(o.lemon)s+=`<circle cx="70" cy="24" r="11" fill="#ffe14d" stroke="#d6a800" stroke-width="2"/><path d="M70 13v22M59 24h22M62 16l16 16M78 16L62 32" stroke="#d6a800" stroke-width="1.2"/>`;
- }
- if(kind==='mug'){
-  s=`<path d="M70 40h7a9 9 0 0 1 9 9v12a9 9 0 0 1-9 9h-7" fill="none" stroke="#c8902a" stroke-width="6"/><rect x="22" y="28" width="50" height="60" rx="7" fill="${c}" stroke="#c8902a" stroke-width="2.5"/>${bub(6)}<path d="M20 32c-2-12 12-16 18-9 4-9 18-8 19 1 8-5 18 0 15 8z" fill="#fffaf0"/>`;
- }
- if(kind==='can'){
-  s=`<rect x="30" y="16" width="40" height="72" rx="8" fill="${c}"/><rect x="33" y="11" width="34" height="9" rx="3" fill="#c9ccd2"/><rect x="36" y="22" width="6" height="58" rx="3" fill="#fff" opacity=".35"/><circle cx="50" cy="52" r="11" fill="#fff" opacity=".9"/><path d="M45 50a4 4 0 0 1 8 0c0 4-6 4-6 8h7" stroke="${c}" stroke-width="2.5" fill="none" opacity="0"/>`;
- }
- if(kind==='bottle'){
-  s=`<path d="M43 6h14v14c9 6 13 13 13 23v44a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6V43c0-10 4-17 13-23z" fill="${c}" stroke="#9fb7c2" stroke-width="2"/><rect x="43" y="4" width="14" height="6" rx="2" fill="${o.label}"/>${bub(9)}<rect x="30" y="52" width="40" height="18" fill="${o.label}"/><path d="M36 61h28" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"/>`;
- }
- if(kind==='boba'){
-  s=`<path d="M58 4l-6 30" stroke="#2c6fd1" stroke-width="7" stroke-linecap="round"/><path d="M26 30h48l-6 60H32z" fill="${c}" stroke="#c9b49a" stroke-width="2"/><path d="M24 30c0-12 52-12 52 0z" fill="#fff" opacity=".85"/>${[[38,80],[46,83],[54,80],[62,82],[42,74],[50,76],[58,74]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#3a1e12"/>`).join('')}`;
- }
- if(kind==='teacup'){
-  s=`<path d="M36 34c-4-6 4-10 0-16M50 34c-4-6 4-10 0-16" stroke="#c9c2b8" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="46" cy="84" rx="36" ry="6" fill="#e8ddd0"/><path d="M74 52a9 9 0 0 1 0 18" stroke="#b9aea0" stroke-width="5" fill="none"/><path d="M16 46h60c0 24-13 36-30 36S16 70 16 46z" fill="#fff" stroke="#b9aea0" stroke-width="2"/><ellipse cx="46" cy="46" rx="30" ry="6" fill="${c}"/>`;
- }
- return `<svg viewBox="0 0 100 100" aria-hidden="true">${s}</svg>`;
-}
-const svg=b=>`<svg viewBox="0 0 100 100" aria-hidden="true">${b}</svg>`;
-const BOWL=svg(`<path d="M40 8l14 40M60 6l2 42" stroke="#8a4b2a" stroke-width="4" stroke-linecap="round"/><ellipse cx="50" cy="50" rx="34" ry="16" fill="#fff"/>${[[34,46],[44,42],[54,44],[64,47],[40,52],[52,50],[60,53]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="3" ry="1.6" fill="#e9e3d6"/>`).join('')}<path d="M14 54h72c0 18-16 30-36 30S14 72 14 54z" fill="#2c6fd1"/><path d="M20 62h60" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>`);
-const CONE=svg(`<path d="M34 50l16 44 16-44z" fill="#e0a85a"/><path d="M38 56l22 10M40 66l16 8M36 54l26 0" stroke="#b97d34" stroke-width="2"/><circle cx="50" cy="38" r="20" fill="#6b3a1f"/><circle cx="40" cy="30" r="5" fill="#8a5332"/><circle cx="58" cy="26" r="3" fill="#8a5332"/><path d="M30 46c6 6 34 6 40 0" stroke="#4a2410" stroke-width="3" fill="none"/>`);
-const CHART=(day)=>svg(`<rect x="8" y="14" width="84" height="72" rx="8" fill="#1d2433"/>${[[20,52,62,1],[32,44,58,0],[44,40,50,1],[56,30,44,1],[68,36,48,0],[80,22,36,1]].map(([x,a,b,up])=>`<line x1="${x}" y1="${a-6}" x2="${x}" y2="${b+6}" stroke="#aab"/><rect x="${x-4}" y="${a}" width="8" height="${b-a}" fill="${up?'#25b46a':'#e2372c'}"/>`).join('')}<path d="M14 72L30 60 44 62 58 44 72 46 88 26" stroke="#ffc63d" stroke-width="3" fill="none"/>${day?`<circle cx="14" cy="10" r="8" fill="#ffc63d"/><path d="M24 10h50" stroke="#fff" stroke-width="3" marker-end="url(#a)"/><path d="M70 4l8 6-8 6" stroke="#fff" stroke-width="3" fill="none"/><path d="M88 2a9 9 0 1 0 6 14 7 7 0 1 1-6-14z" fill="#d9e0ff"/>`:''}`);
-function petIcon(id){
- const cat=id==='mao';
- const ears=cat?'<path d="M14 46L13 11Q15 6 37 24H64Q88 5 88 12L86 48Z" fill="#263748"/><path fill="#f49a83" d="M20 32V18L33 29M80 32V18L67 29"/>':'<path d="M17 49Q-8 4 10 7Q31 8 40 28L60 28Q74 7 91 7Q106 10 83 49Z" fill="#d57735"/><path fill="#653127" d="M16 39Q4 10 12 14L34 31M84 39Q96 10 88 14L66 31"/>';
- return `<svg class="peticon" viewBox="0 0 100 100" aria-hidden="true">${ears}
- <path d="M9 60Q11 21 50 21T91 60Q93 87 50 87T9 60Z" fill="${cat?'#263748':'#eb9349'}"/>
- <path d="M14 68Q38 70 46 43L50 32L55 43Q62 68 86 68Q80 86 50 87Q21 85 14 68" fill="#fff2d9"/>
- ${[31,69].map(x=>`<ellipse cx="${x}" cy="51" rx="7" ry="9" fill="${cat?'#ffd66e':'#281a17'}"/><ellipse cx="${x}" cy="51" rx="4" ry="7" fill="#181923"/><circle cx="${x-2}" cy="48" r="2.3" fill="#fff"/>`).join('')}
- <path d="M44 61Q50 58 56 61Q54 67 50 67T44 61" fill="${cat?'#f27d75':'#231b19'}"/>
- ${cat?'<path d="M22 62L2 57M23 67L3 71M78 62L98 57M77 67L97 71" stroke="#fff1d3" stroke-width="2"/>':'<path d="M43 73Q49 89 56 73Z" fill="#fa8685"/>'}
- <path d="M50 66Q46 76 39 71M50 66Q54 76 61 71" stroke="#38271e" stroke-width="2" fill="none" stroke-linecap="round"/>
- <rect x="36" y="85" width="28" height="5" rx="2" fill="#fb6141"/><circle cx="50" cy="90" r="5" fill="#ffca66"/></svg>`
-}
-const emo=e=>`<span class="emo">${e}</span>`;
-function picHtml(id,cls=''){const w=W[id];return `<span class="pic ${cls}">${w&&w.pic||''}</span>`}
+/* ================= illustrated assets ================= */
+/* __ASSET_MAP_START__ */
+const ASSET_MAP={};
+/* __ASSET_MAP_END__ */
+const assetUrl=p=>ASSET_MAP[p]||p;
+const cardArt=(id,cls='')=>`<img class="card-art${cls?' '+cls:''}" src="${assetUrl(`assets/vocab/${id}.webp`)}" alt="" loading="eager" decoding="async">`;
+const sceneArt=(id,cls='')=>`<img class="scene-art${cls?' '+cls:''}" src="${assetUrl(`assets/scenes/${id}.webp`)}" alt="" loading="eager" decoding="async">`;
+function picHtml(id,cls=''){return `<span class="pic${cls?' '+cls:''}">${cardArt(id)}</span>`}
 
-/* ================= vocabulary (from the learner's notes) ================= */
+/* ================= vocabulary (notes + HSK 1, 75 words) ================= */
 const MW={ge:{hz:'个',py:'gè',en:'piece',t:4},bei:{hz:'杯',py:'bēi',en:'cup / glass',t:1},ping:{hz:'瓶',py:'píng',en:'bottle',t:2},wan:{hz:'碗',py:'wǎn',en:'bowl',t:3}};
 const W={
- shui:{hz:'水',py:'shuǐ',en:'water',mw:'bei',p:2,pic:drink('glass','#bfe3ff')},
- pijiu:{hz:'啤酒',py:'píjiǔ',en:'beer',mw:'bei',p:8,pic:drink('mug','#f2b233')},
- qishui:{hz:'汽水',py:'qìshuǐ',en:'soda',mw:'bei',p:5,pic:drink('glass','#ff9a2e',{bubbles:1,straw:1})},
- kele:{hz:'可乐',py:'kělè',en:'cola',mw:'bei',p:6,pic:drink('glass','#4a1f12',{bubbles:1,straw:1,ice:1})},
- kekoukele:{hz:'可口可乐',py:'Kěkǒu Kělè',en:'Coca-Cola',pic:drink('can','#d7262b')},
- naicha:{hz:'奶茶',py:'nǎichá',en:'milk tea',mw:'bei',p:15,pic:drink('boba','#d2a679')},
- lvcha:{hz:'绿茶',py:'lǜchá',en:'green tea',mw:'bei',p:10,pic:drink('teacup','#8fbf4a')},
- qipaoshui:{hz:'气泡水',py:'qìpào shuǐ',en:'sparkling water',mw:'ping',p:5,pic:drink('glass','#e3f5ff',{bubbles:2,lemon:1})},
- sudashui:{hz:'苏打水',py:'sūdá shuǐ',en:'soda water',mw:'ping',p:6,pic:drink('bottle','#dff1fb',{label:'#2c6fd1'})},
- mifan:{hz:'米饭',py:'mǐfàn',en:'rice',mw:'wan',p:3,pic:BOWL},
- bingqilin:{hz:'巧克力冰淇淋',py:'qiǎokèlì bīngqílín',en:'chocolate ice cream',mw:'ge',p:12,pic:CONE},
- mao:{hz:'猫',py:'māo',en:'cat',pic:petIcon('mao')},
- gou:{hz:'狗',py:'gǒu',en:'dog',pic:petIcon('gou')},
- feiji:{hz:'飞机',py:'fēijī',en:'airplane',pic:emo('✈️')},
- qiche:{hz:'汽车',py:'qìchē',en:'car',pic:emo('🚗')},
- motuoche:{hz:'摩托车',py:'mótuōchē',en:'motorcycle',pic:emo('🏍️')},
- qiyou:{hz:'汽油',py:'qìyóu',en:'gasoline',pic:emo('⛽')},
- che:{hz:'车',py:'chē',en:'car / vehicle',pic:emo('🚙')},
- kaiche:{hz:'开车',py:'kāichē',en:'drive a car',pic:emo('🧑‍✈️🚗')},
- chuzuche:{hz:'出租车',py:'chūzūchē',en:'taxi',pic:emo('🚕')},
- huoche:{hz:'火车',py:'huǒchē',en:'train',pic:emo('🚆')},
- chezhan:{hz:'车站',py:'chēzhàn',en:'station / stop',pic:emo('🚏')},
- dache:{hz:'打车',py:'dǎchē',en:'take a taxi',pic:emo('🙋🚕')},
- ditie:{hz:'地铁',py:'dìtiě',en:'subway',pic:emo('🚇')},
- gongjiaoche:{hz:'公交车',py:'gōngjiāochē',en:'bus',pic:emo('🚌')},
- xiaxue:{hz:'下雪',py:'xià xuě',en:'it\'s snowing',pic:emo('🌨️')},
- shengbing:{hz:'生病',py:'shēngbìng',en:'sick',pic:emo('🤒')},
- shufu:{hz:'舒服',py:'shūfu',en:'comfortable',pic:emo('😌')},
- chaogu:{hz:'炒股',py:'chǎogǔ',en:'trading stocks',pic:CHART(0)},
- rinei:{hz:'日内交易',py:'rìnèi jiāoyì',en:'day trading',pic:CHART(1)}
+ // Starter, Drinks, Pets & Charts (15)
+ shui:{hz:'水',py:'shuǐ',en:'water',mw:'bei',p:2},
+ pijiu:{hz:'啤酒',py:'píjiǔ',en:'beer',mw:'bei',p:8},
+ qishui:{hz:'汽水',py:'qìshuǐ',en:'soda',mw:'bei',p:5},
+ kele:{hz:'可乐',py:'kělè',en:'cola',mw:'bei',p:6},
+ kekoukele:{hz:'可口可乐',py:'Kěkǒu Kělè',en:'Coca-Cola'},
+ naicha:{hz:'奶茶',py:'nǎichá',en:'milk tea',mw:'bei',p:15},
+ lvcha:{hz:'绿茶',py:'lǜchá',en:'green tea',mw:'bei',p:10},
+ qipaoshui:{hz:'气泡水',py:'qìpào shuǐ',en:'sparkling water',mw:'ping',p:5},
+ sudashui:{hz:'苏打水',py:'sūdá shuǐ',en:'soda water',mw:'ping',p:6},
+ mifan:{hz:'米饭',py:'mǐfàn',en:'rice',mw:'wan',p:3},
+ bingqilin:{hz:'巧克力冰淇淋',py:'qiǎokèlì bīngqílín',en:'chocolate ice cream',mw:'ge',p:12},
+ mao:{hz:'猫',py:'māo',en:'cat'},
+ gou:{hz:'狗',py:'gǒu',en:'dog'},
+ chaogu:{hz:'炒股',py:'chǎogǔ',en:'trading stocks'},
+ rinei:{hz:'日内交易',py:'rìnèi jiāoyì',en:'day trading'},
+ // Transport (12)
+ feiji:{hz:'飞机',py:'fēijī',en:'airplane'},
+ qiche:{hz:'汽车',py:'qìchē',en:'car'},
+ motuoche:{hz:'摩托车',py:'mótuōchē',en:'motorcycle'},
+ qiyou:{hz:'汽油',py:'qìyóu',en:'gasoline'},
+ che:{hz:'车',py:'chē',en:'car / vehicle'},
+ kaiche:{hz:'开车',py:'kāichē',en:'drive a car'},
+ chuzuche:{hz:'出租车',py:'chūzūchē',en:'taxi'},
+ huoche:{hz:'火车',py:'huǒchē',en:'train'},
+ chezhan:{hz:'车站',py:'chēzhàn',en:'station / stop'},
+ dache:{hz:'打车',py:'dǎchē',en:'take a taxi'},
+ ditie:{hz:'地铁',py:'dìtiě',en:'subway'},
+ gongjiaoche:{hz:'公交车',py:'gōngjiāochē',en:'bus'},
+ // HSK 1 People (12)
+ baba:{hz:'爸爸',py:'bàba',en:'dad'},
+ mama:{hz:'妈妈',py:'māma',en:'mom'},
+ erzi:{hz:'儿子',py:'érzi',en:'son'},
+ nver:{hz:'女儿',py:'nǚ\'ér',en:'daughter'},
+ laoshi:{hz:'老师',py:'lǎoshī',en:'teacher'},
+ xuesheng:{hz:'学生',py:'xuésheng',en:'student'},
+ yisheng:{hz:'医生',py:'yīshēng',en:'doctor'},
+ pengyou:{hz:'朋友',py:'péngyou',en:'friend'},
+ tongxue:{hz:'同学',py:'tóngxué',en:'classmate'},
+ xiansheng:{hz:'先生',py:'xiānsheng',en:'Mr. / gentleman'},
+ xiaojie:{hz:'小姐',py:'xiǎojiě',en:'Miss / young woman'},
+ ren:{hz:'人',py:'rén',en:'person'},
+ // HSK 1 Things & Food (12)
+ pingguo:{hz:'苹果',py:'píngguǒ',en:'apple'},
+ shuiguo:{hz:'水果',py:'shuǐguǒ',en:'fruit'},
+ cai:{hz:'菜',py:'cài',en:'dish / vegetables'},
+ cha:{hz:'茶',py:'chá',en:'tea'},
+ shu:{hz:'书',py:'shū',en:'book'},
+ diannao:{hz:'电脑',py:'diànnǎo',en:'computer'},
+ dianshi:{hz:'电视',py:'diànshì',en:'TV'},
+ dianhua:{hz:'电话',py:'diànhuà',en:'phone'},
+ zhuozi:{hz:'桌子',py:'zhuōzi',en:'table'},
+ yizi:{hz:'椅子',py:'yǐzi',en:'chair'},
+ yifu:{hz:'衣服',py:'yīfu',en:'clothes'},
+ qian:{hz:'钱',py:'qián',en:'money'},
+ // HSK 1 Places & Weather (12)
+ jia:{hz:'家',py:'jiā',en:'home'},
+ xuexiao:{hz:'学校',py:'xuéxiào',en:'school'},
+ yiyuan:{hz:'医院',py:'yīyuàn',en:'hospital'},
+ fandian:{hz:'饭店',py:'fàndiàn',en:'restaurant'},
+ shangdian:{hz:'商店',py:'shāngdiàn',en:'shop'},
+ dianying:{hz:'电影',py:'diànyǐng',en:'movie'},
+ xiayu:{hz:'下雨',py:'xià yǔ',en:'raining'},
+ xiaxue:{hz:'下雪',py:'xià xuě',en:'snowing'},
+ re:{hz:'热',py:'rè',en:'hot'},
+ leng:{hz:'冷',py:'lěng',en:'cold'},
+ shengbing:{hz:'生病',py:'shēngbìng',en:'sick'},
+ shufu:{hz:'舒服',py:'shūfu',en:'comfortable'},
+ // HSK 1 Actions & Adjectives (12)
+ chi:{hz:'吃',py:'chī',en:'eat'},
+ he:{hz:'喝',py:'hē',en:'drink'},
+ shuijiao:{hz:'睡觉',py:'shuìjiào',en:'sleep'},
+ kan:{hz:'看',py:'kàn',en:'read / watch'},
+ ting:{hz:'听',py:'tīng',en:'listen'},
+ xie:{hz:'写',py:'xiě',en:'write'},
+ mai:{hz:'买',py:'mǎi',en:'buy'},
+ zuo:{hz:'坐',py:'zuò',en:'sit'},
+ da:{hz:'大',py:'dà',en:'big'},
+ xiao:{hz:'小',py:'xiǎo',en:'small'},
+ gaoxing:{hz:'高兴',py:'gāoxìng',en:'happy'},
+ piaoliang:{hz:'漂亮',py:'piàoliang',en:'pretty / beautiful'}
 };
+Object.keys(W).forEach(id=>{W[id].pic=cardArt(id)});
 const MARKET_ITEMS=['shui','pijiu','qishui','kele','naicha','lvcha','qipaoshui','sudashui','mifan','bingqilin'];
 const PH={
  nihao:['你好','nǐ hǎo','hello'],yaoshenme:['要什么？','yào shénme?','what would you like?'],
@@ -350,8 +404,8 @@ const qPy=(n,mw)=>n===1?yi(mw):n===2?'liǎng':num(n).py;
 const qHz=n=>n===2?'两':num(n).hz;
 
 /* ================= settings, progress, weak-spot weights ================= */
-const O={hz:true,eng:true,slow:false};
-let PROG={stars:[0,0,0],pets:0,dojo:{},album:0,plays:0};
+const O={hz:true,eng:true,slow:false,deck:'all'};
+let PROG={stars:[0,0,0],pets:0,dojo:{},album:0,plays:0,seen:{}};
 const WEAK={
  liu:['六 liù (6)','六'],jiajian:['加 jiā vs 减 jiǎn','加减'],ling:['零 líng (0)','零'],liang:['两杯 liǎng bēi (two cups)','两杯'],
  kele:['可乐 kělè','可乐'],hen:['很可爱 vs 很多','很可爱'],nazhi:['那只 nà zhī (that one)','那只'],zhezhi:['这只 zhè zhī (this one)','这只'],
@@ -363,6 +417,7 @@ const WEAK={
 let WT={che:3,kaiche:3,chuzuche:3,huoche:3,chezhan:3,dache:3,ditie:3,gongjiaoche:3,liu:6,jiajian:4,ling:3,liang:5,kele:4,hen:6,nazhi:5,zhezhi:3,zhi:3,bingqilin:4,rinei:4,chaogu:2,xihuan:4,qishui:3,qipaoshui:4,sudashui:4,bukeqi:4,qingyao:3,beibai:3,sishi:3,mw:2,prices:2,big:4};
 try{
  const p=JSON.parse(localStorage.getItem('nme-progress')||'null');if(p)PROG=Object.assign(PROG,p);
+ if(!PROG.seen||typeof PROG.seen!=='object')PROG.seen={};
  const o=JSON.parse(localStorage.getItem('nme-opts')||'null');if(o)Object.assign(O,o);
  const w=JSON.parse(localStorage.getItem('mz-weights')||'null');if(w)Object.assign(WT,w);
 }catch(e){}
@@ -424,11 +479,11 @@ const GAMES=[
  {id:'market',name:'Night Market',hz:'夜市',py:'yèshì',pics:['qishui','naicha','mifan'],
   txt:'Compare prices and order everything on Grandma’s list.'},
  {id:'pets',name:'Pet Corner',hz:'宠物角',py:'chǒngwù jiǎo',pics:['mao','gou','bingqilin'],
-  txt:'Describe the pets and tell visitors what you like.'},
+  txt:'Describe illustrated pet scenes and tell visitors what you like.'},
  {id:'dojo',name:'Number Dojo',hz:'数字道场',py:'shùzì dàochǎng',pics:[],
   txt:'Hear prices, solve sums and spot similar sounds.'},
  {id:'album',name:'Picture Words',hz:'看图说话',py:'kàn tú shuōhuà',pics:['qiche','qiyou','feiji'],
-  txt:'Match pictures to words, then to full sentences.'}
+  txt:'HSK 1 & notes: 75 illustrated cards across topic decks, plus sentences.'}
 ];
 function gameStat(id){
  if(id==='market')return PROG.stars.map(s=>'★'.repeat(s)+'☆'.repeat(3-s)).join(' ');
@@ -747,24 +802,33 @@ function nextPet(){
  q.toks=shuffle([...new Set(q.toks)]);P.q=q;P.built=[];P.tries=0;P.done=false;P.effect=null;P.tip=null;
 }
 function petScene(){
- const q=P.q,big=id=>petIcon(id);
- let inner='<div class="win"></div><div class="shelf"></div>';
+ const q=P.q;
+ let inner='';
  if(q.kind==='cute'){
-  const tgt=q.pos;
-  const wrongShake=P.effect==='wrongpet';
-  inner+=`<div class="spot far ${tgt==='far'?'target':''} ${wrongShake&&tgt==='near'?'shake':''}">${tgt==='far'?'<span class="hand">👇</span>':''}${big(q.farA)}</div>
-  <div class="spot near ${tgt==='near'?'target':''} ${wrongShake&&tgt==='far'?'shake':''}">${tgt==='near'?'<span class="hand">👇</span>':''}${big(q.nearA)}</div>
-  <div class="visitor"><span class="thought">😍</span>🧑</div>`;
+  const pet=q.a==='mao'?'cat':'dog';
+  const dist=O.eng?(q.pos==='near'?'NEAR · THIS ONE':'FAR · THAT ONE'):(q.pos==='near'?'●→':'●────→');
+  const cute=O.eng?'✦ Cute!':'✦';
+  inner=`${sceneArt(`pet-${q.pos}-${pet}`)}<div class="scene-badges"><span class="scene-pill ${q.pos==='near'?'pill-near':'pill-far'}">${dist}</span><span class="scene-pill pill-cute">${cute}</span></div>`;
  }else if(q.kind==='many'){
-  inner+=`<div class="crowd">${Array.from({length:14},()=>petIcon(q.a)).map(e=>`<span>${e}</span>`).join('')}</div><div class="visitor"><span class="thought">😲</span>🧑</div>`;
+  const pets=q.a==='mao'?'cats':'dogs';
+  inner=`${sceneArt(`pet-many-${pets}`)}<div class="scene-badges"><span class="scene-pill pill-many">${O.eng?'SO MANY':'×14'}</span></div>`;
  }else if(q.kind==='like'){
-  inner+=`<div class="center">${picHtml(q.x)}<span class="face">${q.up?'👍':'👎'}</span></div><div class="visitor"><span class="thought">${q.up?'😋':'😖'}</span>🙋</div>`;
+  const lbl=O.eng?(q.up?'✓ LIKE':'✕ DON\'T LIKE'):(q.up?'✓ ♥':'✕');
+  inner=`<div class="react-stage">${picHtml(q.x,'react-card')}<span class="stamp ${q.up?'stamp-like':'stamp-dislike'}">${lbl}</span></div>`;
  }else{
-  inner+=`<div class="center"><span class="pic"><span class="emo" style="font-size:min(20vh,140px)">${petIcon(q.x)}</span></span><span class="face">❤️❤️❤️</span></div><div class="visitor"><span class="thought">🥰</span>🙋</div>`;
+  const pet=q.x==='mao'?'cat':'dog';
+  inner=`${sceneArt(`pet-really-${pet}`)}<div class="scene-badges"><span class="scene-pill pill-really">${O.eng?'♥♥ REALLY LIKE':'♥♥'}</span></div>`;
  }
- if(P.effect==='flood')inner+=`<div class="flood">${Array.from({length:22},(_,i)=>`<span style="left:${(i*41)%92}%;top:${10+(i*29)%70}%;animation-delay:${i*40}ms">${petIcon("mao")}</span>`).join('')}</div>`;
- if(P.effect==='love')inner+=`<div class="hearts">💕</div>`;
- return `<div class="room">${inner}</div>`;
+ if(P.effect==='flood')inner+=`<div class="flood">${Array.from({length:22},(_,i)=>`<span style="left:${(i*41)%90}%;top:${10+(i*29)%68}%;animation-delay:${i*40}ms">${cardArt('mao')}</span>`).join('')}</div>`;
+ if(P.effect==='love')inner+=`<div class="hearts">♥ ♥ ♥</div>`;
+ return `<div class="room${P.effect==='wrongpet'?' shake':''}">${inner}</div>`;
+}
+function petPrompt(q){
+ if(!O.eng)return 'Build the sentence for this scene.';
+ if(q.kind==='cute')return q.pos==='near'?'Describe the pet right next to the visitor (this one is very cute).':'Describe the pet far across the room (that one is very cute).';
+ if(q.kind==='many')return 'Describe what fills the room (so many!).';
+ if(q.kind==='like')return q.up?"Say that you like what's shown. Start with 我.":"Say that you don't like what's shown. Start with 我.";
+ return 'Say that you REALLY like this pet (use 很 before 喜欢).';
 }
 function renderPets(){
  if(!P)return '';
@@ -772,7 +836,7 @@ function renderPets(){
  const q=P.q,ok=P.done;
  const right=`<div class="score"><span>Visitor <b>${Math.min(P.i+1,P.total)}</b>/${P.total}</span><span>First try <b>${P.first}</b></span></div>`;
  return topbar('Pet Corner','宠物角',right)+`<main><div class="scene">${petScene()}<div class="panel">
- <p class="prompt">${q.kind==='like'||q.kind==='really'?'Say how you feel. Start with 我.':'Say what the visitor means.'}</p>
+ <p class="prompt">${petPrompt(q)}</p>
  <div class="built" aria-live="polite">${P.built.length?P.built.map((t,i)=>`<button data-act="untok" data-v="${i}" ${ok?'disabled':''}><span class="py">${tok(t)[1]}</span>${hzSpan(tok(t)[0])}</button>`).join(''):'<span class="ph">Tap the words below in order…</span>'}</div>
  ${ok?'':`<div class="toks">${q.toks.map(t=>`<button data-act="tok" data-v="${t}"><span class="py">${tok(t)[1]}</span>${hzSpan(tok(t)[0])}</button>`).join('')}</div>`}
  ${P.tip?`<p class="tip">${P.tip}</p>`:''}
@@ -789,7 +853,7 @@ function petCheck(){
  if(has('ge'))return{key:'zhi',tip:`Cats and dogs are counted with <b>zhī 只</b>, not gè.`};
  if((q.kind==='cute')&&!has('zhi'))return{key:'zhi',tip:`Put the animal classifier <b>zhī 只</b> after zhè / nà.`};
  if(has('shi')&&(has('xihuan')||has('bxh')))return{key:'xihuan',tip:`No 是 with 喜欢: just <b>wǒ xǐhuan …</b>`};
- if(q.kind==='like'&&has(q.up?'bxh':'xihuan'))return{key:'xihuan',tip:q.up?'👍 is <b>xǐhuan</b>.':'👎 is <b>bù xǐhuan</b>.'};
+ if(q.kind==='like'&&has(q.up?'bxh':'xihuan'))return{key:'xihuan',tip:q.up?'✓ LIKE is <b>xǐhuan</b>.':'✕ DON\'T LIKE is <b>bù xǐhuan</b>.'};
  if(q.kind==='like'&&!has(q.x))return{key:q.x,tip:`Look at the picture again: that's <b>${W[q.x].py}</b>.`};
  if(q.kind==='many'&&has('hen'))return{key:'hen',tip:`"Many" is one word: <b>hěnduō</b> 很多.`};
  if(q.kind==='really'&&has('henduo'))return{key:'hen',tip:`我喜欢很多猫 means "I like many cats". For "I really like", put 很 before 喜欢: <b>wǒ hěn xǐhuan</b>.`};
@@ -859,7 +923,7 @@ function nextDojo(){
  }
  D.q=q;D.tries=0;D.hint=false;D.done=false;D.picked=[];
 }
-const optFace=o=>o==='cup'?`<span class="pic">${W.shui.pic}</span><span>× 1</span>`:o==='cup2'?`<span class="pic">${W.shui.pic}</span><span>× 2</span>`:o==='cup6'?`<span class="pic">${W.shui.pic}</span><span>× 6</span>`:`<span style="font-size:30px;font-weight:800">${o}</span>`;
+const optFace=o=>o==='cup'?`${picHtml('shui')}<span>× 1</span>`:o==='cup2'?`${picHtml('shui')}<span>× 2</span>`:o==='cup6'?`${picHtml('shui')}<span>× 6</span>`:`<span style="font-size:30px;font-weight:800">${o}</span>`;
 function renderDojo(){
  if(!D){return topbar('Number Dojo','数字道场')+`<main><h2 class="where">Pick a drill <small>Ten questions each. Listening only; say the answer out loud, then tap it.</small></h2>
  ${hasVoice()?'':'<p class="tip">No Chinese voice on this device, so the questions will show pinyin instead of speaking.</p>'}
@@ -898,50 +962,127 @@ function endDojo(){
 
 /* ================= PICTURE WORDS ================= */
 let A=null;
-const ALB=['shui','pijiu','qishui','kele','kekoukele','naicha','lvcha','qipaoshui','sudashui','mifan','bingqilin','mao','gou','feiji','qiche','motuoche','qiyou','che','kaiche','chuzuche','huoche','chezhan','dache','ditie','gongjiaoche','xiaxue','shengbing','shufu','chaogu','rinei'];
-const GROUPS=[['qishui','qipaoshui','sudashui','kele','kekoukele','shui'],['qiche','qishui','qiyou','qipaoshui'],['feiji','qiche','motuoche','qiyou'],['feiji','huoche','ditie','gongjiaoche','chuzuche','motuoche'],['che','huoche','gongjiaoche','ditie','motuoche','feiji'],['kaiche','dache','chezhan','ditie'],['chezhan','huoche','ditie','gongjiaoche'],['pijiu','naicha','lvcha','shui','kele'],['chaogu','rinei'],['shengbing','shufu','xiaxue'],['mao','gou'],['mifan','bingqilin','naicha']];
-const SAME=[['che','qiche','kaiche'],['dache','chuzuche']];
+const ALB=Object.keys(W);
+const MY_NOTES=['shui','pijiu','qishui','kele','kekoukele','naicha','lvcha','qipaoshui','sudashui','mifan','bingqilin','mao','gou','feiji','qiche','motuoche','qiyou','che','kaiche','chuzuche','huoche','chezhan','dache','ditie','gongjiaoche','xiaxue','shengbing','shufu','chaogu','rinei'];
+const DECKS=[
+ {id:'all',name:'All',ids:ALB,sent:true},
+ {id:'notes',name:'My Notes',ids:MY_NOTES,sent:true},
+ {id:'drinks',name:'Drinks & Food',ids:['shui','pijiu','qishui','kele','kekoukele','naicha','lvcha','qipaoshui','sudashui','mifan','bingqilin','pingguo','shuiguo','cai','cha'],sent:'drinks'},
+ {id:'transport',name:'Transport',ids:['feiji','qiche','motuoche','qiyou','che','kaiche','chuzuche','huoche','chezhan','dache','ditie','gongjiaoche'],sent:false},
+ {id:'people',name:'HSK 1 People',ids:['baba','mama','erzi','nver','laoshi','xuesheng','yisheng','pengyou','tongxue','xiansheng','xiaojie','ren'],sent:false},
+ {id:'things',name:'HSK 1 Things',ids:['pingguo','shuiguo','cai','cha','shu','diannao','dianshi','dianhua','zhuozi','yizi','yifu','qian'],sent:false},
+ {id:'places',name:'HSK 1 Places & Weather',ids:['jia','xuexiao','yiyuan','fandian','shangdian','dianying','xiayu','xiaxue','re','leng','shengbing','shufu'],sent:false},
+ {id:'actions',name:'HSK 1 Actions',ids:['chi','he','shuijiao','kan','ting','xie','mai','zuo','da','xiao','gaoxing','piaoliang'],sent:false}
+];
+const getDeck=id=>DECKS.find(d=>d.id===(id||O.deck))||DECKS[0];
+const GROUPS=[
+ ['qishui','qipaoshui','sudashui','kele','kekoukele','shui'],
+ ['pijiu','naicha','lvcha','cha','shui','kele'],
+ ['qiche','qishui','qiyou','qipaoshui'],
+ ['feiji','qiche','motuoche','qiyou'],
+ ['feiji','huoche','ditie','gongjiaoche','chuzuche','motuoche'],
+ ['che','huoche','gongjiaoche','ditie','motuoche','feiji'],
+ ['kaiche','dache','chezhan','ditie'],
+ ['chezhan','huoche','ditie','gongjiaoche'],
+ ['chaogu','rinei','qian'],
+ ['mao','gou'],
+ ['mifan','bingqilin','pingguo','shuiguo','cai','naicha'],
+ ['baba','mama','erzi','nver','jia'],
+ ['laoshi','xuesheng','tongxue','pengyou','xuexiao'],
+ ['yisheng','laoshi','xiansheng','xiaojie','ren','pengyou'],
+ ['diannao','dianshi','dianhua','dianying'],
+ ['zhuozi','yizi','shu','yifu','qian','diannao'],
+ ['jia','xuexiao','yiyuan','fandian','shangdian','chezhan'],
+ ['xiayu','xiaxue','re','leng','shengbing','shufu'],
+ ['shengbing','shufu','yiyuan','yisheng','shuijiao'],
+ ['chi','he','shuijiao','zuo','mai'],
+ ['kan','ting','xie','shu','dianying'],
+ ['da','xiao','gaoxing','piaoliang','re','leng','shufu']
+];
+const SAME=[['che','qiche','kaiche'],['dache','chuzuche'],['cha','lvcha'],['pingguo','shuiguo']];
 const clash=(a,b)=>SAME.some(g=>g.includes(a)&&g.includes(b));
-function confusers(id,n){
- const pool=new Set();GROUPS.filter(g=>g.includes(id)).forEach(g=>g.forEach(x=>x!==id&&!clash(id,x)&&pool.add(x)));
- let c=shuffle([...pool]);if(c.length<n)c=c.concat(shuffle(ALB.filter(x=>x!==id&&!clash(id,x)&&!c.includes(x))));
+function confusers(id,n,deckIds=ALB){
+ const gPool=new Set();
+ GROUPS.filter(g=>g.includes(id)).forEach(g=>g.forEach(x=>x!==id&&!clash(id,x)&&gPool.add(x)));
+ const inDeck=shuffle([...gPool].filter(x=>deckIds.includes(x)));
+ const otherG=shuffle([...gPool].filter(x=>!deckIds.includes(x)));
+ const deckRest=shuffle(deckIds.filter(x=>x!==id&&!clash(id,x)&&!gPool.has(x)));
+ const allRest=shuffle(ALB.filter(x=>x!==id&&!clash(id,x)&&!gPool.has(x)&&!deckIds.includes(x)));
+ const c=[...inDeck,...deckRest,...otherG,...allRest];
  const out=[];for(const x of c){if(out.length>=n)break;if(!out.some(y=>clash(x,y)))out.push(x)}
  return out;
 }
-function sentenceQ(){
- const t=pickW([['order',3+w('liang')/2+w('qingyao')/3],['pet',2+w('nazhi')/2],['like',2+w('xihuan')/2]]);
+function sentenceQ(sentMode){
+ const choices=sentMode==='drinks'
+  ?[['order',3+w('liang')/2+w('qingyao')/3],['like',2+w('xihuan')/2]]
+  :[['order',3+w('liang')/2+w('qingyao')/3],['pet',2+w('nazhi')/2],['like',2+w('xihuan')/2]];
+ const t=pickW(choices);
  if(t==='order'){
   const d=pickW(['shui','pijiu','qishui','kele','naicha','lvcha'].map(x=>[x,1+(WT[x]||1)])),q=pickW([[1,1],[2,2+w('liang')/2],[3,1.5]]);
   const mk=(n,item,yao)=>({py:`Qǐng gěi wǒ ${yao?'yào ':''}${n===1?'yì':n===2?'liǎng':'sān'} bēi ${W[item].py}.`,hz:`请给我${yao?'要':''}${n===1?'一':n===2?'两':'三'}杯${W[item].hz}。`});
-  const right=mk(q,d,false),sib=confusers(d,1)[0];
+  const right=mk(q,d,false),sib=confusers(d,1,['shui','pijiu','qishui','kele','naicha','lvcha'])[0]||confusers(d,1)[0];
   const opts=[right,mk(q===2?3:2,d,false),mk(q,sib,false),mk(q,d,true)];
   const keys=[q===2?'liang':d,'qingyao'];
-  return{kind:'sent',scene:`${Array.from({length:q},()=>picHtml(d,q>1?'sm':'')).join('')}<span class="face">🙋</span>`,right,opts:shuffle(opts.slice(0,3).concat(Math.random()<.5?[opts[3]]:[])),keys};
+  return{kind:'sent',stype:'order',d,qty:q,right,opts:shuffle(opts.slice(0,3).concat(Math.random()<.5?[opts[3]]:[])),keys};
  }
  if(t==='pet'){
-  const a=pick(['mao','gou']),far=Math.random()<.5,e=a==='mao'?'🐱':'🐶';
+  const a=pick(['mao','gou']),far=Math.random()<.5;
   const mk=(d,duo)=>({py:`${d?'Zhè':'Nà'} zhī ${W[a].py} ${duo?'hěnduō':'hěn'} kě'ài.`,hz:`${d?'这':'那'}只${W[a].hz}${duo?'很多':'很'}可爱。`});
   const right=mk(!far,false);
-  return{kind:'sent',scene:far?`<span class="face">👉</span><span style="font-size:min(6vh,40px);margin-left:auto;align-self:flex-start">${e}<br>😍</span>`:`<span style="font-size:min(16vh,110px)">${e}</span><span class="face">👈😍</span>`,right,opts:shuffle([right,mk(far,false),mk(!far,true)]),keys:[far?'nazhi':'zhezhi','hen']};
+  return{kind:'sent',stype:'pet',a,far,right,opts:shuffle([right,mk(far,false),mk(!far,true)]),keys:[far?'nazhi':'zhezhi','hen']};
  }
- const x=pick(LIKES),up=Math.random()<.5;
+ const likePool=sentMode==='drinks'?['qishui','kekoukele','sudashui','qipaoshui','bingqilin']:LIKES;
+ const x=pick(likePool),up=Math.random()<.5;
  const mk=(u,shi)=>({py:`Wǒ ${shi?'shì ':''}${u?'':'bù '}xǐhuan ${W[x].py}.`,hz:`我${shi?'是':''}${u?'':'不'}喜欢${W[x].hz}。`});
  const right=mk(up,false);
- return{kind:'sent',scene:`${picHtml(x)}<span class="face">${up?'👍':'👎'}</span>`,right,opts:shuffle([right,mk(!up,false),mk(up,true)]),keys:['xihuan',x]};
+ return{kind:'sent',stype:'like',x,up,right,opts:shuffle([right,mk(!up,false),mk(up,true)]),keys:['xihuan',x]};
 }
-function newAlbum(){A={i:0,n:10,score:0,streak:0,best:0,q:null,done:false,picked:[],log:[],over:false};nextAlbum();SCREEN='album';render()}
+function albumSentScene(q){
+ if(q.stype==='order'){
+  const badge=O.eng?`ORDER ×${q.qty}`:`×${q.qty}`;
+  return `<div class="photo photo-tray"><div class="scene-badges"><span class="scene-pill pill-order">${badge}</span></div><div class="tray-items">${Array.from({length:q.qty},()=>picHtml(q.d,'tray-card')).join('')}</div><div class="tray-bar" aria-hidden="true"></div></div>`;
+ }
+ if(q.stype==='pet'){
+  const pet=q.a==='mao'?'cat':'dog';
+  const badge=O.eng?(q.far?'THAT ONE (far)':'THIS ONE (near)'):(q.far?'●────→':'●→');
+  return `<div class="photo photo-scene">${sceneArt(`pet-${q.far?'far':'near'}-${pet}`)}<div class="scene-badges"><span class="scene-pill ${q.far?'pill-far':'pill-near'}">${badge}</span></div></div>`;
+ }
+ const lbl=O.eng?(q.up?'✓ LIKE':'✕ DON\'T LIKE'):(q.up?'✓ ♥':'✕');
+ return `<div class="photo photo-react">${picHtml(q.x,'react-card')}<span class="stamp ${q.up?'stamp-like':'stamp-dislike'}">${lbl}</span></div>`;
+}
+function albumSentPrompt(q){
+ if(!O.eng)return 'Choose the matching sentence.';
+ if(q.stype==='order')return 'How do you politely order this?';
+ if(q.stype==='pet')return 'Which sentence describes this scene?';
+ return 'Which sentence matches this reaction?';
+}
+function newAlbum(deckId){
+ const dk=getDeck(deckId);
+ O.deck=dk.id;save();
+ A={deck:dk.id,i:0,n:10,score:0,streak:0,best:0,q:null,done:false,picked:[],used:new Set(),log:[],over:false};
+ nextAlbum();SCREEN='album';render();
+}
 function nextAlbum(){
- const t=A.i<3?pick(['see','hear']):pickW([['see',3],['hear',3],['sent',A.i>=4?4:1]]);
+ const dk=getDeck(A.deck);
+ const t=!dk.sent?pick(['see','hear']):(A.i<3?pick(['see','hear']):pickW([['see',3],['hear',3],['sent',A.i>=4?4:1]]));
  let q;
- if(t==='sent')q=sentenceQ();
- else{const id=pickW(ALB.map(x=>[x,1+(WT[x]||1)*.8]));q={kind:t,id,opts:shuffle([id,...confusers(id,3)]),keys:[id]}}
+ if(t==='sent')q=sentenceQ(dk.sent);
+ else{
+  const fresh=dk.ids.filter(x=>!A.used.has(x));
+  const pool=fresh.length?fresh:dk.ids;
+  const id=pickW(pool.map(x=>[x,1+(WT[x]||1)*.8]));
+  A.used.add(id);
+  q={kind:t,id,opts:shuffle([id,...confusers(id,3,dk.ids)]),keys:[id]};
+ }
  A.q=q;A.done=false;A.picked=[];A.tries=0;
  if(t==='hear')setTimeout(()=>say(W[q.id].hz),300);
 }
 function renderAlbum(){
  if(!A)return '';
  document.body.classList.toggle('hide-hz',!O.hz);
- const q=A.q;
+ const q=A.q,dk=getDeck(A.deck);
+ const mastered=dk.ids.filter(id=>(PROG.seen[id]||0)>0).length;
+ const deckBar=`<div class="deckbar"><div class="deck-meta"><span>Deck: <b>${dk.name}</b> (${dk.ids.length} cards)</span><span><b>${mastered}/${dk.ids.length}</b> mastered</span></div>${DECKS.map(d=>`<button class="deckbtn" data-act="adeck" data-v="${d.id}" aria-pressed="${d.id===dk.id}">${d.name} (${d.ids.length})</button>`).join('')}</div>`;
  const right=`<div class="score"><span>Card <b>${A.i+1}</b>/${A.n}</span><span>Score <b>${A.score}</b></span><span>Streak <b>${A.streak}</b></span></div>`;
  let body='';
  if(q.kind==='see'){
@@ -951,21 +1092,22 @@ function renderAlbum(){
   body=`<div class="ear"><button class="play" data-act="ahear">▶ Listen</button>${A.done||!hasVoice()?`<div class="shown">${W[q.id].py}</div>${hzSpan(W[q.id].hz)}`:''}</div><p class="prompt">Tap the picture you heard.</p>
   <div class="opts">${q.opts.map(o=>`<button data-act="aans" data-v="${o}" aria-label="picture ${A.done?W[o].py:''}" class="${A.done&&o===q.id?'right':A.picked.includes(o)?'wrong':''}" ${A.done?'disabled':''}>${picHtml(o)}${A.done?`<span class="py">${W[o].py}</span>`:''}</button>`).join('')}</div>`;
  }else{
-  body=`<div class="photo">${q.scene}</div><p class="prompt">Which sentence fits the picture?</p>
+  body=`${albumSentScene(q)}<p class="prompt">${albumSentPrompt(q)}</p>
   <div class="opts sent">${q.opts.map((o,i)=>`<button data-act="aans" data-v="${i}" class="${A.done&&o===q.right?'right':A.picked.includes(String(i))?'wrong':''}" ${A.done?'disabled':''}><span class="py">${o.py}</span>${hzSpan(o.hz)}</button>`).join('')}</div>`;
  }
  const en=A.done&&O.eng&&q.kind!=='sent'?` <small style="color:var(--muted)">(${W[q.id].en})</small>`:'';
- return topbar('Picture Words','看图说话',right)+`<main style="display:grid;gap:14px;max-width:900px">${body}
+ return topbar('Picture Words','看图说话',right)+`<main style="display:grid;gap:14px;max-width:900px">${deckBar}${body}
  ${A.done?`<div class="btns" style="margin-top:0"><button data-act="ahear">▶ Hear it</button><button class="gold" data-act="anext">${A.i+1>=A.n?'See results':'Next card'}</button>${en}</div>`:''}</main>`;
 }
 function albumAct(a,v){
  if(!A)return;
+ if(a==='adeck'){newAlbum(v);return}
  const q=A.q,word=()=>q.kind==='sent'?q.right.hz:W[q.id].hz;
  if(a==='ahear'){say(word());return}
  if(a==='aans'&&!A.done){
   A.tries++;
   const ok=q.kind==='sent'?q.opts[+v]===q.right:v===q.id;
-  if(ok){A.done=true;if(A.tries===1){A.score++;A.streak++;A.best=Math.max(A.best,A.streak);q.keys.forEach(hit)}else A.streak=0;
+  if(ok){A.done=true;if(A.tries===1){A.score++;A.streak++;A.best=Math.max(A.best,A.streak);q.keys.forEach(hit);if(q.kind!=='sent'){PROG.seen[q.id]=(PROG.seen[q.id]||0)+1;save()}}else A.streak=0;
    A.log.push({py:q.kind==='sent'?q.right.py:W[q.id].py,hz:word(),pic:q.kind==='sent'?undefined:picHtml(q.id),first:A.tries===1});say(word())}
   else{A.picked.push(String(v));A.streak=0;q.keys.forEach(k=>miss(k,A.tries===1?2:1));
    if(q.kind==='see')say(W[v].hz);if(A.tries>=2){A.done=true;A.log.push({py:q.kind==='sent'?q.right.py:W[q.id].py,hz:word(),first:false});say(word())}}
