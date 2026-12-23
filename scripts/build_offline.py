@@ -3,7 +3,8 @@
 
 Reads index.html, base64-encodes every WebP under assets/vocab/ and assets/scenes/
 into the preloaded ASSET_MAP JS object (and replaces any literal asset paths),
-and writes the standalone HTML file to the Obsidian Games folder by default.
+and writes the standalone HTML file to dist/mandarin-arcade-offline.html by default
+(publishing to the Obsidian Games folder requires an explicit --output).
 """
 
 from __future__ import annotations
@@ -18,7 +19,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SOURCE = REPO_ROOT / "index.html"
 DEFAULT_ASSETS = REPO_ROOT / "assets"
-DEFAULT_OUTPUT = Path("/Users/lucy/Obsidian/AI Company Brain/Games/mandarin-arcade.html")
+# Stage in the repo by default; publishing to the vault must be explicit (--output .../Games/mandarin-arcade.html).
+DEFAULT_OUTPUT = REPO_ROOT / "dist" / "mandarin-arcade-offline.html"
 
 EXPECTED_SCENES = [
     "pet-near-cat",
@@ -87,8 +89,12 @@ def build_offline(
     asset_map, vocab_count, scene_count = collect_assets(assets_dir)
 
     expected_vocab = extract_expected_vocab_ids(html)
+    # Typographic cards are intentional for entries without supplied WebP art.
+    # Only the art-backed IDs listed in the source should require a file.
+    art_ids_match = re.search(r'const VOCAB_ART=new Set\("([a-z0-9_ ]+)"\.split\(\' \'\)\)', html)
+    art_ids = art_ids_match.group(1).split() if art_ids_match else expected_vocab
     missing_vocab = [
-        vid for vid in expected_vocab if f"assets/vocab/{vid}.webp" not in asset_map
+        vid for vid in art_ids if f"assets/vocab/{vid}.webp" not in asset_map
     ]
     missing_scenes = [
         sid for sid in EXPECTED_SCENES if f"assets/scenes/{sid}.webp" not in asset_map
@@ -118,6 +124,7 @@ def build_offline(
         return asset_map.get(key, key)
 
     bundled = LITERAL_ASSET_RE.sub(_replace_literal, html)
+    bundled = re.sub(r'^\s*<link rel="manifest" href="manifest\.webmanifest">\s*\n', '', bundled, count=1, flags=re.MULTILINE)
 
     # Inline favicon/apple-touch-icon if icon.png sits next to index.html
     icon_path = source.parent / "icon.png"

@@ -203,6 +203,20 @@ h2.where small{font:400 14px 'Noto Sans',sans-serif;color:var(--muted);margin-le
 .photo .pic.sm{width:min(18vh,120px);height:min(18vh,120px)}
 .photo .face{font-size:min(12vh,84px)}
 .modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.type-art{width:100%;height:100%;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;overflow:hidden;text-align:center;background:radial-gradient(circle at 75% 15%,#fffaf0,#f7dfb8 75%);border:2px solid #b67d4b;border-radius:inherit;box-shadow:inset 0 0 0 5px #fff5e5,0 3px 10px #0003;color:#663928;padding:6%;line-height:1.08}
+.type-art .type-mark{font:700 clamp(7px,1vw,10px)/1.1 system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#a25d32;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.type-art strong{font:700 clamp(24px,5vw,74px)/1.1 Georgia,'Noto Serif CJK SC',serif;white-space:nowrap;letter-spacing:-.06em}
+.type-art small{font:600 clamp(10px,1.5vw,16px)/1.1 system-ui,sans-serif;color:#9a5c3e;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pic:has(.type-art){overflow:hidden}
+.opts .pic .type-art strong,.words .type-art strong,.tag .type-art strong{font-size:clamp(16px,3vw,28px)}
+.opts .pic .type-art .type-mark,.words .type-mark,.tag .type-mark{font-size:6px}
+.tone-1{color:#d15b41}.tone-2{color:#318c75}.tone-3{color:#5264ad}.tone-4{color:#9a57a0}.tone-5{color:#93785e}
+.dojo-guide{background:var(--paper);color:var(--ink);border-radius:18px;padding:12px 18px;display:grid;gap:5px}
+.dojo-guide .shown{font-size:22px;font-weight:700}.dojo-guide .hz{font-size:27px}
+.notebook-search{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--gold);background:var(--paper);color:var(--ink);font-size:16px}
+.notebook-list{max-height:38vh;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:6px}
+.notebook-list button{display:grid;grid-template-columns:44px 1fr;gap:2px 8px;text-align:left;align-items:center;font-size:13px}
+.notebook-list .pic{width:42px;height:42px;grid-row:span 2}.notebook-list .hz{font-size:16px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(prefers-reduced-motion:no-preference){.bubble{animation:pop .25s ease-out}@keyframes pop{from{transform:translateY(6px);opacity:0}}}
 </style>
@@ -309,7 +323,8 @@ function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t
 const ASSET_MAP={};
 /* __ASSET_MAP_END__ */
 const assetUrl=p=>ASSET_MAP[p]||p;
-const cardArt=(id,cls='')=>`<img class="card-art${cls?' '+cls:''}" src="${assetUrl(`assets/vocab/${id}.webp`)}" alt="" loading="eager" decoding="async">`;
+const VOCAB_ART=new Set("xiansheng chaogu nver qian re shengbing gou mai qiche naicha qishui gaoxing pijiu dache shuijiao huoche xiao cai kan pengyou shangdian leng shui feiji da qipaoshui cha yizi mao lvcha xiaxue zuo dianshi xie shuiguo he dianhua baba kele sudashui motuoche shu kaiche diannao mama xuesheng rinei yiyuan mifan ren yifu yisheng jia pingguo che dianying fandian kekoukele tongxue bingqilin chi piaoliang chuzuche ditie xuexiao chezhan laoshi gongjiaoche shufu qiyou xiaojie erzi xiayu zhuozi ting".split(' '));
+const cardArt=(id,cls='')=>!VOCAB_ART.has(id)&&typeof W!=='undefined'&&W[id]?`<span class="type-art${cls?' '+cls:''}" aria-label="${esc(W[id].en)}"><span class="type-mark">✦ HSK 1 · ${esc(W[id].en)} ✦</span><strong>${esc(W[id].hz)}</strong><small>${esc(W[id].py)}</small></span>`:`<img class="card-art${cls?' '+cls:''}" src="${assetUrl(`assets/vocab/${id}.webp`)}" alt="" loading="eager" decoding="async">`;
 const sceneArt=(id,cls='')=>`<img class="scene-art${cls?' '+cls:''}" src="${assetUrl(`assets/scenes/${id}.webp`)}" alt="" loading="eager" decoding="async">`;
 function picHtml(id,cls=''){return `<span class="pic${cls?' '+cls:''}">${cardArt(id)}</span>`}
 
@@ -396,8 +411,88 @@ const W={
  da:{hz:'大',py:'dà',en:'big'},
  xiao:{hz:'小',py:'xiǎo',en:'small'},
  gaoxing:{hz:'高兴',py:'gāoxìng',en:'happy'},
- piaoliang:{hz:'漂亮',py:'piàoliang',en:'pretty / beautiful'}
+ piaoliang:{hz:'漂亮',py:'piàoliang',en:'pretty / beautiful'},
+ // HSK 1 Number Dojo, calendar, people and opposites
+ hsk_ba_516b:{hz:"八",py:"bā",en:"eight"},
+ hsk_er_4e8c:{hz:"二",py:"èr",en:"two (counting)"},
+ hsk_jiu_4e5d:{hz:"九",py:"jiǔ",en:"nine"},
+ hsk_ling_96f6:{hz:"零",py:"líng",en:"zero"},
+ hsk_liu_516d:{hz:"六",py:"liù",en:"six"},
+ hsk_mang_5fd9:{hz:"忙",py:"máng",en:"busy"},
+ hsk_qi_4e03:{hz:"七",py:"qī",en:"seven"},
+ hsk_san_4e09:{hz:"三",py:"sān",en:"three"},
+ hsk_shi_5341:{hz:"十",py:"shí",en:"ten"},
+ hsk_si_56db:{hz:"四",py:"sì",en:"four"},
+ hsk_wu_4e94:{hz:"五",py:"wǔ",en:"five"},
+ hsk_xin_65b0:{hz:"新",py:"xīn",en:"new"},
+ hsk_bai_767e:{hz:"百",py:"bǎi",en:"hundred"},
+ hsk_ban_534a:{hz:"半",py:"bàn",en:"half"},
+ hsk_dajia_59275bb6:{hz:"大家",py:"dàjiā",en:"everyone"},
+ hsk_daxuesheng_59275b66751f:{hz:"大学生",py:"dàxuéshēng",en:"university student"},
+ hsk_di_7b2c:{hz:"第",py:"dì",en:"-th (ordinal prefix)"},
+ hsk_didi_5f1f5f1f:{hz:"弟弟",py:"dìdi",en:"younger brother"},
+ hsk_dian_70b9:{hz:"点",py:"diǎn",en:"o'clock"},
+ hsk_dui_5bf9:{hz:"对",py:"duì",en:"right / correct"},
+ hsk_duo_591a:{hz:"多",py:"duō",en:"many"},
+ hsk_duoshao_591a5c11:{hz:"多少",py:"duōshao",en:"how much / how many?"},
+ hsk_fen_5206:{hz:"分",py:"fēn",en:"minute (clock) · fen (cent)"},
+ hsk_fenzhong_5206949f:{hz:"分钟",py:"fēnzhōng",en:"minute"},
+ hsk_gege_54e554e5:{hz:"哥哥",py:"gēge",en:"older brother"},
+ hsk_gui_8d35:{hz:"贵",py:"guì",en:"expensive"},
+ hsk_haizi_5b695b50:{hz:"孩子",py:"háizi",en:"child"},
+ hsk_hao_597d:{hz:"好",py:"hǎo",en:"good"},
+ hsk_haochi_597d5403:{hz:"好吃",py:"hǎochī",en:"tasty"},
+ hsk_haokan_597d770b:{hz:"好看",py:"hǎokàn",en:"good-looking"},
+ hsk_haoting_597d542c:{hz:"好听",py:"hǎotīng",en:"pleasant to hear"},
+ hsk_haowanr_597d73a9513f:{hz:"好玩儿",py:"hǎowánr",en:"fun"},
+ hsk_hao_53f7:{hz:"号",py:"hào",en:"day of the month · number"},
+ hsk_ji_51e0:{hz:"几",py:"jǐ",en:"how many? (small numbers)"},
+ hsk_jiejie_59d059d0:{hz:"姐姐",py:"jiějie",en:"older sister"},
+ hsk_jinnian_4eca5e74:{hz:"今年",py:"jīnnián",en:"this year"},
+ hsk_jintian_4eca5929:{hz:"今天",py:"jīntiān",en:"today"},
+ hsk_kuai_5757:{hz:"块",py:"kuài",en:"kuai (spoken yuan)"},
+ hsk_liang_4e24:{hz:"两",py:"liǎng",en:"two (before a measure word)"},
+ hsk_meimei_59b959b9:{hz:"妹妹",py:"mèimei",en:"younger sister"},
+ hsk_mingnian_660e5e74:{hz:"明年",py:"míngnián",en:"next year"},
+ hsk_mingtian_660e5929:{hz:"明天",py:"míngtiān",en:"tomorrow"},
+ hsk_nan_7537:{hz:"男",py:"nán",en:"male"},
+ hsk_nanpengyou_7537670b53cb:{hz:"男朋友",py:"nánpéngyou",en:"boyfriend"},
+ hsk_nian_5e74:{hz:"年",py:"nián",en:"year"},
+ hsk_nu_5973:{hz:"女",py:"nǚ",en:"female"},
+ hsk_nupengyou_5973670b53cb:{hz:"女朋友",py:"nǚpéngyou",en:"girlfriend"},
+ hsk_nushi_597358eb:{hz:"女士",py:"nǚshì",en:"lady"},
+ hsk_pianyi_4fbf5b9c:{hz:"便宜",py:"piányi",en:"cheap"},
+ hsk_qian_5343:{hz:"千",py:"qiān",en:"thousand"},
+ hsk_qunian_53bb5e74:{hz:"去年",py:"qùnián",en:"last year"},
+ hsk_ri_65e5:{hz:"日",py:"rì",en:"day (of the month)"},
+ hsk_shao_5c11:{hz:"少",py:"shǎo",en:"few"},
+ hsk_sui_5c81:{hz:"岁",py:"suì",en:"years old"},
+ hsk_wan_665a:{hz:"晚",py:"wǎn",en:"late"},
+ hsk_xiaopengyou_5c0f670b53cb:{hz:"小朋友",py:"xiǎopéngyǒu",en:"kid (friendly)"},
+ hsk_xiaoshi_5c0f65f6:{hz:"小时",py:"xiǎoshí",en:"hour"},
+ hsk_xiaoxuesheng_5c0f5b66751f:{hz:"小学生",py:"xiǎoxuéshēng",en:"primary school student"},
+ hsk_xingqi_661f671f:{hz:"星期",py:"xīngqī",en:"week"},
+ hsk_xingqiri_661f671f65e5:{hz:"星期日",py:"xīngqīrì",en:"Sunday (written)"},
+ hsk_xingqitian_661f671f5929:{hz:"星期天",py:"xīngqītiān",en:"Sunday (spoken)"},
+ hsk_yi_4e00:{hz:"一",py:"yī",en:"one"},
+ hsk_yiban_4e00534a:{hz:"一半",py:"yíbàn",en:"one half (of something)"},
+ hsk_yuan_5143:{hz:"元",py:"yuán",en:"yuan"},
+ hsk_yue_6708:{hz:"月",py:"yuè",en:"month"},
+ hsk_zao_65e9:{hz:"早",py:"zǎo",en:"early"},
+ hsk_zhen_771f:{hz:"真",py:"zhēn",en:"really"},
+ hsk_zhongxuesheng_4e2d5b66751f:{hz:"中学生",py:"zhōngxuéshēng",en:"middle-school student"},
+ hsk_zuotian_66285929:{hz:"昨天",py:"zuótiān",en:"yesterday"},
+ hsk_chuan_7a7f:{hz:'穿',py:'chuān',en:'wear'},
+ hsk_daxue_59275b66:{hz:'大学',py:'dàxué',en:'university'},
+ hsk_kai_5f00:{hz:'开',py:'kāi',en:'open'},
+ hsk_kanbing_770b75c5:{hz:'看病',py:'kànbìng',en:'see a doctor'},
+ hsk_wanfan_665a996d:{hz:'晚饭',py:'wǎnfàn',en:'dinner'},
+ hsk_zaofan_65e9996d:{hz:'早饭',py:'zǎofàn',en:'breakfast'},
+ hsk_dushu_8bfb4e66:{hz:'读书',py:'dúshū',en:'read books / study'},
+ hsk_gongsi_516c53f8:{hz:'公司',py:'gōngsī',en:'company'},
+ hsk_hanzi_6c495b57:{hz:'汉字',py:'Hànzì',en:'Chinese characters'}
 };
+const HSK1_IDS={numbers:["hsk_ba_516b","hsk_er_4e8c","hsk_jiu_4e5d","hsk_ling_96f6","hsk_liu_516d","hsk_qi_4e03","hsk_san_4e09","hsk_shi_5341","hsk_si_56db","hsk_wu_4e94","hsk_bai_767e","hsk_ban_534a","hsk_di_7b2c","hsk_dian_70b9","hsk_duoshao_591a5c11","hsk_fen_5206","hsk_fenzhong_5206949f","hsk_gui_8d35","hsk_hao_53f7","hsk_ji_51e0","hsk_kuai_5757","hsk_liang_4e24","hsk_pianyi_4fbf5b9c","hsk_qian_5343","hsk_sui_5c81","hsk_xiaoshi_5c0f65f6","hsk_yi_4e00","hsk_yiban_4e00534a","hsk_yuan_5143"],calendar:["hsk_jinnian_4eca5e74","hsk_jintian_4eca5929","hsk_mingnian_660e5e74","hsk_mingtian_660e5929","hsk_nian_5e74","hsk_qunian_53bb5e74","hsk_ri_65e5","hsk_xingqi_661f671f","hsk_xingqiri_661f671f65e5","hsk_xingqitian_661f671f5929","hsk_yue_6708","hsk_zuotian_66285929"],people:["hsk_dajia_59275bb6","hsk_daxuesheng_59275b66751f","hsk_didi_5f1f5f1f","erzi","hsk_gege_54e554e5","hsk_haizi_5b695b50","hsk_jiejie_59d059d0","hsk_meimei_59b959b9","hsk_nan_7537","hsk_nanpengyou_7537670b53cb","hsk_nu_5973","nver","hsk_nupengyou_5973670b53cb","hsk_nushi_597358eb","ren","tongxue","xiansheng","hsk_xiaopengyou_5c0f670b53cb","hsk_xiaoxuesheng_5c0f5b66751f","hsk_zhongxuesheng_4e2d5b66751f"],adjectives:["da","hsk_mang_5fd9","re","xiao","hsk_xin_65b0","hsk_dui_5bf9","hsk_duo_591a","hsk_hao_597d","hsk_haochi_597d5403","hsk_haokan_597d770b","hsk_haoting_597d542c","hsk_haowanr_597d73a9513f","hsk_shao_5c11","hsk_wan_665a","hsk_zao_65e9","hsk_zhen_771f"]};
 Object.keys(W).forEach(id=>{W[id].pic=cardArt(id)});
 const MARKET_ITEMS=['shui','pijiu','qishui','kele','naicha','lvcha','qipaoshui','sudashui','mifan','bingqilin'];
 const PH={
@@ -413,7 +508,7 @@ const PH={
 const U=['líng','yī','èr','sān','sì','wǔ','liù','qī','bā','jiǔ'],UH='零一二三四五六七八九';
 function num(n,money){
  if(n===2&&money)return{py:'liǎng',hz:'两'};
- if(n===100)return{py:'yìbǎi',hz:'一百'};
+ if(n>=100){const h=Math.floor(n/100),rest=n%100,head=h===10?'yìqiān':(h===1?'yìbǎi':U[h]+'bǎi'),hzHead=h===10?'一千':UH[h]+'百';if(!rest)return{py:head,hz:hzHead};const tail=num(rest);return{py:head+(rest<10?' líng ':' ')+tail.py,hz:hzHead+(rest<10?'零':'')+tail.hz}}
  if(n<10)return{py:U[n],hz:UH[n]};
  const t=Math.floor(n/10),u=n%10;
  let py=(t>1?U[t]:'')+'shí',hz=(t>1?UH[t]:'')+'十';
@@ -504,7 +599,7 @@ const GAMES=[
  {id:'dojo',name:'Number Dojo',hz:'数字道场',py:'shùzì dàochǎng',pics:[],
   txt:'Hear prices, solve sums and spot similar sounds.'},
  {id:'album',name:'Picture Words',hz:'看图说话',py:'kàn tú shuōhuà',pics:['qiche','qiyou','feiji'],
-  txt:'HSK 1 & notes: 75 illustrated cards across topic decks, plus sentences.'}
+  txt:'HSK 1 & notes: illustrated cards and new number, people and opposites decks.'}
 ];
 function gameStat(id){
  if(id==='market')return PROG.stars.map(s=>'★'.repeat(s)+'☆'.repeat(3-s)).join(' ');
@@ -922,19 +1017,35 @@ const DM={
  arith10:{name:'Plus & minus to 10',hz:'加减',txt:'sān … jiā … sì. Answers 0–10, zero included. Like your ChatGPT drill, but the game keeps score.'},
  arith20:{name:'Up to 20',hz:'二十以内',txt:'Operands and answers up to 20: shí\'èr jiǎn wǔ.'},
  big:{name:'Big numbers',hz:'大数字',txt:'25, 50, 75, 100 and friends. Hear it, tap it.'},
- pairs:{name:'Sound pairs',hz:'听音',txt:'liù or jiǔ? sì or shí? jiā or jiǎn? yì bēi or yì bǎi? One word, two choices.'}
+ pairs:{name:'Sound pairs',hz:'听音',txt:'liù or jiǔ? sì or shí? jiā or jiǎn? yì bēi or yì bǎi? One word, two choices.'},
+ hskNumbers:{name:'HSK 1 · Numbers 0–1000',hz:'零到一千',txt:'Digits, 两, 半, 一半, 第 and 号. Listen and choose the English meaning.'},
+ hskPrices:{name:'HSK 1 · Prices & amounts',hz:'价钱',txt:'元, 块, 贵, 便宜, 多少 and 几.'},
+ hskClock:{name:'HSK 1 · Clock & age',hz:'时间',txt:'点, 分, 分钟, 小时 and 岁.'},
+ hskCalendar:{name:'HSK 1 · Calendar',hz:'日历',txt:'Years, months, days, weekdays and yesterday / today / tomorrow.'}
 };
+const DOJO_HSK={
+ hskNumbers:HSK1_IDS.numbers.filter(id=>!['元','块','贵','便宜','多少','几','分','分钟','小时','点','岁'].includes(W[id].hz)),
+ hskPrices:HSK1_IDS.numbers.filter(id=>['元','块','贵','便宜','多少','几'].includes(W[id].hz)),
+ hskClock:HSK1_IDS.numbers.filter(id=>['分','分钟','小时','点','岁'].includes(W[id].hz)),
+ hskCalendar:HSK1_IDS.calendar
+};
+const tonePy=py=>py.split(/(\s+|[-'’])/).map(s=>{const c=/[āēīōūǖ]/i.test(s)?1:/[áéíóúǘ]/i.test(s)?2:/[ǎěǐǒǔǚ]/i.test(s)?3:/[àèìòùǜ]/i.test(s)?4:5;return `<span class="tone-${c}">${esc(s)}</span>`}).join('');
 const PAIRS=[
  {k:'liu',a:['六','liù','6'],b:['九','jiǔ','9']},{k:'liu',a:['六','liù','6'],b:['两','liǎng','2']},
  {k:'sishi',a:['四','sì','4'],b:['十','shí','10']},{k:'sishi',a:['四','sì','4'],b:['七','qī','7']},
  {k:'jiajian',a:['加','jiā','+'],b:['减','jiǎn','−']},{k:'beibai',a:['一杯','yì bēi','cup'],b:['一百','yì bǎi','100']},
  {k:'ling',a:['零','líng','0'],b:['六','liù','6']},{k:'liang',a:['两杯','liǎng bēi','cup2'],b:['六杯','liù bēi','cup6']}
 ];
-function newDojo(mode){D={mode,i:0,n:10,first:0,hinted:0,fixed:0,q:null,tries:0,hint:false,done:false,picked:[],log:[],over:false};nextDojo();SCREEN='dojo';render();setTimeout(()=>say(D.q.say),300)}
+function dojoAutoSay(delay){const session=D,question=D.q;setTimeout(()=>{if(D===session&&D.q===question&&SCREEN==='dojo')say(question.say)},delay)}
+function newDojo(mode){D={mode,i:0,n:10,first:0,hinted:0,fixed:0,q:null,tries:0,hint:false,done:false,picked:[],log:[],over:false,pool:DOJO_HSK[mode]?shuffle(DOJO_HSK[mode]):[]};nextDojo();SCREEN='dojo';render();dojoAutoSay(300)}
 function qKeys(nums,op){const k=[];if(nums.some(n=>n===6||n===9))k.push('liu');if(nums.includes(0))k.push('ling');if(nums.some(n=>n===4||n===10))k.push('sishi');if(op!==undefined)k.push('jiajian');return k}
 function nextDojo(){
  const m=D.mode;let q;
- if(m==='arith10'||m==='arith20'){
+ if(DOJO_HSK[m]){
+  if(!D.pool.length)D.pool=shuffle(DOJO_HSK[m]);
+  const id=D.pool.pop(),word=W[id],others=shuffle(DOJO_HSK[m].filter(x=>x!==id)).slice(0,3);
+  q={say:word.hz,py:word.py,en:word.en,ans:id,keys:[id],after:word.hz,afterPy:word.py,opts:shuffle([id,...others]),hsk:true};
+ }else if(m==='arith10'||m==='arith20'){
   const mx=m==='arith10'?10:20,c=[];
   for(let i=0;i<400&&c.length<30;i++){const plus=Math.random()<.5;let a=Math.floor(Math.random()*(mx+1)),b=Math.floor(Math.random()*(mx+1));
    if(plus&&a+b>mx)continue;if(!plus&&b>a)[a,b]=[b,a];const r=plus?a+b:a-b;if(m==='arith20'&&a<=10&&b<=10&&r<=10)continue;
@@ -965,10 +1076,10 @@ function renderDojo(){
  const right=`<div class="score"><span>Question <b>${D.i+1}</b>/${D.n}</span><span>First try <b>${D.first}</b></span></div>`;
  return topbar(DM[D.mode].name,'数字道场',right)+`<main style="display:grid;gap:14px;max-width:900px">
  <div class="ear"><button class="play" data-act="dplay">▶ ${D.done?'Hear it again':'Listen'}</button>
-  ${showPy?`<div class="shown">${D.done?q.afterPy:q.py}</div>${hzSpan(D.done?q.after:q.say)}`:`<button class="ghost" data-act="dhint">Show pinyin (counts as a hint)</button>`}
+  ${q.hsk?`<div class="dojo-guide">${hzSpan(q.say)}<div class="shown">${tonePy(q.py)}</div><div>${O.eng?esc(q.en):''}</div></div>`:showPy?`<div class="shown">${tonePy(D.done?q.afterPy:q.py)}</div>${hzSpan(D.done?q.after:q.say)}`:`<button class="ghost" data-act="dhint">Show pinyin (counts as a hint)</button>`}
   ${D.done?`<p style="margin:0;color:var(--gold);font-weight:700">${D.tries===1&&!D.hint?'First try!':D.tries===1?'Right, with a hint.':'Got it on try '+D.tries+'.'}</p>`:'<p style="margin:0;color:var(--muted)">Say it out loud first, then tap. Replaying is free.</p>'}
  </div>
- <div class="${q.pair||D.mode==='big'?'opts':'pad'}">${q.opts.map(o=>`<button data-act="dans" data-v="${esc(o)}" class="${D.done&&String(o)===String(q.ans)?'right':D.picked.includes(String(o))?'wrong':''}" ${D.done?'disabled':''}>${optFace(o)}</button>`).join('')}</div>
+ <div class="${q.hsk||q.pair||D.mode==='big'?'opts':'pad'}">${q.opts.map(o=>`<button data-act="dans" data-v="${esc(o)}" class="${D.done&&String(o)===String(q.ans)?'right':D.picked.includes(String(o))?'wrong':''}" ${D.done?'disabled':''}>${q.hsk?`<span class="py">${tonePy(W[o].py)}</span>${hzSpan(W[o].hz)}${O.eng?`<small>${esc(W[o].en)}</small>`:''}`:optFace(o)}</button>`).join('')}</div>
  ${D.done?`<div class="btns" style="margin-top:0"><button class="gold" data-act="dnext">${D.i+1>=D.n?'See results':'Next question'}</button></div>`:''}</main>`;
 }
 function dojoAct(a,v){
@@ -983,7 +1094,7 @@ function dojoAct(a,v){
    D.log.push({py:D.q.afterPy,hz:D.q.after,first:D.tries===1&&!D.hint});say(D.q.after)}
   else{D.picked.push(String(v));D.q.keys.forEach(k=>miss(k,D.tries===1?2:1));say(D.q.say)}
   render();return}
- if(a==='dnext'){D.i++;if(D.i>=D.n){endDojo();return}nextDojo();render();setTimeout(()=>say(D.q.say),250);return}
+ if(a==='dnext'){D.i++;if(D.i>=D.n){endDojo();return}nextDojo();render();dojoAutoSay(250);return}
 }
 function endDojo(){
  D.over=true;const k=D.mode;if(PROG.dojo[k]==null||D.first>PROG.dojo[k])PROG.dojo[k]=D.first;PROG.plays++;save();
@@ -1004,7 +1115,11 @@ const DECKS=[
  {id:'people',name:'HSK 1 People',ids:['baba','mama','erzi','nver','laoshi','xuesheng','yisheng','pengyou','tongxue','xiansheng','xiaojie','ren'],sent:false},
  {id:'things',name:'HSK 1 Things',ids:['pingguo','shuiguo','cai','cha','shu','diannao','dianshi','dianhua','zhuozi','yizi','yifu','qian'],sent:false},
  {id:'places',name:'HSK 1 Places & Weather',ids:['jia','xuexiao','yiyuan','fandian','shangdian','dianying','xiayu','xiaxue','re','leng','shengbing','shufu'],sent:false},
- {id:'actions',name:'HSK 1 Actions',ids:['chi','he','shuijiao','kan','ting','xie','mai','zuo','da','xiao','gaoxing','piaoliang'],sent:false}
+ {id:'actions',name:'HSK 1 Actions',ids:['chi','he','shuijiao','kan','ting','xie','mai','zuo','da','xiao','gaoxing','piaoliang'],sent:false},
+ {id:'hsk-numbers',name:'HSK 1 Numbers & Calendar',ids:[...HSK1_IDS.numbers,...HSK1_IDS.calendar],sent:false},
+ {id:'hsk-people',name:'HSK 1 People & Roles',ids:HSK1_IDS.people,sent:false},
+ {id:'hsk-opposites',name:'HSK 1 Opposites & Adjectives',ids:HSK1_IDS.adjectives,sent:false},
+ {id:'hsk-rehomes',name:'HSK 1 Daily Life & Places',ids:['hsk_chuan_7a7f','hsk_daxue_59275b66','hsk_kai_5f00','hsk_kanbing_770b75c5','hsk_wanfan_665a996d','hsk_zaofan_65e9996d','hsk_dushu_8bfb4e66','hsk_gongsi_516c53f8','hsk_hanzi_6c495b57','jia','mai','shangdian','xiayu','cai','fandian','shengbing','ting','zuo'],sent:false}
 ];
 const getDeck=id=>DECKS.find(d=>d.id===(id||O.deck))||DECKS[0];
 const GROUPS=[
@@ -1029,7 +1144,8 @@ const GROUPS=[
  ['shengbing','shufu','yiyuan','yisheng','shuijiao'],
  ['chi','he','shuijiao','zuo','mai'],
  ['kan','ting','xie','shu','dianying'],
- ['da','xiao','gaoxing','piaoliang','re','leng','shufu']
+ ['da','xiao','gaoxing','piaoliang','re','leng','shufu'],
+ HSK1_IDS.numbers,HSK1_IDS.calendar,HSK1_IDS.people,HSK1_IDS.adjectives
 ];
 const SAME=[['che','qiche','kaiche'],['dache','chuzuche'],['cha','lvcha'],['pingguo','shuiguo']];
 const clash=(a,b)=>SAME.some(g=>g.includes(a)&&g.includes(b));
@@ -1117,7 +1233,7 @@ function renderAlbum(){
  document.body.classList.toggle('hide-hz',!O.hz);
  const q=A.q,dk=getDeck(A.deck);
  const mastered=dk.ids.filter(id=>(PROG.seen[id]||0)>0).length;
- const deckBar=`<div class="deckbar"><div class="deck-meta"><span>Deck: <b>${dk.name}</b> (${dk.ids.length} cards)</span><span><b>${mastered}/${dk.ids.length}</b> mastered</span></div>${DECKS.map(d=>`<button class="deckbtn" data-act="adeck" data-v="${d.id}" aria-pressed="${d.id===dk.id}">${d.name} (${d.ids.length})</button>`).join('')}</div>`;
+ const deckBar=`<div class="deckbar"><div class="deck-meta"><span>Deck: <b>${dk.name}</b> (${dk.ids.length} cards)</span><span><b>${mastered}/${dk.ids.length}</b> mastered</span></div>${DECKS.map(d=>`<button class="deckbtn" data-act="adeck" data-v="${d.id}" aria-pressed="${d.id===dk.id}">${d.name} (${d.ids.length})</button>`).join('')}</div><details class="box"><summary>Notebook · Search all ${ALB.length} words</summary><input class="notebook-search" type="search" placeholder="Search 汉字, pinyin or English" aria-label="Search Notebook"><div class="notebook-list">${ALB.map(id=>`<button data-act="hear" data-v="${esc(W[id].hz)}" data-search="${esc([W[id].hz,W[id].py,W[id].en].join(' ').toLowerCase())}">${picHtml(id)}${hzSpan(W[id].hz)}<span>${esc(W[id].py)} · ${esc(W[id].en)}</span></button>`).join('')}</div></details>`;
  const right=`<div class="score"><span>Card <b>${A.i+1}</b>/${A.n}</span><span>Score <b>${A.score}</b></span><span>Streak <b>${A.streak}</b></span></div>`;
  // English on choices: after the card ends, on peek / study mode, or on a choice you already tried
  const showEn=k=>O.eng&&(A.done||A.peek||O.peek||A.picked.includes(k));
@@ -1203,6 +1319,7 @@ function act(a,v){
 }
 function showCopy(t){openOv(`<h2>Copy this</h2><p>Select all and copy it into your Mandarin Practice Log.</p><textarea style="width:100%;min-height:200px;font:14px/1.4 monospace">${esc(t)}</textarea><div class="btns"><button data-act="closeov">Done</button></div>`)}
 
+document.addEventListener('input',e=>{if(!e.target.matches('.notebook-search'))return;const query=e.target.value.trim().toLowerCase();e.target.closest('details').querySelectorAll('[data-search]').forEach(row=>row.hidden=!row.dataset.search.includes(query))});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;act(b.dataset.act,b.dataset.v)});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#ov').hidden){if(SCREEN==='market'&&S&&!S.over)closeOv();else if(!(S&&S.over)&&!(P&&P.over)&&!(D&&D.over)&&!(A&&A.over))closeOv()}else if(SCREEN==='market'&&S&&!S.over)openPause()});
 
