@@ -11,20 +11,22 @@ Then each game is loaded in Chromium desktop (1280x800), Chromium mobile (390x84
 path is played, and any console error, page error, failed or external request fails the run.
 
 Usage: uv run --no-project --with playwright python scripts/verify_hsk1_300.py [--no-e2e]
+Set ARCADE_BUILD=/path/to/build.html to test an Arcade build from a worktree.
 """
 import base64
 import collections
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
-MANIFEST = Path('/Users/lucy/Obsidian/AI Company Brain/Plans/Mandarin/hsk1-master-map.json')
+MANIFEST = (Path.home() / 'Obsidian/AI Company Brain/Plans/Mandarin/hsk1-master-map.json')
 BUILDS = {
-    'photo-market': Path('/Users/lucy/dev/photo-market/mandarin/index.html'),
-    'mandarin-arcade': Path('/Users/lucy/dev/mandarin-arcade/dist/mandarin-arcade-offline.html'),
-    'mandarin-blueprint': Path('/Users/lucy/dev/magnet-rail-desk/dist/magnet-rail-desk-offline.html'),
-    'street-talk': Path('/Users/lucy/dev/vacation-games/street-talk-mandarin/dist/street-talk-mandarin-offline.html'),
+    'photo-market': (Path.home() / 'dev/photo-market/mandarin/index.html'),
+    'mandarin-arcade': Path(os.environ.get('ARCADE_BUILD', Path.home() / 'dev/mandarin-arcade/dist/mandarin-arcade-offline.html')),
+    'mandarin-blueprint': (Path.home() / 'dev/magnet-rail-desk/dist/magnet-rail-desk-offline.html'),
+    'street-talk': (Path.home() / 'dev/vacation-games/street-talk-mandarin/dist/street-talk-mandarin-offline.html'),
 }
 EXPECTED = {'photo-market': 59, 'mandarin-arcade': 95, 'mandarin-blueprint': 105, 'street-talk': 41}
 

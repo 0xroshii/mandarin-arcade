@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 URL = (ROOT / 'dist/mandarin-arcade-offline.html').as_uri()
-words = [w for w in json.loads(Path('/Users/lucy/Obsidian/AI Company Brain/Plans/Mandarin/hsk1-master-map.json').read_text())['words'] if w['primary_game'] == 'mandarin-arcade']
+words = [w for w in json.loads((Path.home() / 'Obsidian/AI Company Brain/Plans/Mandarin/hsk1-master-map.json').read_text())['words'] if w['primary_game'] == 'mandarin-arcade']
 assert len(words) == 95
 original = [w for w in words if w['sub_group'] != 'arcade_photo_rehomes']
 assert len(original) == 77

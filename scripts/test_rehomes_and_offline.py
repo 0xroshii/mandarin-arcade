@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 HTML = ROOT / 'dist/mandarin-arcade-offline.html'
-MANIFEST = Path('/Users/lucy/Obsidian/AI Company Brain/Plans/Mandarin/hsk1-master-map.json')
+MANIFEST = (Path.home() / 'Obsidian/AI Company Brain/Plans/Mandarin/hsk1-master-map.json')
 rows = [w for w in json.loads(MANIFEST.read_text())['words'] if w['sub_group'] == 'arcade_photo_rehomes']
 assert len(rows) == 18
 assert 'href="manifest.webmanifest"' not in HTML.read_text()

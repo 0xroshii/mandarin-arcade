@@ -198,6 +198,8 @@ h2.where small{font:400 14px 'Noto Sans',sans-serif;color:var(--muted);margin-le
 .opts button.wrong{background:#6b2030;color:var(--paper)}
 .opts.sent button{justify-items:start;text-align:left}
 .opts.sent{grid-template-columns:minmax(0,1fr)}
+.hsk-cue{display:grid;gap:6px;padding:20px 16px;text-align:center;border-radius:14px;background:rgba(255,243,223,.09)}
+.hsk-cue strong{font-size:24px;line-height:1.25}
 .photo{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;background:var(--paper);border-radius:22px;padding:18px;min-height:200px;color:var(--ink)}
 .photo .pic{width:min(28vh,180px);height:min(28vh,180px)}
 .photo .pic.sm{width:min(18vh,120px);height:min(18vh,120px)}
@@ -1121,6 +1123,37 @@ const DECKS=[
  {id:'hsk-opposites',name:'HSK 1 Opposites & Adjectives',ids:HSK1_IDS.adjectives,sent:false},
  {id:'hsk-rehomes',name:'HSK 1 Daily Life & Places',ids:['hsk_chuan_7a7f','hsk_daxue_59275b66','hsk_kai_5f00','hsk_kanbing_770b75c5','hsk_wanfan_665a996d','hsk_zaofan_65e9996d','hsk_dushu_8bfb4e66','hsk_gongsi_516c53f8','hsk_hanzi_6c495b57','jia','mai','shangdian','xiayu','cai','fandian','shengbing','ting','zuo'],sent:false}
 ];
+/* __HSK_SENT_START__ */
+const HSK_SENT=[
+ ["Doing, done, wanting",[["我在吃饭。","Wǒ zài chī fàn.","I am eating."],["我吃饭了。","Wǒ chī fàn le.","I have eaten."],["我想吃饭。","Wǒ xiǎng chī fàn.","I want to eat."]]],
+ ["On, under",[["书在桌子上。","Shū zài zhuōzi shàng.","The book is on the table."],["书在椅子上。","Shū zài yǐzi shàng.","The book is on the chair."],["书在桌子下。","Shū zài zhuōzi xià.","The book is under the table."]]],
+ ["Whose teacher",[["他是我的老师。","Tā shì wǒ de lǎoshī.","He is my teacher."],["你是我的老师。","Nǐ shì wǒ de lǎoshī.","You are my teacher."],["我是他的老师。","Wǒ shì tā de lǎoshī.","I am his teacher."]]],
+ ["What do you want",[["你要喝什么？","Nǐ yào hē shénme?","What do you want to drink?"],["你要吃什么？","Nǐ yào chī shénme?","What do you want to eat?"],["你要买什么？","Nǐ yào mǎi shénme?","What do you want to buy?"]]],
+ ["Where",[["你去哪儿？","Nǐ qù nǎr?","Where are you going?"],["你在哪儿？","Nǐ zài nǎr?","Where are you?"],["你住哪儿？","Nǐ zhù nǎr?","Where do you live?"]]],
+ ["Speaking Chinese",[["我会说汉语。","Wǒ huì shuō Hànyǔ.","I can speak Chinese."],["我不会说汉语。","Wǒ bú huì shuō Hànyǔ.","I cannot speak Chinese."],["我想学习汉语。","Wǒ xiǎng xuéxí Hànyǔ.","I want to study Chinese."]]],
+ ["Time of day",[["我上午去书店。","Wǒ shàngwǔ qù shūdiàn.","I am going to the bookstore in the morning."],["我下午去书店。","Wǒ xiàwǔ qù shūdiàn.","I am going to the bookstore in the afternoon."],["我晚上去书店。","Wǒ wǎnshang qù shūdiàn.","I am going to the bookstore in the evening."]]],
+ ["Have, have not",[["我有一个弟弟。","Wǒ yǒu yí gè dìdi.","I have a younger brother."],["我没有弟弟。","Wǒ méiyǒu dìdi.","I do not have a younger brother."],["你有弟弟吗？","Nǐ yǒu dìdi ma?","Do you have a younger brother?"]]],
+ ["Weather",[["今天天气很好。","Jīntiān tiānqì hěn hǎo.","The weather is good today."],["昨天天气很好。","Zuótiān tiānqì hěn hǎo.","The weather was good yesterday."],["今天天气不好。","Jīntiān tiānqì bù hǎo.","The weather is bad today."]]],
+ ["This, that, whose",[["这是谁的手机？","Zhè shì shéi de shǒujī?","Whose phone is this?"],["那是谁的手机？","Nà shì shéi de shǒujī?","Whose phone is that?"],["这是我的手机。","Zhè shì wǒ de shǒujī.","This is my phone."]]],
+ ["How hot",[["今天有点儿热。","Jīntiān yǒudiǎnr rè.","It is a little hot today."],["今天太热了。","Jīntiān tài rè le.","It is too hot today."],["今天不热。","Jīntiān bú rè.","It is not hot today."]]],
+ ["Work",[["他在医院工作。","Tā zài yīyuàn gōngzuò.","He works at a hospital."],["他在学校工作。","Tā zài xuéxiào gōngzuò.","He works at a school."],["他没有工作。","Tā méiyǒu gōngzuò.","He does not have a job."]]],
+ ["Daily routine",[["我七点起床。","Wǒ qī diǎn qǐchuáng.","I get up at seven."],["我八点上班。","Wǒ bā diǎn shàngbān.","I start work at eight."],["我十点睡觉。","Wǒ shí diǎn shuìjiào.","I go to sleep at ten."]]],
+ ["Knowing people",[["我认识他。","Wǒ rènshi tā.","I know him."],["我不认识他。","Wǒ bú rènshi tā.","I do not know him."],["你认识他吗？","Nǐ rènshi tā ma?","Do you know him?"]]],
+ ["Right now",[["妈妈正在做饭。","Māma zhèngzài zuò fàn.","Mom is cooking."],["妈妈正在打电话。","Māma zhèngzài dǎ diànhuà.","Mom is on the phone."],["妈妈正在看电视。","Māma zhèngzài kàn diànshì.","Mom is watching TV."]]],
+ ["Asking about food",[["这个多少钱？","Zhège duōshao qián?","How much is this?"],["这个好吃吗？","Zhège hǎochī ma?","Is this tasty?"],["这个怎么吃？","Zhège zěnme chī?","How do you eat this?"]]],
+ ["Inside, outside",[["他在房间里。","Tā zài fángjiān lǐ.","He is in the room."],["他在外边。","Tā zài wàibian.","He is outside."],["他不在家。","Tā bú zài jiā.","He is not at home."]]],
+ ["All of us",[["我们都是学生。","Wǒmen dōu shì xuésheng.","We are all students."],["他们都是学生。","Tāmen dōu shì xuésheng.","They are all students."],["我们都不是学生。","Wǒmen dōu bú shì xuésheng.","None of us are students."]]],
+ ["Excuse me",[["请问，你叫什么名字？","Qǐngwèn, nǐ jiào shénme míngzi?","Excuse me, what is your name?"],["请问，现在几点？","Qǐngwèn, xiànzài jǐ diǎn?","Excuse me, what time is it now?"],["请问，医院在哪里？","Qǐngwèn, yīyuàn zài nǎli?","Excuse me, where is the hospital?"]]],
+ ["Opinions",[["我觉得很好看。","Wǒ juéde hěn hǎokàn.","I think it looks good."],["我觉得不好看。","Wǒ juéde bù hǎokàn.","I do not think it looks good."],["你觉得怎么样？","Nǐ juéde zěnmeyàng?","What do you think?"]]],
+ ["Class",[["我们去上课。","Wǒmen qù shàngkè.","We are going to class."],["我们下课了。","Wǒmen xiàkè le.","Our class is over."],["我们今天没有课。","Wǒmen jīntiān méiyǒu kè.","We have no class today."]]],
+ ["Seeing",[["我看见他了。","Wǒ kànjiàn tā le.","I saw him."],["我没有看见他。","Wǒ méiyǒu kànjiàn tā.","I did not see him."],["你看见他了吗？","Nǐ kànjiàn tā le ma?","Did you see him?"]]],
+ ["Please give me",[["请给我一个面包。","Qǐng gěi wǒ yí gè miànbāo.","Please give me a bread roll."],["请给我一些水果。","Qǐng gěi wǒ yìxiē shuǐguǒ.","Please give me some fruit."],["请给我一本书。","Qǐng gěi wǒ yì běn shū.","Please give me a book."]]],
+ ["May I",[["我可以坐这儿吗？","Wǒ kěyǐ zuò zhèr ma?","May I sit here?"],["你可以坐这儿。","Nǐ kěyǐ zuò zhèr.","You may sit here."],["你不能坐这儿。","Nǐ bù néng zuò zhèr.","You cannot sit here."]]]
+];
+/* __HSK_SENT_END__ */
+const HSK_SENT_BY={};
+HSK_SENT.forEach(([topic,rows],g)=>rows.forEach(([hz,py,en],i)=>{HSK_SENT_BY[`hs_${g}_${i}`]={id:`hs_${g}_${i}`,g,topic,hz,py,en}}));
+DECKS.push({id:'hsk-sentences',name:'HSK 1 Sentences',ids:Object.keys(HSK_SENT_BY),sent:'hsk'});
 const getDeck=id=>DECKS.find(d=>d.id===(id||O.deck))||DECKS[0];
 const GROUPS=[
  ['qishui','qipaoshui','sudashui','kele','kekoukele','shui'],
@@ -1188,6 +1221,23 @@ function sentenceQ(sentMode){
  const right=mk(up,false);
  return{kind:'sent',stype:'like',x,up,right,opts:shuffle([right,mk(!up,false),mk(up,true)]),keys:['xihuan',x]};
 }
+// HSK 1 Sentences: the wrong choices are the two look-alikes from the same set
+function hskSentQ(dk){
+ const fresh=dk.ids.filter(x=>!A.used.has(x)&&![...A.used].slice(-2).some(u=>HSK_SENT_BY[u].g===HSK_SENT_BY[x].g));
+ const id=pickW((fresh.length?fresh:dk.ids).map(x=>[x,1+(WT[x]||1)*.8])),right=HSK_SENT_BY[id];
+ A.used.add(id);
+ const opts=shuffle(Object.values(HSK_SENT_BY).filter(s=>s.g===right.g));
+ return{kind:'sent',stype:'hsk',hear:hasVoice()&&(!O.eng||A.i%2===1),right,opts,keys:[id]};
+}
+function hskSentBody(q,cls){
+ const en=O.eng||!hasVoice();
+ const cue=q.hear
+  ?`<div class="ear"><button class="play" data-act="ahear">▶ Listen</button>${A.peek&&!A.done?`<div class="shown">${esc(q.right.py)}</div>`:''}</div><p class="prompt">${O.eng?'What does the sentence mean?':'Which sentence did you hear?'}</p>`
+  :`<div class="hsk-cue"><small>${esc(q.right.topic)}</small><strong>${esc(q.right.en)}</strong></div><p class="prompt">How do you say this in Chinese?</p>`;
+ const peek=q.hear&&!A.done&&!A.peek?'<div class="peek-bar"><button class="ghost peek-btn" data-act="apeek">💡 Peek pinyin</button></div>':'';
+ return `${cue}${peek}<div class="opts sent">${q.opts.map((o,i)=>{const k=String(i),seen=A.done||A.picked.includes(k),zh=!q.hear||!O.eng||seen,tr=en&&((q.hear&&O.eng)||seen||(O.peek&&O.eng));
+  return `<button data-act="aans" data-v="${k}" class="${cls(o===q.right,k)}" ${A.done?'disabled':''}>${zh?`<span class="py">${esc(o.py)}</span>${hzSpan(o.hz)}`:''}${tr?`<span class="en">${esc(o.en)}</span>`:''}</button>`}).join('')}</div>`;
+}
 function albumSentScene(q){
  if(q.stype==='order'){
   const badge=O.eng?`ORDER · ${q.qty} ${q.qty===1?'cup':'cups'} of ${esc(W[q.d].en)}`:`×${q.qty}`;
@@ -1215,9 +1265,10 @@ function newAlbum(deckId){
 }
 function nextAlbum(){
  const dk=getDeck(A.deck);
- const t=!dk.sent?pick(['see','hear']):(A.i<3?pick(['see','hear']):pickW([['see',3],['hear',3],['sent',A.i>=4?4:1]]));
+ const t=dk.sent==='hsk'?'hsk':!dk.sent?pick(['see','hear']):(A.i<3?pick(['see','hear']):pickW([['see',3],['hear',3],['sent',A.i>=4?4:1]]));
  let q;
- if(t==='sent')q=sentenceQ(dk.sent);
+ if(t==='hsk')q=hskSentQ(dk);
+ else if(t==='sent')q=sentenceQ(dk.sent);
  else{
   const fresh=dk.ids.filter(x=>!A.used.has(x));
   const pool=fresh.length?fresh:dk.ids;
@@ -1226,7 +1277,8 @@ function nextAlbum(){
   q={kind:t,id,opts:shuffle([id,...confusers(id,3,dk.ids)]),keys:[id]};
  }
  A.q=q;A.done=false;A.picked=[];A.tries=0;A.peek=false;
- if(t==='hear')setTimeout(()=>say(W[q.id].hz),300);
+ if(t==='hear')setTimeout(()=>{if(A&&A.q===q&&!A.done&&SCREEN==='album')say(W[q.id].hz)},300);
+ if(q.hear)setTimeout(()=>{if(A&&A.q===q&&!A.done&&SCREEN==='album')say(q.right.hz)},300);
 }
 function renderAlbum(){
  if(!A)return '';
@@ -1252,6 +1304,8 @@ function renderAlbum(){
   body=`<div class="ear"><button class="play" data-act="ahear">▶ Listen</button>${reveal?`<div class="shown">${W[q.id].py}</div>${hzSpan(W[q.id].hz)}`:''}${A.done&&O.eng?`<div class="en-line">${esc(W[q.id].en)}</div>`:''}${A.peek&&!A.done?'<small class="cue">Pinyin peeked: now match it to a picture.</small>':''}</div><p class="prompt">Tap the picture you heard.</p>
   ${peekBar(peekBtn('Peek pinyin'))}
   <div class="opts">${q.opts.map(o=>{const sh=A.done||A.picked.includes(o);return `<button data-act="aans" data-v="${o}" aria-label="picture${O.eng?' '+esc(W[o].en):''}${sh?' '+esc(W[o].py):''}" class="${cls(o===q.id,o)}" ${A.done?'disabled':''}>${picHtml(o)}${sh?`<span class="py">${W[o].py}</span>${hzSpan(W[o].hz)}`:''}${O.eng?enSpan(W[o].en):''}</button>`}).join('')}</div>`;
+ }else if(q.stype==='hsk'){
+  body=hskSentBody(q,cls);
  }else{
   body=`${albumSentScene(q)}<p class="prompt">${albumSentPrompt(q)}</p>
   ${peekBar(peekBtn('Peek English'))}
@@ -1261,8 +1315,8 @@ function renderAlbum(){
   const r=q.kind==='sent'?q.right:W[q.id];
   answer=`<div class="answer ans-bar"><span class="py">${r.py}</span>${hzSpan(r.hz)}<div class="en-line">${esc(r.en)}</div></div>`;
  }
- return topbar('Picture Words','看图说话',right)+`<main style="display:grid;gap:14px;max-width:900px">${deckBar}${body}${answer}
- ${A.done?`<div class="btns" style="margin-top:0"><button data-act="ahear">▶ Hear it</button><button class="gold" data-act="anext">${A.i+1>=A.n?'See results':'Next card'}</button></div>`:''}</main>`;
+ return topbar('Picture Words','看图说话',right)+`<main style="display:grid;gap:14px;max-width:900px">${q.stype==='hsk'?'':deckBar}${body}${answer}
+ ${A.done?`<div class="btns" style="margin-top:0"><button data-act="ahear">▶ Hear it</button><button class="gold" data-act="anext">${A.i+1>=A.n?'See results':'Next card'}</button></div>`:''}${q.stype==='hsk'?deckBar:''}</main>`;
 }
 function albumAct(a,v){
  if(!A)return;
@@ -1275,7 +1329,7 @@ function albumAct(a,v){
  if(a==='aans'&&!A.done){
   A.tries++;
   const ok=q.kind==='sent'?q.opts[+v]===q.right:v===q.id;
-  if(ok){A.done=true;if(A.tries===1){A.score++;A.streak++;A.best=Math.max(A.best,A.streak);q.keys.forEach(hit);if(q.kind!=='sent'){PROG.seen[q.id]=(PROG.seen[q.id]||0)+1;save()}}else A.streak=0;
+  if(ok){A.done=true;if(A.tries===1){A.score++;A.streak++;A.best=Math.max(A.best,A.streak);q.keys.forEach(hit);const seenId=q.stype==='hsk'?q.right.id:q.kind!=='sent'?q.id:null;if(seenId){PROG.seen[seenId]=(PROG.seen[seenId]||0)+1;save()}}else A.streak=0;
    A.log.push({py:q.kind==='sent'?q.right.py:W[q.id].py,hz:word(),pic:q.kind==='sent'?undefined:picHtml(q.id),en:enOf(),first:A.tries===1});say(word())}
   else{A.picked.push(String(v));A.streak=0;q.keys.forEach(k=>miss(k,A.tries===1?2:1));
    if(q.kind==='see')say(W[v].hz);if(A.tries>=2){A.done=true;A.log.push({py:q.kind==='sent'?q.right.py:W[q.id].py,hz:word(),en:enOf(),first:false});say(word())}}
