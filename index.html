@@ -870,7 +870,11 @@ function openPause(){
  S.paused=true;
  openOv(`<h2>Paused</h2><p>Time only moves when you act.</p><div class="btns"><button class="gold" data-act="resume">Resume</button><button data-act="restart">Restart this day</button><button data-act="home">Give up and go home</button><button data-act="quit">Back to day select</button></div>`);
 }
+function mandarinDone(){
+ try{if(parent!==window)parent.postMessage({mandarinDone:'mandarin-arcade'},'*')}catch(e){}
+}
 function endDay(win,why){
+ if(win||why==='closed')mandarinDone();
  S.over=true;PROG.plays++;
  const spent=S.budget-S.wallet,bad=S.mist.filter(m=>m.kind!=='over').length,overpay=[];
  for(const b of S.buys){if(!S.list.some(l=>l.id===b.id))continue;
@@ -1005,6 +1009,7 @@ function petsAct(a,v){
  if(a==='pnext'){P.i++;if(P.i>=P.total){endPets();return}nextPet();render();return}
 }
 function endPets(){
+ mandarinDone();
  P.over=true;if(P.first>PROG.pets)PROG.pets=P.first;PROG.plays++;save();
  const stars=P.first>=7?3:P.first>=5?2:P.first>=3?1:0;
  openOv(`<h2>${P.first>=6?'The pets love you!':'Corner closed for today'}</h2><div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
@@ -1099,6 +1104,7 @@ function dojoAct(a,v){
  if(a==='dnext'){D.i++;if(D.i>=D.n){endDojo();return}nextDojo();render();dojoAutoSay(250);return}
 }
 function endDojo(){
+ mandarinDone();
  D.over=true;const k=D.mode;if(PROG.dojo[k]==null||D.first>PROG.dojo[k])PROG.dojo[k]=D.first;PROG.plays++;save();
  openOv(`<h2>${D.first>=8?'Target hit!':'Round done'}</h2><p><b>${D.first}/10</b> first try · ${D.hinted} with a hint · ${D.fixed} corrected. Your notes' target is 8/10, then 10/10.</p>
  <h3>This round</h3>${wordRows(D.log.map(l=>({py:(l.first?'✓ ':'↻ ')+l.py,hz:l.hz,en:''})))}
@@ -1337,6 +1343,7 @@ function albumAct(a,v){
  if(a==='anext'){A.i++;if(A.i>=A.n){endAlbum();return}nextAlbum();render();return}
 }
 function endAlbum(){
+ mandarinDone();
  A.over=true;if(A.score>PROG.album)PROG.album=A.score;PROG.plays++;save();
  openOv(`<h2>${A.score>=8?'Sharp eyes, sharp ears!':'Album closed'}</h2><p><b>${A.score}/${A.n}</b> first try · best streak ${A.best}.</p>
  <h3>Cards this round</h3>${wordRows(A.log.map(l=>({py:(l.first?'✓ ':'↻ ')+l.py,hz:l.hz,en:l.en})))}
