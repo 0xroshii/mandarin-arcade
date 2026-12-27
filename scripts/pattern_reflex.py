@@ -5,9 +5,10 @@ Base and target sentences come from the vault note "Grammar Reflex Drills (18 Ch
 "why not" lines and extra accepted answers were written for this game. Words are separated by spaces; pinyin is
 generated from LEXICON, with tone changes for 不 and 一. Write 词=pinyin to override one reading (得=děi).
 
-  python3 scripts/pattern_reflex.py          rewrite the data block in pattern-reflex.html
+  python3 scripts/pattern_reflex.py          refresh the drills and embedded WebP art in pattern-reflex.html
   python3 scripts/pattern_reflex.py --check  fail if pattern-reflex.html is out of date
 """
+import base64
 import json
 import re
 import sys
@@ -15,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / 'pattern-reflex.html'
+ART = ROOT / 'assets' / 'pattern-reflex'
 BLOCK = re.compile(r'/\* __PATTERN_START__ \*/.*?/\* __PATTERN_END__ \*/', re.S)
 
 LEXICON = dict(w.split('=') for w in """
@@ -504,6 +506,12 @@ if __name__ == '__main__':
     text = PAGE.read_text()
     assert len(BLOCK.findall(text)) == 1, 'marker block missing from pattern-reflex.html'
     new = BLOCK.sub(lambda _: block, text)
+    for name in ('study-room', 'stamp-notebook'):
+        encoded = base64.b64encode((ART / f'{name}.webp').read_bytes()).decode('ascii')
+        # Only replace the two named CSS properties. The UI stays hand-authored.
+        prop = f'--{name}:'
+        new, hits = re.subn(prop + r'.*;$', f'{prop}url("data:image/webp;base64,{encoded}");', new, flags=re.M)
+        assert hits == 1, f'expected one {prop} property in {PAGE.name}'
     if '--check' in sys.argv:
         assert new == text, 'pattern-reflex.html is out of date: run scripts/pattern_reflex.py'
     else:
