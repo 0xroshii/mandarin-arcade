@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="icon" href="data:,">
+<title>Greek Taverna &amp; Agora · Arcade</title>
+<style>
+:root{color-scheme:dark;--bg:#0f1b2d;--bg2:#182a45;--accent:#175c96;--gold:#f5b841;--coral:#e05a47;--paper:#fdf8ee;--ink:#162235;--muted:#b8cae0;--line:#2d466b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;overflow-x:clip;min-height:100vh}
+.gr{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif}
+.rm{font-weight:700}
+small{font-size:13px}
+h2,h3{margin:0}
+button,a.btn-link{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 14px;background:var(--paper);color:var(--ink);font-weight:600;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover:not(:disabled),a.btn-link:hover{filter:brightness(1.06)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--paper);border:2px solid rgba(253,248,238,.35)}
+button.gold{background:var(--gold);color:var(--ink)}
+button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.lights{height:30px;background:
+ radial-gradient(circle at 50% 75%,#ffd87a 0 6px,transparent 7px) 0 0/48px 30px,
+ radial-gradient(circle at 50% 75%,#7ec8f2 0 6px,transparent 7px) 24px 0/48px 30px,
+ radial-gradient(circle at 50% 75%,rgba(255,216,122,.32) 0 13px,transparent 14px) 0 0/24px 30px,
+ linear-gradient(transparent 12px,#35537c 12px 14px,transparent 14px)}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--accent)}
+.ttl{font:800 23px/1.05 Georgia,'Times New Roman',serif}
+.stats{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.stat{display:grid;line-height:1.15}
+.stat b{font-size:21px}
+.stat small{opacity:.88}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tools button{min-height:44px;padding:6px 12px;font-size:14px}
+@media(max-width:760px){header{padding:8px 12px;gap:6px 10px}.ttl{font-size:19px}header .ghost{margin-right:4px!important}.stat b{font-size:18px}.tools{gap:4px}.tools button{padding:4px 10px;font-size:13px}.list{padding:8px 12px;gap:6px}.li{font-size:14px}main{padding:12px}}
+.list{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--bg2);border-bottom:2px solid var(--line)}
+.list .lbl{font-weight:700;color:var(--gold);margin-right:4px}
+.li{display:inline-flex;align-items:center;gap:6px;background:var(--paper);color:var(--ink);border-radius:999px;padding:2px 12px 2px 4px;font-size:15px}
+.li .pic{width:34px;height:34px}
+.li.done{background:var(--gold);text-decoration:line-through}
+main{max-width:1240px;margin:0 auto;padding:16px}
+h2.where{font:800 22px/1.2 Georgia,'Times New Roman',serif;margin:4px 0 12px}
+h2.where small{font:400 14px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--muted);margin-left:8px}
+.pic{display:inline-grid;place-items:center;width:64px;height:64px;flex:none}
+.pic svg{width:100%;height:100%}
+.street{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.stall{display:flex;flex-direction:column;gap:6px;padding:10px;background:var(--bg2);color:var(--paper);border:2px solid var(--line);border-radius:18px;text-align:left;align-items:stretch}
+.stall:hover{border-color:var(--gold)}
+.art{width:100%;height:auto;display:block}
+.sign{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.sign .rm{font-size:19px;color:var(--gold)}
+.sign small{margin-left:auto;color:var(--muted);font-weight:400}
+.goods{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-flex;align-items:center;gap:4px;background:rgba(253,248,238,.1);border-radius:10px;padding:2px 8px 2px 2px;font-size:14px;font-weight:400}
+.tag .pic{width:32px;height:32px}
+.tag .rm{font-weight:700}
+.heard{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.heard b{color:var(--paper)}
+.scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.stage{background:var(--bg2);border-radius:20px;padding:14px;border:2px solid var(--line)}
+.stage .art{max-width:280px;margin:0 auto}
+@media(max-width:760px){.scene{grid-template-columns:minmax(0,1fr);gap:12px}.stage{padding:10px}.stage .art{max-width:170px}.stage .bubble{margin-top:8px;padding:10px 14px}}
+.vname{text-align:center;font-weight:700;color:var(--gold);margin:4px 0 0}
+.bubble{background:var(--paper);color:var(--ink);border-radius:18px;padding:12px 16px;margin-top:12px;position:relative}
+.bubble.v::before{content:'';position:absolute;top:-10px;left:40px;border:10px solid transparent;border-top:0;border-bottom-color:var(--paper)}
+.bubble.me{background:var(--gold);margin-left:24px}
+.bubble .rm{font-size:20px;line-height:1.3;display:block}
+.bubble .gr{font-size:17px;display:block;opacity:.82}
+.bubble em{display:block;font-style:normal;color:#175c96;margin-top:2px}
+.bubble .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bubble .row button{min-height:44px;padding:4px 12px;font-size:14px;background:var(--ink);color:var(--paper)}
+.who{font-size:13px;font-weight:700;opacity:.7;display:block}
+.panel{display:grid;gap:12px}
+.prompt{margin:0;font-weight:700;color:var(--gold)}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.say{display:grid;gap:0;text-align:left;padding:10px 14px;justify-items:start}
+.say .rm{font-size:17px}
+.say .gr{opacity:.78;font-size:15px}
+.say em{font-style:normal;font-weight:400;font-size:14px;color:#175c96}
+.tip{margin:0;background:var(--gold);color:var(--ink);border-radius:14px;padding:10px 14px}
+.tip .lbl{display:block}
+.builder{background:var(--bg2);border:2px solid var(--line);border-radius:18px;padding:12px;display:grid;gap:10px}
+.strip{min-height:60px;background:var(--paper);color:var(--ink);border-radius:14px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.strip .ph{color:#6a7b94}
+.strip button{background:var(--gold);min-height:44px;padding:4px 10px;display:inline-grid;justify-items:center;line-height:1.15}
+.strip .gr{font-size:13px;font-weight:400}
+.hint{font-size:14px;color:var(--muted);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips .k{width:100%;font-size:13px;color:var(--muted)}
+.chip{display:inline-grid;justify-items:center;line-height:1.2;padding:6px 12px;min-width:56px}
+.chip .gr{font-size:13px;font-weight:400}
+.chip small{font-weight:400}
+.chip .pic{width:36px;height:36px}
+.money{display:flex;flex-wrap:wrap;gap:10px}
+.money button{font-size:24px;min-width:96px;background:#e4f0fb;border:3px solid #3a7ab8;color:var(--ink)}
+.overlay{position:fixed;inset:0;background:rgba(8,15,28,.9);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px;z-index:5}
+.overlay[hidden]{display:none}
+.card{background:var(--paper);color:var(--ink);border-radius:22px;max-width:760px;width:100%;padding:22px}
+.card h2{font:800 30px/1.1 Georgia,'Times New Roman',serif;margin:0 0 8px}
+.card h3{margin:14px 0 6px}
+.card button{background:var(--ink);color:var(--paper)}
+.card button.gold{background:var(--accent);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.words{width:100%;border-collapse:collapse;font-size:15px}
+.words td{padding:6px 8px;border-bottom:1px solid #d9e2ec;vertical-align:middle}
+.words td:last-child{text-align:right}
+.words .rm{font-size:17px}
+.words button{min-height:44px;padding:2px 12px;font-size:14px}
+.words .pic{width:40px;height:40px}
+.stars{font-size:34px;letter-spacing:4px;color:var(--coral)}
+.mist{padding-left:18px}
+.mist li{margin:6px 0}
+.warn{background:var(--gold);color:var(--ink);padding:8px 16px;text-align:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:var(--ink);padding:10px 18px;border-radius:14px;font-weight:700;z-index:9}
+.hide-gr .gr{display:none!important}
+.key{font-size:15px;margin:0}
+.key b{color:var(--gold)}
+.card .key b{color:var(--accent)}
+/* hub */
+.hero{background:linear-gradient(135deg,#134c7d,#1d6fa5);padding:20px 16px 22px}
+.hero-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:760px){.hero-in{grid-template-columns:minmax(0,1fr)}}
+.big{font:800 clamp(50px,10vw,108px)/1.05 Georgia,'Times New Roman',serif;color:var(--gold);margin:0}
+.hero h1{font:800 clamp(30px,5vw,48px)/1.08 Georgia,'Times New Roman',serif;margin:6px 0 8px}
+.hero p{max-width:60ch;margin:0 0 12px}
+.herop{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.herop .pic{width:clamp(56px,9vw,96px);height:clamp(56px,9vw,96px);background:rgba(253,248,238,.15);border-radius:22px;padding:8px}
+.games{max-width:1240px;margin:0 auto;padding:20px 16px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.game{display:grid;gap:6px;align-content:start;justify-items:start;text-align:left;padding:16px;background:var(--bg2);color:var(--paper);border:2px solid var(--line);border-radius:18px}
+.game:hover{border-color:var(--gold)}
+.game b{font:800 23px/1.15 Georgia,'Times New Roman',serif}
+.game .sub{color:var(--gold);font-size:17px;font-weight:700}
+.game span{font-weight:400;color:var(--muted)}
+.game .st{color:var(--gold);font-weight:700}
+.game .pics{display:flex;gap:6px}
+.game .pics .pic{width:52px;height:52px}
+.badge{display:inline-grid;place-items:center;height:52px;padding:0 12px;border-radius:14px;background:rgba(253,248,238,.12);color:var(--gold)!important;font:800 22px Georgia,serif!important}
+.pr-wrap{max-width:1240px;margin:0 auto;padding:0 16px 16px}
+.pr-card{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:14px 18px;border-radius:18px;background:linear-gradient(120deg,#162944,#1b3558);border:2px dashed #476c9c;color:var(--paper);text-decoration:none;min-height:60px}
+.pr-card:hover{border-color:var(--gold);filter:brightness(1.06)}
+.pr-card .pr-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(245,184,65,.16);color:var(--gold);font:800 22px Georgia,serif;flex:none}
+.pr-card .pr-txt{flex:1 1 220px;display:grid;gap:2px}
+.pr-card .pr-txt b{font:800 19px/1.2 Georgia,serif;color:var(--gold)}
+.pr-card .pr-txt span{font-size:14px;color:var(--muted)}
+.pr-card .pr-go{font-weight:800;color:var(--gold);font-size:18px;margin-left:auto}
+.lower{max-width:1240px;margin:0 auto;padding:0 16px 32px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.box{background:var(--bg2);border-radius:18px;padding:14px 16px;border:2px solid var(--line)}
+.box h3{font:800 20px Georgia,'Times New Roman',serif;color:var(--gold);margin-bottom:6px}
+.weak{display:grid;gap:6px}
+.weak div{display:flex;align-items:center;gap:10px}
+.weak .bar{height:8px;background:var(--coral);border-radius:4px}
+.weak button{min-height:44px;padding:2px 10px;font-size:14px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.day{display:grid;gap:4px;text-align:left;justify-items:start;padding:14px;background:var(--bg2);color:var(--paper);border:2px solid var(--line);border-radius:16px}
+.day b{font:800 21px/1.15 Georgia,'Times New Roman',serif}
+.day span{font-weight:400;color:var(--muted)}
+/* dojo & locals */
+.pad{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:8px}
+.pad button{font-size:26px;font-weight:800;min-height:60px}
+.pad button.right,.opts button.right{background:var(--gold);color:var(--ink)}
+.pad button.wrong,.opts button.wrong{background:#5a2531;color:var(--paper)}
+.ear{display:grid;justify-items:center;gap:10px;background:var(--bg2);border:2px solid var(--line);border-radius:22px;padding:22px;text-align:center}
+.ear .play{font-size:22px;min-width:200px;min-height:64px;background:var(--gold);color:var(--ink)}
+.ear .shown{font-size:26px;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.opts button{display:grid;justify-items:center;gap:4px;padding:12px}
+.opts button .rm{font-size:18px}
+.opts button.right:disabled,.pad button.right:disabled{opacity:1}
+.opts.sent{grid-template-columns:minmax(0,1fr)}
+.opts.sent button{justify-items:start;text-align:left}
+.opts.sent em{font-style:normal;font-weight:400;font-size:14px;opacity:.82}
+.score{display:flex;flex-wrap:wrap;gap:6px;color:var(--paper);align-items:center}
+.score b{color:var(--gold);font-size:20px}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:no-preference){.bubble{animation:pop .25s ease-out}@keyframes pop{from{transform:translateY(6px);opacity:0}}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="overlay" id="ov" hidden><div class="card" id="ovc" role="dialog" aria-modal="true"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a,R=Math.random){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pickW(pairs){const t=pairs.reduce((s,p)=>s+p[1],0);let r=Math.random()*t;for(const p of pairs){if((r-=p[1])<=0)return p[0]}return pairs[pairs.length-1][0]}
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* ================= SVG pictures ================= */
+const svg=b=>`<svg viewBox="0 0 100 100" aria-hidden="true">${b}</svg>`;
+const PLATE=`<ellipse cx="50" cy="66" rx="43" ry="15" fill="#fff" stroke="#b9c8d8" stroke-width="2"/><ellipse cx="50" cy="63" rx="32" ry="9" fill="#eef4fa"/>`;
+const PIC={
+ kafe:svg(`<ellipse cx="50" cy="78" rx="34" ry="8" fill="#dbe6f2"/><path d="M26 38h40v24c0 12-9 18-20 18s-20-6-20-18z" fill="#fff" stroke="#1d6fa5" stroke-width="2.5"/><path d="M66 44h8a8 8 0 0 1 0 16h-8" fill="none" stroke="#1d6fa5" stroke-width="3"/><ellipse cx="46" cy="40" rx="18" ry="5" fill="#5c361d"/><path d="M38 22q4-8 0-14M48 24q4-8 0-14M56 22q4-8 0-14" stroke="#f5b841" stroke-width="2.5" fill="none" stroke-linecap="round"/>`),
+ frape:svg(`<path d="M30 24h40l-6 64H36z" fill="#e9f3fb" stroke="#93b4cf" stroke-width="2"/><path d="M32 42h36l-4.5 44H36.5z" fill="#7a4c2a"/><path d="M31 28h38l-1 14H32z" fill="#e8cfa8"/><rect x="40" y="48" width="10" height="10" rx="2" fill="#fff" opacity=".55"/><rect x="52" y="54" width="10" height="10" rx="2" fill="#fff" opacity=".45"/><path d="M60 6l-6 66" stroke="#1d6fa5" stroke-width="4" stroke-linecap="round"/>`),
+ nero:svg(`<path d="M43 8h14v13c8 6 12 13 12 22v42a6 6 0 0 1-6 6H37a6 6 0 0 1-6-6V43c0-9 4-16 12-22z" fill="#d9f1ff" stroke="#7fb2d6" stroke-width="2"/><rect x="43" y="5" width="14" height="6" rx="2" fill="#1d6fa5"/><rect x="31" y="50" width="38" height="18" fill="#1d6fa5"/><path d="M37 59h26" stroke="#fff" stroke-width="3" stroke-dasharray="5 3"/>`),
+ chymo:svg(`<path d="M28 24h44l-6 62H34z" fill="#eef6fc" stroke="#9db8ce" stroke-width="2"/><path d="M31 36h38l-4.5 48H35.5z" fill="#ff9d1c"/><circle cx="70" cy="24" r="12" fill="#ff9d1c" stroke="#fff2cc" stroke-width="3"/>`),
+ salata:svg(PLATE+`<circle cx="38" cy="56" r="7" fill="#e0463a"/><circle cx="62" cy="58" r="7" fill="#e0463a"/><circle cx="52" cy="64" r="6" fill="#63b043"/><circle cx="34" cy="63" r="5" fill="#63b043"/><rect x="40" y="46" width="22" height="13" rx="2" fill="#fffdf6" stroke="#d5cfc0" stroke-width="1.5"/><circle cx="48" cy="59" r="3.5" fill="#2e2438"/><circle cx="66" cy="51" r="3.5" fill="#2e2438"/><path d="M44 50l14 4" stroke="#6a8d31" stroke-width="2"/>`),
+ souvlaki:svg(`<path d="M16 86L86 14" stroke="#d7ae70" stroke-width="4" stroke-linecap="round"/><g transform="rotate(-45 50 50)"><rect x="20" y="40" width="16" height="20" rx="5" fill="#b45a28"/><rect x="39" y="42" width="10" height="16" rx="3" fill="#63b043"/><rect x="52" y="40" width="16" height="20" rx="5" fill="#9c481c"/><rect x="71" y="42" width="9" height="16" rx="3" fill="#e0463a"/></g>`),
+ gyro:svg(`<path d="M24 34c16-12 36-12 52 0L58 88H42z" fill="#f0d399" stroke="#c89e56" stroke-width="2"/><circle cx="42" cy="36" r="8" fill="#a8562b"/><circle cx="56" cy="34" r="8" fill="#8f451f"/><circle cx="50" cy="42" r="7" fill="#e0463a"/><circle cx="62" cy="42" r="6" fill="#63b043"/><path d="M35 44q15 10 30 0" stroke="#fffdf7" stroke-width="5" fill="none" stroke-linecap="round"/>`),
+ pita:svg(PLATE+`<polygon points="22,64 52,36 78,64" fill="#e0a94c" stroke="#b57c24" stroke-width="2"/><polygon points="29,62 52,44 71,62" fill="#528c3d"/><path d="M26 60h48" stroke="#f3c978" stroke-width="3"/>`),
+ tzatziki:svg(`<path d="M18 52h64c0 18-14 30-32 30S18 70 18 52z" fill="#1d6fa5" stroke="#b9d6ef" stroke-width="2"/><ellipse cx="50" cy="52" rx="32" ry="9" fill="#fffdf7"/><path d="M36 52q14-5 28 0" stroke="#7cb342" stroke-width="2.5" fill="none"/><circle cx="50" cy="50" r="3" fill="#2e2438"/>`),
+ feta:svg(PLATE+`<polygon points="26,58 58,42 74,54 42,68" fill="#fffdf6" stroke="#d5cfc0" stroke-width="2"/><polygon points="26,58 42,68 42,74 26,64" fill="#ece6d8"/><polygon points="42,68 74,54 74,60 42,74" fill="#dfd7c6"/><circle cx="50" cy="54" r="2" fill="#6a8d31"/><circle cx="58" cy="52" r="2" fill="#6a8d31"/><circle cx="44" cy="58" r="2" fill="#6a8d31"/>`),
+ bira:svg(`<path d="M42 8h16v14c8 5 11 12 11 22v42a6 6 0 0 1-6 6H37a6 6 0 0 1-6-6V44c0-10 3-17 11-22z" fill="#b8761c" stroke="#f5c96b" stroke-width="2"/><rect x="42" y="5" width="16" height="6" rx="2" fill="#f5b841"/><rect x="31" y="50" width="38" height="20" fill="#175c96"/><circle cx="50" cy="60" r="6" fill="#f5b841"/>`),
+ krasi:svg(`<path d="M32 16h36l-3 28c-1 10-7 16-15 16s-14-6-15-16z" fill="#eaf4fc" stroke="#9db8ce" stroke-width="2"/><path d="M34 32h32l-1.5 12c-1 8-6 14-14.5 14s-13.5-6-14.5-14z" fill="#8f1d38"/><path d="M50 60v26M36 86h28" stroke="#c7d8e8" stroke-width="3.5" stroke-linecap="round"/>`),
+ baklava:svg(PLATE+`<polygon points="28,60 50,42 72,60 50,70" fill="#d99634" stroke="#a66914" stroke-width="2"/><path d="M33 63l17 8 17-8M36 66l14 7 14-7" stroke="#f0be67" stroke-width="2" fill="none"/><circle cx="50" cy="54" r="4" fill="#6a9e3b"/>`),
+ ladi:svg(`<path d="M44 10h12v14l12 16v42a6 6 0 0 1-6 6H38a6 6 0 0 1-6-6V40l12-16z" fill="#7c9c2c" stroke="#c8dc7c" stroke-width="2"/><rect x="44" y="6" width="12" height="6" rx="2" fill="#8b5a2b"/><rect x="33" y="50" width="34" height="20" rx="3" fill="#fdf8ee"/><circle cx="50" cy="60" r="6" fill="#7c9c2c"/>`),
+ meli:svg(`<rect x="28" y="30" width="44" height="54" rx="12" fill="#e59a18" stroke="#ffd87a" stroke-width="2"/><rect x="33" y="20" width="34" height="12" rx="4" fill="#175c96"/><rect x="32" y="48" width="36" height="18" rx="4" fill="#fdf8ee"/><path d="M40 57h20" stroke="#e59a18" stroke-width="3" stroke-linecap="round"/>`),
+ tsanta:svg(`<path d="M36 34a14 14 0 0 1 28 0" fill="none" stroke="#d8b982" stroke-width="5"/><rect x="24" y="34" width="52" height="52" rx="8" fill="#efe2c8" stroke="#c5ab7c" stroke-width="2"/><path d="M24 52h52M24 62h52" stroke="#1d6fa5" stroke-width="4"/>`)
+};
+function picHtml(id,cls=''){return `<span class="pic ${cls}">${PIC[id]||''}</span>`}
+
+/* ================= vocabulary ================= */
+// Accusative singular & plural for ordering with θέλω / θα ήθελα
+const W={
+ kafe:    {g:'m',sg:'καφέ',     sgr:'kafé',     pl:'καφέδες',    plr:'kafédes',    en:'Greek coffee',   p:3},
+ frape:   {g:'m',sg:'φραπέ',    sgr:'frapé',    pl:'φραπέδες',   plr:'frapédes',   en:'iced frappé',    p:4},
+ chymo:   {g:'m',sg:'χυμό',     sgr:'chymó',    pl:'χυμούς',     plr:'chymoús',    en:'orange juice',   p:4},
+ gyro:    {g:'m',sg:'γύρο',     sgr:'gýro',     pl:'γύρους',     plr:'gýrous',     en:'gyros pita',     p:5},
+ baklava: {g:'m',sg:'μπακλαβά', sgr:'baklavá',  pl:'μπακλαβάδες',plr:'baklavádes', en:'baklava',        p:5},
+ salata:  {g:'f',sg:'σαλάτα',   sgr:'saláta',   pl:'σαλάτες',    plr:'salátes',    en:'Greek salad',    p:8},
+ pita:    {g:'f',sg:'πίτα',     sgr:'píta',     pl:'πίτες',      plr:'pítes',      en:'spinach pie',    p:4},
+ bira:    {g:'f',sg:'μπύρα',    sgr:'bíra',     pl:'μπύρες',     plr:'bíres',      en:'cold beer',      p:5},
+ feta:    {g:'f',sg:'φέτα',     sgr:'féta',     pl:'φέτες',      plr:'fétes',      en:'feta cheese',    p:5},
+ tsanta:  {g:'f',sg:'τσάντα',   sgr:'tsánta',   pl:'τσάντες',    plr:'tsántes',    en:'linen tote',     p:18},
+ nero:    {g:'n',sg:'νερό',     sgr:'neró',     pl:'νερά',       plr:'nerá',       en:'water',          p:2},
+ souvlaki:{g:'n',sg:'σουβλάκι', sgr:'souvláki', pl:'σουβλάκια',  plr:'souvlákia',  en:'souvlaki',       p:3},
+ tzatziki:{g:'n',sg:'τζατζίκι', sgr:'tzatzíki', pl:'τζατζίκια',  plr:'tzatzíkia',  en:'tzatziki dip',   p:4},
+ krasi:   {g:'n',sg:'κρασί',    sgr:'krasí',    pl:'κρασιά',     plr:'krasiá',     en:'house wine',     p:6},
+ ladi:    {g:'n',sg:'λάδι',     sgr:'ládi',     pl:'λάδια',      plr:'ládia',      en:'olive oil',      p:15},
+ meli:    {g:'n',sg:'μέλι',     sgr:'méli',     pl:'μέλια',      plr:'mélia',      en:'thyme honey',    p:12}
+};
+const ALL_ITEMS=Object.keys(W);
+const DAY1_POOL=['kafe','frape','salata','nero','souvlaki','pita'];
+const DAY2_POOL=['kafe','salata','nero','gyro','feta','krasi','ladi','meli','tsanta'];
+const DAY3_POOL=['frape','chymo','gyro','baklava','salata','bira','tzatziki','krasi','ladi','meli','tsanta'];
+const PH={
+ kalimera:['Καλημέρα!','Kaliméra!','Good morning!'],
+ kalispera:['Καλησπέρα!','Kalispéra!','Good evening!'],
+ tiparete:['Τι θα πάρετε;','Ti tha párete?','What will you have?'],
+ thelo:['Θέλω…','Thélo…','I want…'],
+ thaithela:['Θα ήθελα…','Tha íthela…','I would like…'],
+ parakalo:['Παρακαλώ','Parakaló','Please / You’re welcome'],
+ posokani:['Πόσο κάνει…;','Póso kánei…?','How much is…?'],
+ evro:['ευρώ','evró','euros'],
+ synolo:['Σύνολο…','Sýnolo…','In total…'],
+ entaxi:['Εντάξει.','Entáxei.','OK / Alright.'],
+ efcharisto:['Ευχαριστώ πολύ!','Efcharistó polý!','Thank you very much!'],
+ fthina:['Γίνεται λίγο πιο φθηνά;','Gínetai lígo pio fthiná?','Can it be a bit cheaper?'],
+ lathos:['Συγγνώμη, μάλλον έγινε λάθος.','Syngnómi, mállon égine láthos.','Excuse me, I think there’s a mistake.'],
+ syngnomi:['Συγγνώμη!','Syngnómi!','Sorry / Excuse me!'],
+ tipota:['Τίποτα.','Típota.','Nothing / No problem.'],
+ taleme:['Τα λέμε!','Ta léme!','See you later!'],
+ dewant:['Δεν πειράζει, ευχαριστώ.','Den peirázei, efcharistó.','Never mind, thanks.']
+};
+
+/* ================= Greek numbers 0–200 ================= */
+const U_GR=['μηδέν','ένα','δύο','τρία','τέσσερα','πέντε','έξι','επτά','οκτώ','εννέα'];
+const U_RM=['midén','éna','dýo','tría','téssera','pénte','éxi','eptá','októ','ennéa'];
+const T10_GR=['δέκα','έντεκα','δώδεκα','δεκατρία','δεκατέσσερα','δεκαπέντε','δεκαέξι','δεκαεπτά','δεκαοκτώ','δεκαεννέα'];
+const T10_RM=['déka','énteka','dódeka','dekatría','dekatéssera','dekapénte','dekaéxi','dekaeptá','dekaoktó','dekaennéa'];
+const TENS_GR=['','','είκοσι','τριάντα','σαράντα','πενήντα','εξήντα','εβδομήντα','ογδόντα','ενενήντα'];
+const TENS_RM=['','','eíkosi','triánta','saránta','penínta','exínta','evdomínta','ogdónta','enenínta'];
+function num(n){
+ if(n<10)return{gr:U_GR[n],r:U_RM[n]};
+ if(n<20)return{gr:T10_GR[n-10],r:T10_RM[n-10]};
+ if(n<100){const t=Math.floor(n/10),u=n%10;
+  return{gr:TENS_GR[t]+(u?' '+U_GR[u]:''),r:TENS_RM[t]+(u?' '+U_RM[u]:'')};}
+ if(n===100)return{gr:'εκατό',r:'ekató'};
+ if(n<200){const rest=num(n-100);return{gr:'εκατόν '+rest.gr,r:'ekatón '+rest.r}}
+ return{gr:String(n),r:String(n)};
+}
+
+/* ================= settings, isolated progress & weak spots ================= */
+const O={gr:true,eng:true,slow:false};
+let PROG={stars:[0,0,0],dojo:{},locals:0,plays:0};
+const WEAK={
+ parakalo:['parakaló (παρακαλώ) at the end','παρακαλώ'],
+ gender:['accusative gender: énan / mía / éna','έναν καφέ, μία σαλάτα, ένα νερό'],
+ order:['opener + quantity + item + parakaló','Θέλω έναν καφέ, παρακαλώ'],
+ opener:['thélo / tha íthela (not écho)','Θα ήθελα'],
+ four14:['téssera (4) vs dekatéssera (14)','τέσσερα, δεκατέσσερα'],
+ fif50:['dekapénte (15) vs penínta (50)','δεκαπέντε, πενήντα'],
+ six70:['exínta (60) vs evdomínta (70)','εξήντα, εβδομήντα'],
+ thr30:['dekatría (13) vs triánta (30)','δεκατρία, τριάντα'],
+ six16:['dekaéxi (16) vs exínta (60)','δεκαέξι, εξήντα'],
+ ops:['syn (+) vs meíon (−)','συν, μείον'],
+ prices:['hearing euro prices (€1–€100)','Πόσο κάνει'],
+ locals:['everyday Greek social phrases','Καλημέρα, ευχαριστώ πολύ']
+};
+let WT={gender:3,parakalo:2,order:2,four14:3,fif50:3,six70:3,thr30:2,six16:2};
+try{
+ const p=JSON.parse(localStorage.getItem('gta-progress')||'null');if(p)PROG=Object.assign(PROG,p);
+ const o=JSON.parse(localStorage.getItem('gta-opts')||'null');if(o)Object.assign(O,o);
+ const w=JSON.parse(localStorage.getItem('gta-weights')||'null');if(w)Object.assign(WT,w);
+}catch(e){}
+const save=()=>{try{localStorage.setItem('gta-progress',JSON.stringify(PROG));localStorage.setItem('gta-opts',JSON.stringify(O));localStorage.setItem('gta-weights',JSON.stringify(WT))}catch(e){}};
+const w=k=>WT[k]||1;
+function miss(k,n=2){if(!k)return;WT[k]=Math.min(9,w(k)+n);save()}
+function hit(k){if(!k)return;WT[k]=Math.max(1,w(k)-1);save()}
+function pingHub(){if(window.parent!==window){try{window.parent.postMessage({mandarinDone:'mandarin-arcade',lang:'el-GR'},'*')}catch(e){}}}
+
+/* ================= speech: native el-GR with synchronous iOS fallback ================= */
+let voice=null,voicesChecked=false;
+const canSpeak='speechSynthesis' in window&&typeof window.SpeechSynthesisUtterance==='function';
+function pickVoice(){
+ if(!canSpeak)return;
+ try{const vs=speechSynthesis.getVoices();if(vs.length)voicesChecked=true;
+  voice=vs.find(v=>/^el[-_]GR/i.test(v.lang))||vs.find(v=>/^el/i.test(v.lang))||null;
+ }catch(e){}
+}
+if(canSpeak){
+ pickVoice();
+ try{speechSynthesis.onvoiceschanged=()=>{const had=!!voice,chk=voicesChecked;pickVoice();if(SCREEN==='hub'&&(had!==!!voice||chk!==voicesChecked))render()}}catch(e){}
+}
+function say(...lines){
+ lines=lines.filter(Boolean).map(t=>t.replace(/…/g,' ').trim()).filter(Boolean);
+ if(!lines.length||!canSpeak)return;
+ if(!voice)pickVoice();
+ try{
+  speechSynthesis.cancel();
+  lines.forEach(t=>{
+   const u=new SpeechSynthesisUtterance(t);
+   u.lang='el-GR';
+   if(voice)u.voice=voice;
+   u.rate=O.slow?0.72:0.95;
+   speechSynthesis.speak(u);
+  });
+ }catch(e){}
+}
+const hasVoice=()=>canSpeak&&(!voicesChecked||!!voice);
+
+/* ================= shared UI ================= */
+let SCREEN='hub';
+const grSpan=t=>`<span class="gr" lang="el">${esc(t)}</span>`;
+function toggles(cls=''){return `<button class="${cls}" data-act="gr" aria-pressed="${O.gr}">Greek script ${O.gr?'on':'off'}</button><button class="${cls}" data-act="eng" aria-pressed="${O.eng}">English ${O.eng?'on':'off'}</button><button class="${cls}" data-act="slow" aria-pressed="${O.slow}">Slow voice</button>`}
+function topbar(title,gr,right=''){
+ return `<div class="lights"></div><header><div><button class="ghost" data-act="hub" style="min-height:44px;padding:4px 12px;margin-right:8px">← Arcade</button><span class="ttl">${title}</span> ${grSpan(gr)}</div>${right}
+ <div class="tools">${toggles()}</div></header>`;
+}
+function openOv(html){$('#ovc').innerHTML=html;$('#ov').hidden=false;$('#ov').scrollTop=0;const f=$('#ovc button');if(f)f.focus({preventScroll:true})}
+function closeOv(){$('#ov').hidden=true;if(S&&!S.over)S.paused=false}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function wordRows(rows){
+ return `<table class="words"><tbody>${rows.map(r=>`<tr>${r.pic!==undefined?`<td>${r.pic}</td>`:''}<td class="rm">${r.r}</td><td>${grSpan(r.gr)}</td><td>${O.eng?esc(r.en||''):''}</td><td><button data-act="hear" data-v="${esc(r.gr)}" aria-label="Hear ${esc(r.r)}">▶</button></td></tr>`).join('')}</tbody></table>`;
+}
+const KEY=`<p class="key">An accent mark (<b>á é í ó ý</b>) shows the stressed syllable: <b>kaliméra</b>, <b>parakaló</b>.
+ <b>ch</b> sounds like a soft "h" in "huge", <b>th</b> like "th" in "think", <b>d</b> like "th" in "this", <b>g</b> is a soft throaty "gh".
+ Articles change with gender for 1 item: <b>énan</b> (masc · καφέ), <b>mía</b> (fem · σαλάτα), <b>éna</b> (neut · νερό).</p>`;
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+function weakList(n=6){return Object.keys(WEAK).filter(k=>w(k)>1).sort((a,b)=>w(b)-w(a)).slice(0,n)}
+
+/* ================= HUB ================= */
+const GAMES=[
+ {id:'taverna',name:'Athens Taverna & Agora',gr:'Ταβέρνα & Αγορά',r:'Tavérna & Agorá',pics:['kafe','salata','souvlaki'],
+  txt:'Three progressive days: order drinks & mezze with thélo / tha íthela + accusative articles, haggle politely in euros (€1–€100), and catch a bill overcharge.'},
+ {id:'dojo',name:'Greek Number Dojo',gr:'Αριθμοί',r:'Arithmoí',badge:'15 · 50',
+  txt:'Listening arithmetic (syn / meíon), euro prices €1–€100, and confusable pairs like téssera/dekatéssera, dekapénte/penínta, and exínta/evdomínta.'},
+ {id:'locals',name:'Meet the Locals',gr:'Γνωριμία',r:'Gnorimía',badge:'☕',
+  txt:'Ten real everyday Greek moments: kaliméra, kalispéra, efcharistó polý, stin ygeiá mas, polý nóstimo, asking for the bill, and saying goodbye.'}
+];
+function gameStat(id){
+ if(id==='taverna')return PROG.stars.map(s=>'★'.repeat(s)+'☆'.repeat(3-s)).join(' ');
+ if(id==='dojo'){const v=Object.values(PROG.dojo);return v.length?`Best: ${Math.max(...v)}/10 first try`:'Not played yet'}
+ if(id==='locals')return PROG.locals?`Best: ${PROG.locals}/${LOCALS.length} first try`:'Not played yet';
+}
+function renderHub(){
+ const noVoice=canSpeak?(voicesChecked&&!voice):true;
+ const weak=weakList(7),mx=Math.max(1,...weak.map(w));
+ return `${noVoice?`<div class="warn">No Greek (el-GR) voice found on this device. Read the stress-marked romanization, or add a Greek voice in Settings → Accessibility → Spoken Content → Voices → Greek.</div>`:''}
+ <div class="lights"></div>
+ <section class="hero"><div class="hero-in"><div>
+  <p class="big" lang="el">Αγορά</p><h1>Greek Taverna &amp; Agora</h1>
+  <p>Three focused games for everyday Athens Greek: order coffee and mezze with the right accusative article, hear euro prices cleanly, and handle ten real local moments. Stress-marked romanization first; Greek script and English are switches.</p>
+  <p style="display:flex;flex-wrap:wrap;gap:8px">${toggles('ghost')}</p>
+ </div><div class="herop">${['kafe','frape','salata','souvlaki','gyro','pita','krasi','baklava'].map(id=>picHtml(id)).join('')}</div></div></section>
+ <section class="games">${GAMES.map(g=>`<button class="game" data-act="open" data-v="${g.id}"><span class="pics">${g.pics?g.pics.map(p=>picHtml(p)).join(''):`<span class="badge">${g.badge}</span>`}</span>
+  <b>${g.name}</b><span class="sub">${g.r} ${grSpan(g.gr)}</span><span>${g.txt}</span><span class="st">${gameStat(g.id)}</span></button>`).join('')}</section>
+ <div class="pr-wrap"><a class="pr-card" href="pattern-reflex.html?lang=el-GR"><span class="pr-ic">⚡</span><span class="pr-txt"><b>Pattern Reflex · 36 Greek grammar drills</b><span>Articles, accusative objects, polite ordering, negation (δεν/μην), future θα &amp; everyday questions</span></span><span class="pr-go">Open →</span></a></div>
+ <section class="lower">
+  <div class="box"><h3>Reading the romanization</h3>${KEY}</div>
+  <div class="box"><h3>Your weak spots right now</h3><p style="margin:0 0 8px;color:var(--muted)">Starts with classic Greek mix-ups, then tracks your own mistakes. Higher bars resurface more often.</p>
+   <div class="weak">${weak.map(k=>`<div><button class="ghost" data-act="hear" data-v="${esc(WEAK[k][1])}" aria-label="Hear">▶</button><span style="flex:1">${esc(WEAK[k][0])}</span><span class="bar" style="width:${Math.round(w(k)/mx*80)}px"></span></div>`).join('')}</div></div>
+  <div class="box"><h3>Share your progress</h3><p style="margin:0 0 10px;color:var(--muted)">Copies a short markdown summary (stars, scores, weak spots) ready to paste into Obsidian.</p>
+   <button class="gold" data-act="copyprog">Copy progress for Obsidian</button></div>
+ </section>`;
+}
+function progressMd(){
+ const d=PROG.dojo,DN={arith10:'Plus & minus to 10',arith20:'Up to 20',euros:'Euro prices',pairs:'Sound pairs'};
+ return `### ${today()} — Greek Taverna & Agora
+- Taverna & Agora stars: ${PROG.stars.map((s,i)=>`Day ${i+1} ${s}/3`).join(', ')}
+- Number Dojo best: ${Object.keys(DN).map(k=>`${DN[k]} ${d[k]??'–'}/10`).join(', ')}
+- Meet the Locals best: ${PROG.locals||0}/${LOCALS.length} first try
+- Weakest right now: ${weakList(6).map(k=>`${WEAK[k][0]} (${w(k)})`).join('; ')}
+- Note: tap answers in the game; spoken pronunciation is self-checked.`;
+}
+
+/* ================= MODE 1: ATHENS TAVERNA & AGORA ================= */
+const DAYS=[
+ {name:'Morning Kafeneio',gr:'Πρωινό καφενείο',r:'Proinó kafeneío',n:2,stalls:3,start:540,len:45,maxQ:2,pool:DAY1_POOL,
+  blurb:'Day 1: Order drinks & mezze using thélo / tha íthela + accusative énan / mía / éna + parakaló. Full translations on.'},
+ {name:'Monastiraki Agora',gr:'Αγορά Μοναστηρακίου',r:'Agorá Monastirakíou',n:3,stalls:4,start:780,len:60,maxQ:3,pool:DAY2_POOL,
+  blurb:'Day 2: Euro prices €1–€100 and polite market haggling ("Gínetai lígo pio fthiná?"). Translation hint costs 2 min.'},
+ {name:'Plaka Evening',gr:'Βράδυ στην Πλάκα',r:'Vrády stin Pláka',n:4,stalls:6,start:1140,len:75,maxQ:3,pool:DAY3_POOL,
+  blurb:'Day 3: Bigger totals, no pictures on signs, and a bill overcharge to catch ("Syngnómi, mállon égine láthos").'}
+];
+const NAMES=[['Kýrios Níkos','Κύριος Νίκος'],['Kyría Eléni','Κυρία Ελένη'],['Kýrios Kóstas','Κύριος Κώστας'],['Kyría María','Κυρία Μαρία'],['Kýrios Giórgos','Κύριος Γιώργος'],['Kyría Sofía','Κυρία Σοφία']];
+const COLS=['#175c96','#267d6e','#b85636','#5a4ca8','#246a9c','#9e6d22'];
+const SKIN=['#f0c9a8','#e0b08a','#c68d65','#9e6b4a'];
+const OPENERS=[['thelo','Thélo','Θέλω','I want…'],['thaithela','Tha íthela','Θα ήθελα','I would like…'],['echo','Écho','Έχω','I have… (trap!)']];
+const NUMS=[
+ ['1m','énan','έναν',1,'m'],
+ ['1f','mía','μία',1,'f'],
+ ['1n','éna','ένα',1,'n'],
+ ['2','dýo','δύο',2,'a'],
+ ['3','tría','τρία',3,'n'],
+ ['3mf','treis','τρεις',3,'mf']
+];
+const ENDS=[['parakalo','parakaló','παρακαλώ'],['efcharisto','efcharistó','ευχαριστώ']];
+const GROUPS={o:'Start with',n:'Article / Number',i:'What',e:'Polite ending'};
+let S=null;
+function weightedItems(pool,R){return pool.map(id=>[id,R()*(1+(WT[id]||1)*.35)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
+function newDay(d,seed){
+ seed=seed??Math.floor(Math.random()*1e9);
+ const R=rng(seed),D=DAYS[d];
+ const ids=weightedItems(D.pool,R).slice(0,D.n);
+ // Ensure Day 1 has at least one quantity 1 to practice énan/mía/éna
+ const list=ids.map((id,idx)=>({id,need:d===0?(idx===0?1:1+Math.floor(R()*2)):(1+Math.floor(R()*D.maxQ)),got:0}));
+ if(!list.some(l=>l.need===1))list[0].need=1;
+ const names=shuffle(NAMES,R),cols=shuffle(COLS,R);
+ const stalls=Array.from({length:D.stalls},(_,i)=>{
+  const [nr,ng]=names[i];
+  return{r:nr,gr:ng,type:i%2?'taverna':'agora',color:cols[i%cols.length],skin:Math.floor(R()*4),hair:i%4,sells:[],heard:{}}
+ });
+ const roomy=ex=>shuffle(stalls.filter(s=>s.sells.length<3&&!ex.includes(s)),R).sort((a,b)=>a.sells.length-b.sells.length);
+ for(const l of list){
+  const base=W[l.id].p,copies=d===0?1:2,used=[];
+  for(let c=0;c<copies;c++){
+   const st=roomy(used)[0];used.push(st);
+   let price=c===0?base:base+Math.max(2,Math.round(base*.25))+(R()<.5?1:0);
+   if(d>=1&&st.type==='agora'&&c===1&&price<=base)price=base+3;
+   st.sells.push({id:l.id,price});
+  }
+ }
+ const extras=shuffle(D.pool.filter(k=>!ids.includes(k)).concat(ALL_ITEMS.filter(k=>!ids.includes(k))),R);
+ for(const st of stalls){
+  while(st.sells.length<2){
+   const id=extras.find(k=>!st.sells.some(s=>s.id===k));
+   st.sells.push({id,price:W[id].p+(R()<.5?0:1)});
+  }
+  st.sells=shuffle(st.sells,R);
+ }
+ const cheapest=list.reduce((t,l)=>t+l.need*Math.min(...stalls.flatMap(s=>s.sells.filter(x=>x.id===l.id).map(x=>x.price))),0);
+ const slack=d===0?Math.max(10,Math.ceil(cheapest*.5)):d===1?Math.max(8,Math.round(cheapest*.25)):Math.max(6,Math.round(cheapest*.15));
+ const budget=Math.ceil((cheapest+slack)/5)*5;
+ S={day:d,seed,list,stalls,cheapest,budget,wallet:budget,clock:D.start,close:D.start+D.len,at:null,phase:'menu',line:null,me:null,reveal:false,tip:null,order:null,b:null,orders:0,
+  miscountAt:d===2?Math.floor(R()*2):-1,words:new Set(['kalimera','tiparete','thelo','thaithela','parakalo','posokani','evro','synolo','efcharisto','taleme']),mist:[],buys:[],caught:0,over:false,paused:false};
+ SCREEN='taverna';closeOv();render();window.scrollTo(0,0);
+}
+const DD=()=>DAYS[S.day];
+const ST=()=>S.stalls[S.at];
+const unitAt=(st,id)=>st.sells.find(s=>s.id===id).price;
+const spend=m=>{S.clock+=m};
+const mistake=(kind,text)=>S.mist.push({kind,text});
+function vendor(gr,r,en,ws=[]){S.line={gr,r,en};S.reveal=S.day===0&&O.eng;ws.forEach(x=>S.words.add(x))}
+function fmt(m){let h=Math.floor(m/60)%24,mm=m%60,ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${String(mm).padStart(2,'0')} ${ap}`}
+function itemTag(id){const it=W[id],d=S.day;return `<span class="tag">${d<2?picHtml(id):''}<span class="rm">${it.sgr}</span> ${grSpan(it.sg)}${d===0&&O.eng?` <small>${it.en}</small>`:''}</span>`}
+function sayBtn(act,r,gr,en,v='',dis=false){return `<button class="say" data-act="${act}" data-v="${esc(v)}" ${dis?'disabled':''}><span class="rm">${r}</span>${gr?grSpan(gr):''}${O.eng?`<em>${en}</em>`:''}</button>`}
+function art(st){
+ const c=st.color,aw=[];
+ for(let i=0;i<8;i++){const f=i%2?'#fdf8ee':c;aw.push(`<rect x="${12+i*22}" y="8" width="22" height="26" fill="${f}"/><circle cx="${23+i*22}" cy="34" r="11" fill="${f}"/>`)}
+ const hc='#2d2420';
+ const hair=[
+  `<circle cx="100" cy="54" r="9" fill="#a8a8a8"/><path d="M80 77a20 20 0 0 1 40 0c-6-7-14-10-20-10s-14 3-20 10z" fill="#a8a8a8"/>`,
+  `<path d="M79 78a21 21 0 0 1 42 0c-4-4-9-9-21-9s-17 5-21 9z" fill="${hc}"/>`,
+  `<path d="M78 73a22 18 0 0 1 44 0z" fill="#175c96"/><rect x="96" y="69" width="30" height="5" rx="2" fill="#175c96"/>`,
+  `<path d="M77 82a23 25 0 0 1 46 0v14h-6V84a17 17 0 0 0-34 0v12h-6z" fill="${hc}"/>`
+ ][st.hair];
+ const base=st.type==='agora'
+  ?`<rect x="14" y="112" width="172" height="22" rx="4" fill="#9c6838"/><rect x="14" y="112" width="172" height="5" fill="#c98e52"/><circle cx="48" cy="138" r="10" fill="#1a263a" stroke="#d8b982" stroke-width="3"/><circle cx="152" cy="138" r="10" fill="#1a263a" stroke="#d8b982" stroke-width="3"/>`
+  :`<rect x="8" y="112" width="184" height="38" fill="#1b4d7c"/><rect x="8" y="112" width="184" height="6" fill="#fdf8ee"/><rect x="146" y="46" width="36" height="42" rx="3" fill="#0f1b2d"/><path d="M152 56h24M152 64h18M152 72h22M152 80h14" stroke="#fdf8ee" stroke-width="2"/>`;
+ const bulbs=[30,52,74,126,148,170].map((x,i)=>`<circle cx="${x}" cy="${44+(i%3)*2}" r="3.2" fill="${i%2?'#7ec8f2':'#ffd87a'}"/>`).join('');
+ return `<svg class="art" viewBox="0 0 200 150" aria-hidden="true"><rect x="16" y="34" width="5" height="82" fill="#3a5275"/><rect x="179" y="34" width="5" height="82" fill="#3a5275"/>${aw.join('')}
+ <path d="M21 42q40 10 79 2t79-2" stroke="#3c5c88" stroke-width="1.2" fill="none"/>${bulbs}
+ <path d="M66 124c0-20 14-30 34-30s34 10 34 30z" fill="#fdf8ee"/><path d="M87 100h26v24H87z" fill="${c}"/><circle cx="100" cy="79" r="20" fill="${SKIN[st.skin]}"/>${hair}
+ <circle cx="92" cy="80" r="2.4" fill="#1c222d"/><circle cx="108" cy="80" r="2.4" fill="#1c222d"/><circle cx="86" cy="87" r="3.5" fill="#e05a47" opacity=".28"/><circle cx="114" cy="87" r="3.5" fill="#e05a47" opacity=".28"/>
+ <path d="M93 88q7 6 14 0" stroke="#1c222d" stroke-width="2.2" fill="none" stroke-linecap="round"/>${base}</svg>`;
+}
+function renderTavernaMenu(){
+ return `${topbar('Athens Taverna & Agora','Ταβέρνα')}<main><h2 class="where">Pick a day <small>Order drinks, mezze &amp; gifts in Greek, pay euro prices you hear, and catch a wrong total.</small></h2>
+ <div class="days">${DAYS.map((d,i)=>`<button class="day" data-act="start" data-v="${i}"><b>Day ${i+1} · ${d.name}</b><span style="color:var(--gold)">${d.r} ${grSpan(d.gr)}</span><span>${d.blurb}</span><span style="color:var(--gold)">${'★'.repeat(PROG.stars[i])}${'☆'.repeat(3-PROG.stars[i])}</span></button>`).join('')}</div>
+ <div class="lower" style="padding:16px 0 0"><div class="box"><h3>How ordering works</h3><p>Ask <b>Póso kánei…?</b> (how much is…?). Order with <b>Thélo</b> (I want) or <b>Tha íthela</b> (I would like), then the right accusative article or number (<b>énan kafé</b>, <b>mía saláta</b>, <b>éna neró</b>, <b>dýo…</b>), then the item, and finish with <b>parakaló</b>.</p>
+ <p style="margin-bottom:0">Open-air Agora stalls that mark prices up may take a few euros off if you ask <b>Gínetai lígo pio fthiná?</b>; tavernas keep fixed menu prices. If a bill is added up wrong, say <b>Syngnómi, mállon égine láthos.</b></p></div></div></main>`;
+}
+function renderTaverna(){
+ if(!S)return renderTavernaMenu();
+ const d=DD();
+ const right=`<div class="stats"><span class="stat"><b>${fmt(S.clock)}</b><small>closes ${fmt(S.close)} · ${Math.max(0,S.close-S.clock)} min left</small></span><span class="stat"><b>€${S.wallet}</b><small>budget: €${S.budget}</small></span>
+ <span class="tools"><button data-act="book">Notebook${S.day===2?' (2 min)':''}</button><button data-act="pause">Pause</button></span></div>`;
+ const list=`<div class="list"><span class="lbl">Shopping list</span>`+S.list.map(l=>{const it=W[l.id];
+  return `<span class="li ${l.got>=l.need?'done':''}">${picHtml(l.id)}<span>${l.need} ×${O.eng?' '+it.en:''}${S.day===0?` · <b>${it.sgr}</b>`:''} — ${Math.min(l.got,l.need)}/${l.need}</span></span>`}).join('')+`</div>`;
+ return topbar(`Day ${S.day+1} · ${d.name}`,d.gr,right)+list+`<main>${S.at===null?streetView():stallView()}</main>`;
+}
+function streetView(){
+ return `<h2 class="where">The square <small>Pick a stall or taverna. Walking there takes 4 minutes.</small></h2>
+ <div class="street">${S.stalls.map((st,i)=>`<button class="stall" data-act="go" data-v="${i}">${art(st)}
+ <span class="sign"><span class="rm">${st.r}</span>${grSpan(st.gr)}<small>${st.type==='agora'?'agora stall':'taverna'}</small></span>
+ <span class="goods">${st.sells.map(s=>itemTag(s.id)).join('')}</span>
+ ${Object.entries(st.heard).map(([id,l])=>`<span class="heard">You heard: <b>${l.r}</b> (${W[id].sgr})${S.day===0&&O.eng?` = €${unitAt(st,id)} each`:''}</span>`).join('')}</button>`).join('')}</div>`;
+}
+function lineHtml(l,who){
+ const rv=S.reveal||(S.day===0&&O.eng);
+ return `<span class="who">${who}</span><span class="rm">${l.r}</span>${grSpan(l.gr)}${rv?`<em>${esc(l.en)}</em>`:''}
+ <span class="row"><button data-act="replay">▶ Hear it again</button>${rv||!O.eng?'':`<button data-act="reveal">What does that mean?${S.day>0?' (2 min)':''}</button>`}</span>`;
+}
+function stallView(){
+ const st=ST();
+ return `<div class="scene"><div class="stage" id="stage">${art(st)}<p class="vname">${st.r} ${grSpan(st.gr)} · ${st.type==='agora'?'agora stall':'taverna'}</p>
+ ${S.me?`<div class="bubble me"><span class="who">You</span><span class="rm">${S.me.r}</span>${grSpan(S.me.gr)}</div>`:''}
+ ${S.line?`<div class="bubble v">${lineHtml(S.line,st.r)}</div>`:''}</div>
+ <div class="panel">${S.tip?`<p class="tip"><b class="lbl">Tip</b>${S.tip}</p>`:''}${actions(st)}</div></div>`;
+}
+function selectedQty(){
+ if(!S||!S.b)return 1;
+ const n=S.b.seq.find(x=>x[0]==='n');
+ return n?NUMS.find(x=>x[0]===n[1])[3]:1;
+}
+function chipOf(g,v){
+ if(g==='o')return OPENERS.find(x=>x[0]===v);
+ if(g==='n')return NUMS.find(x=>x[0]===v);
+ if(g==='e')return ENDS.find(x=>x[0]===v);
+ const it=W[v],q=selectedQty();
+ return q>1?[v,it.plr,it.pl]:[v,it.sgr,it.sg];
+}
+function actions(st){
+ const p=S.phase;
+ if(p==='menu')return `<p class="prompt">Your turn. What do you say?</p><div class="acts">
+  ${sayBtn('ask','Póso kánei…;','Πόσο κάνει…;','Ask a price (2 min)')}${sayBtn('order','Thélo… / Tha íthela…','Θέλω… / Θα ήθελα…','Order something (3 min)')}${sayBtn('back','Efcharistó, ta léme!','Ευχαριστώ, τα λέμε!','Leave the stall')}</div>`;
+ if(p==='ask')return `<p class="prompt">Point at which one?</p><div class="acts">
+  ${st.sells.map(s=>`<button class="say" data-act="askItem" data-v="${s.id}">${S.day<2?picHtml(s.id):''}<span class="rm">${W[s.id].sgr}</span>${grSpan(W[s.id].sg)}${S.day===0&&O.eng?`<em>${W[s.id].en}</em>`:''}</button>`).join('')}
+  <button class="ghost" data-act="mmenu">Back</button></div>`;
+ if(p==='build'){
+  const seq=S.b.seq,has=g=>seq.some(x=>x[0]===g),ok=['o','n','i'].every(has);
+  const sel=g=>(seq.find(x=>x[0]===g)||[])[1];
+  const q=selectedQty();
+  const chips=(g,arr,extra=()=>'')=>`<div class="chips"><span class="k">${GROUPS[g]}</span>${arr.map(x=>`<button class="chip" data-act="bt" data-v="${g}:${x[0]}" aria-pressed="${sel(g)===x[0]}">${extra(x)}<span class="rm">${x[1]}</span>${grSpan(x[2])}${S.day<2&&O.eng&&x[3]&&typeof x[3]==='string'?`<small>${x[3]}</small>`:''}</button>`).join('')}</div>`;
+  const numChips=NUMS.map(x=>[x[0],x[1],x[2],x[3]===1?(x[4]==='m'?'1 (masc)':x[4]==='f'?'1 (fem)':'1 (neut)'):x[3]===2?'2':(x[4]==='mf'?'3 (m/f)':'3 (neut)')]);
+  return `<div class="builder"><p class="hint">Tap the words in Greek order: opener → article/number → item → parakaló. Tap a word in the bar to remove it.</p>
+  <div class="strip" aria-live="polite">${seq.length?seq.map(([g,v],i)=>{const x=chipOf(g,v);return `<button data-act="bx" data-v="${i}"><span class="rm">${x[1]}</span>${grSpan(x[2])}</button>`}).join(''):'<span class="ph">Your order…</span>'}</div>
+  ${chips('o',OPENERS)}
+  ${chips('n',numChips)}
+  ${chips('i',st.sells.map(s=>{const it=W[s.id];return[s.id,q>1?it.plr:it.sgr,q>1?it.pl:it.sg,S.day===0?it.en:'']}),x=>S.day<2?picHtml(x[0]):'')}
+  ${chips('e',ENDS)}
+  <div class="btns" style="margin-top:0"><button class="gold" data-act="sayOrder" ${ok?'':'disabled'}>Say it</button><button class="ghost" data-act="bclear">Clear</button><button class="ghost" data-act="mmenu">Back</button></div></div>`;
+ }
+ if(p==='total')return `<p class="prompt">What do you say?</p><div class="acts">
+  ${sayBtn('pay','Entáxei, efcharistó.','Εντάξει, ευχαριστώ.','OK, pay')}${sayBtn('challenge','Syngnómi, mállon égine láthos.','Συγγνώμη, μάλλον έγινε λάθος.','"Excuse me, I think there’s a mistake" (2 min)')}
+  ${sayBtn('bargain','Gínetai lígo pio fthiná;','Γίνεται λίγο πιο φθηνά;','Ask for a lower price (2 min)','',S.order.bargained)}${sayBtn('cancel','Den peirázei, efcharistó.','Δεν πειράζει, ευχαριστώ.','Never mind')}</div>`;
+ if(p==='pay')return `<p class="prompt">How many euros do you hand over? (A wrong amount costs 3 min.)</p>
+  <div class="money">${S.payOpts.map(v=>`<button data-act="payAmt" data-v="${v}">€${v}</button>`).join('')}</div><div><button class="ghost" data-act="cancel">Den peirázei (never mind)</button></div>`;
+ return '';
+}
+function payOpts(x){
+ const s=new Set([x]),c=[];
+ if(x===14)c.push(4,40);else if(x===4)c.push(14,40);
+ if(x===15)c.push(50,5);else if(x===50)c.push(15,60);
+ if(x===13)c.push(30,3);else if(x===16)c.push(60,6);
+ if(x===60)c.push(70,16);else if(x===70)c.push(60,17);
+ c.push(x+10,x-10,x+2,x-2,x+5,x-5,x+1);
+ for(const v of c)if(v>0&&s.size<4)s.add(v);
+ return shuffle([...s]);
+}
+function priceLine(st,id){
+ const p=unitAt(st,id),n=num(p);
+ return{gr:`Κάνει ${n.gr} ευρώ.`,r:`Kánei ${n.r} evró.`,en:`It costs €${p} each.`};
+}
+function totalWords(t){const n=num(t);return{gr:`Σύνολο ${n.gr} ευρώ.`,r:`Sýnolo ${n.r} evró.`,en:`That’s €${t} in total.`}}
+function rightNumFor(g,q){
+ if(q===1)return g==='m'?['1m','énan','έναν']:g==='f'?['1f','mía','μία']:['1n','éna','ένα'];
+ if(q===2)return['2','dýo','δύο'];
+ return g==='n'?['3','tría','τρία']:['3mf','treis','τρεις'];
+}
+function orderCheck(seq){
+ const pos=g=>seq.findIndex(x=>x[0]===g),get=g=>(seq.find(x=>x[0]===g)||[])[1];
+ const o=get('o'),n=get('n'),i=get('i'),e=get('e'),it=W[i],nd=NUMS.find(x=>x[0]===n),q=nd[3];
+ const pO=pos('o'),pN=pos('n'),pI=pos('i'),pE=pos('e');
+ const ordered=pO===0&&pN===1&&pI===2&&(pE<0||pE===seq.length-1);
+ const gOk=nd[4]==='a'||nd[4]===it.g||(nd[4]==='mf'&&(it.g==='m'||it.g==='f'));
+ const rn=rightNumFor(it.g,q);
+ const opR=o==='thaithela'?'Tha íthela':'Thélo',opG=o==='thaithela'?'Θα ήθελα':'Θέλω';
+ const goodR=`${opR} ${rn[1]} ${q>1?it.plr:it.sgr}, parakaló.`;
+ const goodGr=`${opG} ${rn[2]} ${q>1?it.pl:it.sg}, παρακαλώ.`;
+ return{o,n,i,e,it,q,ordered,gOk,rn,goodR,goodGr};
+}
+function tavernaAct(a,v){
+ if(!S){if(a==='start')newDay(+v);return}
+ if(S.over&&!['quit','again','next'].includes(a))return;
+ const st=S.at!==null?ST():null;
+ switch(a){
+ case 'go':{spend(4);S.at=+v;S.phase='menu';S.me=null;S.tip=null;S.order=null;
+  const g=S.day===2?['Καλησπέρα! Τι θα πάρετε;','Kalispéra! Ti tha párete?','Good evening! What will you have?']:['Καλημέρα! Τι θα πάρετε;','Kaliméra! Ti tha párete?','Good morning! What will you have?'];
+  vendor(g[0],g[1],g[2],S.day===2?['kalispera']:['kalimera']);say(S.line.gr);break}
+ case 'back':S.at=null;S.me=null;S.tip=null;say('Ευχαριστώ, τα λέμε!');break;
+ case 'mmenu':S.phase='menu';break;
+ case 'ask':S.phase='ask';break;
+ case 'askItem':{spend(2);const it=W[v],l=priceLine(st,v);st.heard[v]=l;S.tip=null;
+  const artAsk=it.g==='m'?'ο ':it.g==='f'?'η ':'το ';
+  const artAskR=it.g==='m'?'o ':it.g==='f'?'i ':'to ';
+  const nomGr=it.g==='m'?(v==='kafe'?'καφές':v==='frape'?'φραπές':v==='chymo'?'χυμός':v==='gyro'?'γύρος':'μπακλαβάς'):it.sg;
+  const nomR=it.g==='m'?(v==='kafe'?'kafés':v==='frape'?'frapés':v==='chymo'?'chymós':v==='gyro'?'gýros':'baklavás'):it.sgr;
+  S.me={r:`Póso kánei ${artAskR}${nomR};`,gr:`Πόσο κάνει ${artAsk}${nomGr};`};
+  vendor(l.gr,l.r,l.en,['posokani','evro']);S.phase='menu';say(S.me.gr,l.gr);break}
+ case 'order':S.phase='build';S.b={seq:[]};S.tip=null;break;
+ case 'bt':{const [g,x]=v.split(':'),seq=S.b.seq,k=seq.findIndex(y=>y[0]===g);
+  if(k>=0&&seq[k][1]===x)seq.splice(k,1);else if(k>=0)seq[k][1]=x;else seq.push([g,x]);
+  say(chipOf(g,x)[2]);break}
+ case 'bx':S.b.seq.splice(+v,1);break;
+ case 'bclear':S.b.seq=[];break;
+ case 'sayOrder':{
+  const seq=S.b.seq,k=orderCheck(seq),it=k.it,q=k.q;
+  const myR=cap(seq.map(([g,x])=>chipOf(g,x)[1]).join(' '))+(k.e?'.':'…');
+  const myGr=seq.map(([g,x])=>chipOf(g,x)[2]).join(' ');
+  S.me={r:myR,gr:myGr};spend(3);
+  const tips=[];
+  if(!k.ordered){tips.push(`Greek order is <b>opener + article/number + item + parakaló</b>: ${k.goodR}`);mistake('order',`You said <b>${myR}</b>. Natural Greek: <b>${k.goodR}</b>`);miss('order')}else hit('order');
+  if(k.o==='echo'){tips.push(`<b>Écho</b> (Έχω) means "I have". To order, use <b>Thélo</b> (Θέλω) or <b>Tha íthela</b> (Θα ήθελα).`);mistake('opener',`You used <b>Écho</b> (I have). Order with <b>Thélo</b> or <b>Tha íthela</b>.`);miss('opener')}else hit('opener');
+  if(!k.gOk){tips.push(`<b>${q>1?it.plr:it.sgr}</b> is ${it.g==='m'?'masculine':it.g==='f'?'feminine':'neuter'}, so use <b>${k.rn[1]}</b> (${k.rn[2]}): <b>${k.rn[1]} ${q>1?it.plr:it.sgr}</b>.`);mistake('gender',`Gender mismatch on <b>${it.sgr}</b>: use <b>${k.rn[1]} ${q>1?it.plr:it.sgr}</b>.`);miss('gender')}else hit('gender');
+  if(!k.e){tips.push(`Finish with <b>parakaló</b> (παρακαλώ, please) so your order sounds warm and polite.`);mistake('parakalo',`Missing <b>parakaló</b> at the end of your order.`);miss('parakalo')}
+  else if(k.e==='efcharisto'){tips.push(`<b>Efcharistó</b> is "thank you". When placing an order, finish with <b>parakaló</b> (please).`);mistake('parakalo',`You ended an order with <b>efcharistó</b> instead of <b>parakaló</b>.`);miss('parakalo')}else hit('parakalo');
+  if(tips.length)spend(3);
+  const unit=unitAt(st,k.i),total=unit*q;
+  let shown=total,mis=false;
+  if(S.orders===S.miscountAt){shown=total+5;mis=true}
+  S.orders++;S.order={id:k.i,q,unit,total,shown,mis,bargained:false};
+  const tw=totalWords(shown);
+  if(tips.length){vendor(`Α, ${k.rn[2]} ${q>1?it.pl:it.sg}. Βεβαίως! ${tw.gr}`,`A, ${k.rn[1]} ${q>1?it.plr:it.sgr}. Vevaíos! ${tw.r}`,`Ah, ${q} × ${it.en}. Certainly! ${tw.en}`,['synolo']);S.tip=tips.join('<br>')+' The vendor had to clarify. (+3 min)'}
+  else vendor(`Βεβαίως! ${tw.gr}`,`Vevaíos! ${tw.r}`,`Certainly! ${tw.en}`,['synolo']);
+  S.phase='total';say(myGr,S.line.gr);break}
+ case 'pay':S.phase='pay';S.payOpts=payOpts(S.order.shown);S.me={r:'Entáxei, efcharistó.',gr:'Εντάξει, ευχαριστώ.'};S.tip=null;break;
+ case 'payAmt':{
+  const o=S.order,x=+v;
+  if(x!==o.shown){spend(3);const n=num(o.shown);
+   mistake('listen',`You handed over €${x}, but <b>${n.r} evró</b> (${n.gr} ευρώ) is €${o.shown}.`);
+   miss(o.shown===15||o.shown===50?'fif50':o.shown===14||o.shown===4?'four14':o.shown===60||o.shown===70?'six70':'prices');
+   S.me={r:`(You hand over €${x})`,gr:''};vendor(`Όχι, ${n.gr} ευρώ.`, `Óchi, ${n.r} evró.`, `No, it’s €${o.shown}.`);S.payOpts=payOpts(o.shown);say(S.line.gr);break}
+  hit('prices');
+  if(S.wallet<x){S.me={r:'(Not enough euros left)',gr:''};vendor('Δεν φτάνουν τα χρήματα. Δεν πειράζει.','Den ftánoun ta chrímata. Den peirázei.','Not enough money. No problem.');S.order=null;S.phase='menu';S.tip=`You have only €${S.wallet}. Try a cheaper stall or fewer items.`;say(S.line.gr);break}
+  S.wallet-=x;
+  const l=S.list.find(l=>l.id===o.id);if(l)l.got+=o.q;
+  S.buys.push({id:o.id,q:o.q,paid:x,stall:st.r,mis:o.mis});
+  if(o.mis)mistake('over',`${st.r} charged €${o.shown}, but ${o.q} × €${o.unit} is €${o.total}. <b>Syngnómi, mállon égine láthos</b> would have saved €${o.shown-o.total}.`);
+  S.me={r:`(You hand over €${x}) Efcharistó polý!`,gr:'Ευχαριστώ πολύ!'};
+  vendor('Παρακαλώ! Καλή συνέχεια!','Parakaló! Kalí synécheia!','You’re welcome! Have a nice day!',['parakalo','efcharisto']);
+  S.order=null;S.phase='menu';say('Ευχαριστώ πολύ!','Παρακαλώ! Καλή συνέχεια!');
+  if(S.list.every(l=>l.got>=l.need)){render();endDay(true);return}
+  break}
+ case 'challenge':{spend(2);const o=S.order;S.me={r:'Syngnómi, mállon égine láthos.',gr:'Συγγνώμη, μάλλον έγινε λάθος.'};S.words.add('lathos');
+  if(o.mis){o.shown=o.total;o.mis=false;S.caught++;const tw=totalWords(o.total);vendor(`Ωχ, συγγνώμη! Έχετε δίκιο. ${tw.gr}`,`Och, syngnómi! Échete díkio. ${tw.r}`,`Oh, sorry! You’re right. ${tw.en}`,['syngnomi']);S.tip=`Nice catch: ${o.q} × €${o.unit} = €${o.total}.`}
+  else{const n=num(o.shown);vendor(`Όχι, σωστό είναι, ${n.gr} ευρώ.`,`Óchi, sostó eínai, ${n.r} evró.`,`No, that’s right — €${o.shown}.`);S.tip=`${o.q} × €${o.unit} = €${o.total}, so the bill was right.`}
+  say(S.me.gr,S.line.gr);break}
+ case 'bargain':{spend(2);const o=S.order;o.bargained=true;S.me={r:'Gínetai lígo pio fthiná;',gr:'Γίνεται λίγο πιο φθηνά;'};S.words.add('fthina');
+  const base=W[o.id].p;
+  if(st.type==='taverna'){vendor('Συγγνώμη, οι τιμές είναι σταθερές.','Syngnómi, oi timés eínai statherés.','Sorry, menu prices are fixed.',['syngnomi']);S.tip='Tavernas keep fixed prices. Try haggling at open-air Agora stalls.'}
+  else if(o.unit<=base){vendor('Η τιμή είναι ήδη πολύ καλή!','I timí eínai ídi polý kalí!','The price is already very good!');S.tip='This stall already quoted the going rate.'}
+  else{const cut=o.unit-base>=3?2:1;o.unit-=cut;o.total=o.unit*o.q;o.shown=o.total+(o.mis?5:0);const tw=totalWords(o.shown);vendor(`Εντάξει, για εσάς! ${tw.gr}`,`Entáxei, gia esás! ${tw.r}`,`Alright, for you! ${tw.en}`,['entaxi']);S.tip=`You got €${cut} off each.`}
+  say(S.me.gr,S.line.gr);break}
+ case 'cancel':{S.me={r:'Den peirázei, efcharistó.',gr:'Δεν πειράζει, ευχαριστώ.'};S.words.add('dewant');vendor('Τίποτα, παρακαλώ!','Típota, parakaló!','No problem, you’re welcome!',['tipota']);S.order=null;S.phase='menu';say(S.me.gr,S.line.gr);break}
+ case 'reveal':if(S.day>0)spend(2);S.reveal=true;break;
+ case 'replay':if(S.line)say(S.line.gr);return;
+ case 'book':if(S.day===2)spend(2);openBook();break;
+ case 'pause':openPause();return;
+ case 'resume':closeOv();return;
+ case 'restart':newDay(S.day,S.seed);return;
+ case 'home':endDay(false,'home');return;
+ case 'quit':S=null;closeOv();render();return;
+ case 'again':newDay(S.day);return;
+ case 'next':newDay(Math.min(2,S.day+1));return;
+ }
+ if(!S.over&&S.clock>=S.close){render();endDay(false,'closed');return}
+ render();
+ if(a==='go'||a==='back')window.scrollTo({top:0});
+ else if(['askItem','sayOrder','challenge','bargain','payAmt','cancel'].includes(a)&&innerWidth<760){const g=$('#stage');if(g)window.scrollTo({top:g.getBoundingClientRect().top+scrollY-8})}
+}
+function bookRows(){
+ const its=new Set([...S.list.map(l=>l.id),...S.stalls.flatMap(s=>s.sells.map(x=>x.id))]);
+ return [...[...S.words].map(k=>({gr:PH[k][0],r:PH[k][1],en:PH[k][2]})),...[...its].map(id=>({pic:picHtml(id),gr:W[id].sg,r:W[id].sgr,en:`${W[id].en} (${W[id].g==='m'?'énan':W[id].g==='f'?'mía':'éna'})`}))];
+}
+const NUMNOTE=`<h3>Numbers</h3><p class="key">Watch confusable pairs: <b>téssera</b> (4) vs <b>dekatéssera</b> (14), <b>dekapénte</b> (15) vs <b>penínta</b> (50), <b>dekatría</b> (13) vs <b>triánta</b> (30), <b>dekaéxi</b> (16) vs <b>exínta</b> (60), and <b>exínta</b> (60) vs <b>evdomínta</b> (70).</p><h3>Pronunciation</h3>${KEY}`;
+function openBook(){
+ S.paused=true;
+ openOv(`<h2>Notebook</h2><p>Today’s words &amp; articles. Tap ▶ to hear one.</p>${wordRows(bookRows())}${NUMNOTE}<div class="btns"><button data-act="resume">Back to the square</button></div>`);
+}
+function openPause(){
+ S.paused=true;
+ openOv(`<h2>Paused</h2><p>Time only moves when you act.</p><div class="btns"><button class="gold" data-act="resume">Resume</button><button data-act="restart">Restart this day</button><button data-act="home">Finish early</button><button data-act="quit">Back to day select</button></div>`);
+}
+function endDay(win,why){
+ S.over=true;PROG.plays++;
+ const spent=S.budget-S.wallet,bad=S.mist.filter(m=>m.kind!=='over').length,overpay=[];
+ for(const b of S.buys){if(!S.list.some(l=>l.id===b.id))continue;
+  const best=Math.min(...S.stalls.flatMap(s=>s.sells.filter(x=>x.id===b.id).map(x=>x.price)));
+  if(b.paid>best*b.q)overpay.push(`${b.q} × ${W[b.id].sgr}: you paid €${b.paid}, cheapest was €${best*b.q}.`)}
+ const stars=win?1+(spent<=S.cheapest?1:0)+(bad===0?1:0):0;
+ if(stars>PROG.stars[S.day])PROG.stars[S.day]=stars;save();pingHub();
+ const title=win?'Errand complete!':why==='closed'?'The square closed':'Day finished early';
+ const sub=win?`Everything on the list, with ${S.close-S.clock} minutes to spare.`:`Still missing: ${S.list.filter(l=>l.got<l.need).map(l=>`${l.need-Math.min(l.got,l.need)} × ${W[l.id].sgr}`).join(', ')}.`;
+ const learned=[...S.mist.map(m=>m.text),...overpay];
+ openOv(`<h2>${title}</h2><div class="stars" aria-label="${stars} of 3 stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><p>${sub}</p>
+ <p>You spent <b>€${spent}</b> of €${S.budget}. Cheapest possible was <b>€${S.cheapest}</b>.${S.caught?` You caught ${S.caught} bill mistake.`:''}</p>
+ <p><small>★ finish the list · ★ spend no more than the cheapest way · ★ clean grammar &amp; exact euros</small></p>
+ ${learned.length?`<h3>What to remember</h3><ul class="mist">${learned.map(t=>`<li>${t}</li>`).join('')}</ul>`:'<p><b>Zero mistakes today. Brávo! Μπράβο!</b></p>'}
+ <h3>Today’s words</h3>${wordRows(bookRows())}
+ <div class="btns">${win&&S.day<2?`<button class="gold" data-act="next">Next: Day ${S.day+2}</button>`:''}<button data-act="again">Play this day again</button><button data-act="quit">Day select</button><button data-act="hub">Arcade</button></div>`);
+}
+
+/* ================= MODE 2: GREEK NUMBER DOJO ================= */
+let D=null;
+const DM={
+ arith10:{name:'Plus & minus to 10',gr:'συν / μείον',txt:'tría syn téssera… Answers 0–10, including midén (0).'},
+ arith20:{name:'Up to 20',gr:'έως είκοσι',txt:'Mental sums & differences up to 20: dódeka meíon pénte.'},
+ euros:{name:'Euro prices (€1–€100)',gr:'τιμές σε ευρώ',txt:'Hear a price in euros and tap it: €15 vs €50, €60 vs €70, €14 vs €40.'},
+ pairs:{name:'Confusable pairs',gr:'παρόμοιοι ήχοι',txt:'téssera/dekatéssera, dekapénte/penínta, exínta/evdomínta, dekatría/triánta, dekaéxi/exínta.'}
+};
+const PAIRS=[
+ {k:'four14',a:['τέσσερα','téssera','4'],b:['δεκατέσσερα','dekatéssera','14']},
+ {k:'fif50', a:['δεκαπέντε','dekapénte','15'],b:['πενήντα','penínta','50']},
+ {k:'six70', a:['εξήντα','exínta','60'],b:['εβδομήντα','evdomínta','70']},
+ {k:'thr30', a:['δεκατρία','dekatría','13'],b:['τριάντα','triánta','30']},
+ {k:'six16', a:['δεκαέξι','dekaéxi','16'],b:['εξήντα','exínta','60']},
+ {k:'four14',a:['δεκατέσσερα','dekatéssera','14'],b:['σαράντα','saránta','40']},
+ {k:'ops',   a:['συν','syn','+'],b:['μείον','meíon','−']}
+];
+function newDojo(mode){D={mode,i:0,n:10,first:0,hinted:0,fixed:0,q:null,tries:0,hint:false,done:false,picked:[],log:[],over:false,last:null};nextDojo();SCREEN='dojo';render();say(D.q.say)}
+function qKeys(nums,op){const k=[];if(nums.some(n=>n===4||n===14||n===40))k.push('four14');if(nums.some(n=>n===15||n===50))k.push('fif50');if(nums.some(n=>n===60||n===70))k.push('six70');if(nums.some(n=>n===13||n===30))k.push('thr30');if(nums.some(n=>n===16||n===60))k.push('six16');if(op!==undefined)k.push('ops');return k}
+function nextDojo(){
+ const m=D.mode;let q;
+ if(m==='arith10'||m==='arith20'){
+  const mx=m==='arith10'?10:20,c=[];
+  for(let i=0;i<350&&c.length<30;i++){const plus=Math.random()<.5;let a=Math.floor(Math.random()*(mx+1)),b=Math.floor(Math.random()*(mx+1));
+   if(plus&&a+b>mx)continue;if(!plus&&b>a)[a,b]=[b,a];const r=plus?a+b:a-b;if(m==='arith20'&&a<=10&&b<=10&&r<=10)continue;
+   const keys=qKeys([a,b,r],plus);c.push([{a,b,plus,r,keys},1+keys.reduce((s,k)=>s+w(k)*.5,0)])}
+  const x=pickW(c),na=num(x.a),nb=num(x.b),nr=num(x.r);
+  q={say:`${na.gr} ${x.plus?'συν':'μείον'} ${nb.gr}`,r:`${na.r} ${x.plus?'syn':'meíon'} ${nb.r}`,ans:x.r,keys:x.keys,
+   after:`${na.gr} ${x.plus?'συν':'μείον'} ${nb.gr} κάνει ${nr.gr}`,afterR:`${na.r} ${x.plus?'syn':'meíon'} ${nb.r} kánei ${nr.r}`,opts:Array.from({length:mx+1},(_,i)=>i)};
+ }else if(m==='euros'){
+  let n;
+  do{n=pickW([[pick([4,14,40]),1+w('four14')/2],[pick([15,50]),1+w('fif50')/2],[pick([60,70]),1+w('six70')/2],[pick([13,30]),1+w('thr30')/2],[pick([16,60]),1+w('six16')/2],[1+Math.floor(Math.random()*99),3]])}while(n===D.last);
+  D.last=n;
+  const s=new Set([n]);
+  if(n===14)s.add(4),s.add(40);else if(n===4)s.add(14),s.add(40);else if(n===40)s.add(14),s.add(4);
+  if(n===15)s.add(50);else if(n===50)s.add(15);
+  if(n===13)s.add(30);else if(n===30)s.add(13);
+  if(n===16)s.add(60);else if(n===60)s.add(70),s.add(16);else if(n===70)s.add(60);
+  [n+10,n-10,n+5,n-5,n+2,n+1].forEach(v=>{if(v>=1&&v<=100&&s.size<4)s.add(v)});
+  const nn=num(n);
+  q={say:`${nn.gr} ευρώ`,r:`${nn.r} evró`,ans:n,keys:['prices',...qKeys([n])],after:`${nn.gr} ευρώ`,afterR:`${nn.r} evró`,opts:shuffle([...s].slice(0,4))};
+ }else{
+  const p=pickW(PAIRS.map(x=>[x,1+w(x.k)])),useA=Math.random()<.5,s=useA?p.a:p.b;
+  q={say:s[0],r:s[1],ans:s[2],keys:[p.k],after:s[0],afterR:s[1],opts:shuffle([p.a[2],p.b[2]]),pair:true};
+ }
+ D.q=q;D.tries=0;D.hint=false;D.done=false;D.picked=[];
+}
+function renderDojo(){
+ if(!D){return topbar('Greek Number Dojo','Αριθμοί')+`<main><h2 class="where">Pick a drill <small>Ten listening questions each. Say the answer out loud, then tap it.</small></h2>
+ ${hasVoice()?'':'<p class="tip">No Greek voice detected, so questions show romanization instead of audio only.</p>'}
+ <div class="modes">${Object.entries(DM).map(([k,m])=>`<button class="day" data-act="dmode" data-v="${k}"><b>${m.name}</b>${grSpan(m.gr)}<span>${m.txt}</span><span style="color:var(--gold)">${PROG.dojo[k]!=null?`Best ${PROG.dojo[k]}/10 first try`:''}</span></button>`).join('')}</div></main>`}
+ const q=D.q,showR=D.hint||D.done||!hasVoice();
+ const right=`<div class="score"><span>Question <b>${D.i+1}</b>/${D.n}</span> · <span>First try <b>${D.first}</b></span></div>`;
+ return topbar(DM[D.mode].name,'Αριθμοί',right)+`<main style="display:grid;gap:14px;max-width:900px">
+ <div class="ear"><button class="play" data-act="dplay">▶ ${D.done?'Hear it again':'Listen'}</button>
+  ${showR?`<div class="shown">${D.done?q.afterR:q.r}</div>${grSpan(D.done?q.after:q.say)}`:`<button class="ghost" data-act="dhint">Show romanization (counts as a hint)</button>`}
+  ${D.done?`<p style="margin:0;color:var(--gold);font-weight:700">${D.tries===1&&!D.hint?'First try!':D.tries===1?'Right, with a hint.':'Got it on try '+D.tries+'.'}</p>`:'<p style="margin:0;color:var(--muted)">Say it out loud first, then tap. Replaying is free.</p>'}
+ </div>
+ <div class="${q.pair||D.mode==='euros'?'opts':'pad'}">${q.opts.map(o=>`<button data-act="dans" data-v="${esc(o)}" class="${D.done&&String(o)===String(q.ans)?'right':D.picked.includes(String(o))?'wrong':''}" ${D.done?'disabled':''}><span style="font-size:28px;font-weight:800">${D.mode==='euros'?'€':''}${esc(o)}</span></button>`).join('')}</div>
+ ${D.done?`<div class="btns" style="margin-top:0"><button class="gold" data-act="dnext">${D.i+1>=D.n?'See results':'Next question'}</button></div>`:''}</main>`;
+}
+function dojoAct(a,v){
+ if(a==='dmode'){newDojo(v);return}
+ if(!D)return;
+ if(a==='dplay'){say(D.done?D.q.after:D.q.say);return}
+ if(a==='dhint'){D.hint=true;render();return}
+ if(a==='dans'&&!D.done){
+  D.tries++;
+  if(String(v)===String(D.q.ans)){D.done=true;
+   if(D.tries===1&&!D.hint){D.first++;D.q.keys.forEach(hit)}else if(D.tries===1)D.hinted++;else D.fixed++;
+   D.log.push({r:D.q.afterR,gr:D.q.after,first:D.tries===1&&!D.hint});say(D.q.after)}
+  else{D.picked.push(String(v));D.q.keys.forEach(k=>miss(k,D.tries===1?2:1));say(D.q.say)}
+  render();return}
+ if(a==='dnext'){D.i++;if(D.i>=D.n){endDojo();return}nextDojo();render();say(D.q.say);return}
+}
+function endDojo(){
+ D.over=true;const k=D.mode;if(PROG.dojo[k]==null||D.first>PROG.dojo[k])PROG.dojo[k]=D.first;PROG.plays++;save();pingHub();
+ openOv(`<h2>${D.first>=8?'Target hit!':'Round done'}</h2><p><b>${D.first}/10</b> first try · ${D.hinted} with a hint · ${D.fixed} corrected. Aim for 8/10, then 10/10.</p>
+ <h3>This round</h3>${wordRows(D.log.map(l=>({r:(l.first?'✓ ':'↻ ')+l.r,gr:l.gr,en:''})))}
+ <div class="btns"><button class="gold" data-act="dagain">Again</button><button data-act="dmenu">Other drills</button><button data-act="hub">Arcade</button></div>`);
+}
+
+/* ================= MODE 3: MEET THE LOCALS ================= */
+const PEOPLE={
+ baker:{name:'Kýrios Níkos (the baker)',r:'o foúrnaris',gr:'ο φούρναρης',shirt:'#1d6fa5',skin:'#e0b08a',glasses:1,hair:`<path d="M72 66a28 24 0 0 1 56 0c-6-6-14-9-28-9s-22 3-28 9z" fill="#9ea7b3"/>`},
+ host:{name:'Kyría Eléni (taverna host)',r:'i idioktítria',gr:'η ιδιοκτήτρια',shirt:'#b85636',skin:'#f0c9a8',hair:`<circle cx="100" cy="40" r="11" fill="#4b3428"/><path d="M72 72a28 28 0 0 1 56 0c-8-10-18-14-28-14s-20 4-28 14z" fill="#4b3428"/>`},
+ friend:{name:'Giórgos (your Athenian friend)',r:'o fílos sou',gr:'ο φίλος σου',shirt:'#267d6e',skin:'#c68d65',hair:`<path d="M70 74a30 28 0 0 1 60 0c-8-10-18-14-30-14s-22 4-30 14z" fill="#231c1a"/>`}
+};
+function person(p){
+ return `<svg class="art" viewBox="0 0 200 150" aria-hidden="true"><circle cx="100" cy="78" r="64" fill="rgba(245,184,65,.14)"/><path d="M50 150c0-30 22-46 50-46s50 16 50 46z" fill="${p.shirt}"/><circle cx="100" cy="72" r="28" fill="${p.skin}"/>${p.hair}
+ <circle cx="89" cy="74" r="3" fill="#1c222d"/><circle cx="111" cy="74" r="3" fill="#1c222d"/>${p.glasses?'<circle cx="89" cy="74" r="8" fill="none" stroke="#222" stroke-width="2"/><circle cx="111" cy="74" r="8" fill="none" stroke="#222" stroke-width="2"/><path d="M97 74h6" stroke="#222" stroke-width="2"/>':''}
+ <circle cx="80" cy="84" r="4.5" fill="#e05a47" opacity=".24"/><circle cx="120" cy="84" r="4.5" fill="#e05a47" opacity=".24"/><path d="M90 88q10 8 20 0" stroke="#1c222d" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`;
+}
+const ok=(gr,r,en,tip='')=>({gr,r,en,ok:true,tip});
+const no=(gr,r,en,tip,key='locals')=>({gr,r,en,ok:false,tip,key});
+const LOCALS=[
+ {who:'baker',gr:'Καλημέρα! Τι κάνετε;',r:'Kaliméra! Ti kánete?',en:'Good morning! How are you?',ask:'It’s 9 AM at the neighbourhood bakery. Greet him back.',opts:[
+  ok('Καλημέρα! Πολύ καλά.','Kaliméra! Polý kalá.','Good morning! Very well.','Use <b>kaliméra</b> from morning until around noon.'),
+  no('Καλησπέρα!','Kalispéra!','Good evening!','<b>Kalispéra</b> is for afternoon and evening. Morning is <b>kaliméra</b>.'),
+  no('Καληνύχτα!','Kalinýchta!','Good night!','<b>Kalinýchta</b> is only said when parting at night or going to bed.')]},
+ {who:'host',gr:'Καλώς ήρθατε! Περάστε μέσα.',r:'Kalós írthate! Peráste mésa.',en:'Welcome! Come on in.',ask:'It’s 8 PM at a Plaka taverna. Greet her for the evening.',opts:[
+  ok('Καλησπέρα!','Kalispéra!','Good evening!','<b>Kalispéra</b> works from late afternoon right through dinner.'),
+  no('Καλημέρα!','Kaliméra!','Good morning!','Too late in the day for <b>kaliméra</b> — switch to <b>kalispéra</b>.'),
+  no('Τα λέμε!','Ta léme!','See you later!','<b>Ta léme</b> is a goodbye, not an arrival greeting.')]},
+ {who:'host',gr:'Κέρασμα από το μαγαζί — φρέσκο καρπούζι!',r:'Kérasma apó to magazí — frésko karpoúzi!',en:'On the house — fresh watermelon!',ask:'She brings complimentary dessert. Thank her warmly.',opts:[
+  ok('Ευχαριστώ πολύ!','Efcharistó polý!','Thank you very much!','A warm <b>efcharistó polý</b> is always appreciated for a <b>kérasma</b> (treat on the house).'),
+  no('Συγγνώμη!','Syngnómi!','Sorry / Excuse me!','<b>Syngnómi</b> is sorry or excuse me. Thank her with <b>efcharistó polý</b>.'),
+  no('Παρακαλώ!','Parakaló!','Please / You’re welcome!','<b>Parakaló</b> answers thanks; here you are the one thanking her.')]},
+ {who:'friend',gr:'Ευχαριστώ πολύ για τον καφέ!',r:'Efcharistó polý gia ton kafé!',en:'Thanks so much for the coffee!',ask:'He thanks you. Say "you’re welcome".',opts:[
+  ok('Παρακαλώ!','Parakaló!','You’re welcome!','<b>Parakaló</b> does double duty in Greek: both "please" and "you’re welcome".'),
+  no('Ευχαριστώ!','Efcharistó!','Thank you!','He just thanked you — reply with <b>parakaló</b>.'),
+  no('Στην υγειά μας!','Stin ygeiá mas!','Cheers!','Save <b>stin ygeiá mas</b> for raising your glasses.')]},
+ {who:'baker',gr:'Ουπς, δεν σας είδα στην ουρά!',r:'Oups, den sas eída stin ourá!',en:'Oops, I didn’t see you in line!',ask:'You need to gently squeeze past someone in a narrow Athens alley. What do you say?',opts:[
+  ok('Συγγνώμη!','Syngnómi!','Excuse me / Sorry!','<b>Syngnómi</b> covers both "excuse me" (getting attention or passing by) and "sorry".'),
+  no('Πολύ νόστιμο!','Polý nóstimo!','Very delicious!','Save <b>polý nóstimo</b> for food!'),
+  no('Καλημέρα!','Kaliméra!','Good morning!','Friendly, but to pass by or apologize say <b>syngnómi</b>.')]},
+ {who:'friend',gr:'Σήκωσε το ποτήρι σου!',r:'Síkose to potíri sou!',en:'Raise your glass!',ask:'Everyone clinks glasses at the table. Give the classic Greek toast.',opts:[
+  ok('Στην υγειά μας!','Stin ygeiá mas!','Cheers! (To our health!)','Literally "to our health!" — often shortened to <b>Yámas!</b> among friends.'),
+  no('Ο λογαριασμός, παρακαλώ.','O logariasmós, parakaló.','The bill, please.','You just started drinking! Toast with <b>stin ygeiá mas!</b>'),
+  no('Δε μιλάω καλά ελληνικά.','De miláo kalá elliniká.','I don’t speak Greek well.','Join the toast with <b>stin ygeiá mas!</b>')]},
+ {who:'host',gr:'Πώς σας φαίνεται το φαγητό;',r:'Pós sas faínetai to fagitó?',en:'How do you like the food?',ask:'The moussaka and salad are amazing. Tell her it’s very delicious.',opts:[
+  ok('Πολύ νόστιμο!','Polý nóstimo!','Very delicious!','<b>Nóstimo</b> (delicious) makes every Greek cook beam.'),
+  no('Πόσο κάνει;','Póso kánei?','How much is it?','She’s asking how it tastes — compliment it with <b>polý nóstimo!</b>'),
+  no('Συγγνώμη!','Syngnómi!','Sorry!','No need to apologize — say <b>polý nóstimo!</b>')]},
+ {who:'host',gr:'Θέλετε κάτι άλλο απόψε;',r:'Thélete káti állo apópse?',en:'Would you like anything else tonight?',ask:'You’re full and ready to pay. Ask for the bill politely.',opts:[
+  ok('Ο λογαριασμός, παρακαλώ.','O logariasmós, parakaló.','The bill, please.','Short and universal in every taverna across Greece. You can also say <b>Ton logariasmó, parakaló</b>.'),
+  no('Θέλω ένα νερό.','Thélo éna neró.','I want a water.','That orders another water instead of asking for the bill.'),
+  no('Στην υγειά μας!','Stin ygeiá mas!','Cheers!','To ask for the check, say <b>o logariasmós, parakaló</b>.')]},
+ {who:'baker',gr:'Και μετά στρίβετε δεξιά πίσω από την εκκλησία…',r:'Kai metá strívete dexiá píso apó tin ekklisía…',en:'And then turn right behind the church…',ask:'He’s speaking super fast Greek. Let him know you don’t speak Greek well yet.',opts:[
+  ok('Δε μιλάω καλά ελληνικά.','De miláo kalá elliniká.','I don’t speak Greek well.','Usually gets an instant smile and slower, clearer Greek (or English).'),
+  no('Μιλάω πολύ καλά ελληνικά.','Miláo polý kalá elliniká.','I speak Greek very well.','Careful — he’ll speak even faster! Add <b>de</b> (not) in front.'),
+  no('Πολύ νόστιμο!','Polý nóstimo!','Very delicious!','That’s for food — say <b>de miláo kalá elliniká</b>.')]},
+ {who:'friend',gr:'Ωραία περάσαμε σήμερα! Θα σε δω αύριο.',r:'Oraía perásame símera! Tha se do ávrio.',en:'We had a great time today! I’ll see you tomorrow.',ask:'Say a casual, friendly "See you later!"',opts:[
+  ok('Τα λέμε!','Ta léme!','See you later!','Literally "we’ll talk!" — the most natural everyday goodbye among friends in Greece.'),
+  no('Καλημέρα!','Kaliméra!','Good morning!','<b>Kaliméra</b> is only for greeting in the morning.'),
+  no('Ο λογαριασμός, παρακαλώ.','O logariasmós, parakaló.','The bill, please.','You’re saying goodbye to a friend — say <b>ta léme!</b>')]}
+];
+let L=null;
+function newLocals(){L={i:0,first:0,tries:0,done:false,picked:[],tip:null,log:[],over:false,opts:null};setLocal();SCREEN='locals';render();say(LOCALS[0].gr)}
+function setLocal(){L.opts=shuffle(LOCALS[L.i].opts.map((o,i)=>i));L.tries=0;L.done=false;L.picked=[];L.tip=null}
+function renderLocals(){
+ const c=LOCALS[L.i],p=PEOPLE[c.who];
+ const right=`<div class="score"><span>Moment <b>${L.i+1}</b>/${LOCALS.length}</span> · <span>First try <b>${L.first}</b></span></div>`;
+ return topbar('Meet the Locals','Γνωριμία',right)+`<main><div class="scene"><div class="stage" id="stage">${person(p)}<p class="vname">${O.eng?p.name+' · ':''}${p.r} ${grSpan(p.gr)}</p>
+ <div class="bubble v"><span class="rm">${c.r}</span>${grSpan(c.gr)}${O.eng?`<em>${esc(c.en)}</em>`:''}<span class="row"><button data-act="lhear">▶ Hear it again</button></span></div></div>
+ <div class="panel"><p class="prompt">${O.eng?c.ask:'Τι λες; · What do you say?'}</p>
+ <div class="opts sent">${L.opts.map(i=>{const o=c.opts[i];return `<button data-act="lans" data-v="${i}" class="${L.done&&o.ok&&L.picked.includes(String(i))?'right':L.picked.includes(String(i))&&!o.ok?'wrong':''}" ${L.done?'disabled':''}><span class="rm">${o.r}</span>${grSpan(o.gr)}${(L.done||L.picked.includes(String(i)))&&O.eng?`<em>${esc(o.en)}</em>`:''}</button>`}).join('')}</div>
+ ${L.tip?`<p class="tip">${L.tip}</p>`:''}
+ ${L.done?`<div class="btns" style="margin-top:0"><button class="gold" data-act="lnext">${L.i+1>=LOCALS.length?'See results':'Next moment'}</button></div>`:''}</div></div></main>`;
+}
+function localsAct(a,v){
+ if(!L)return;
+ const c=LOCALS[L.i];
+ if(a==='lhear'){say(c.gr);return}
+ if(a==='lans'&&!L.done){
+  const o=c.opts[+v];L.tries++;L.picked.push(String(v));say(o.gr);
+  if(o.ok){L.done=true;L.tip=`<b class="lbl">Brávo!</b>${o.tip||''}`;if(L.tries===1){L.first++;hit('locals')}L.log.push({r:o.r,gr:o.gr,en:o.en,first:L.tries===1})}
+  else{L.tip=o.tip;miss(o.key,L.tries===1?2:1)}
+  render();return}
+ if(a==='lnext'){L.i++;if(L.i>=LOCALS.length){endLocals();return}setLocal();render();window.scrollTo(0,0);say(LOCALS[L.i].gr);return}
+}
+function endLocals(){
+ L.over=true;if(L.first>PROG.locals)PROG.locals=L.first;PROG.plays++;save();pingHub();
+ const stars=L.first>=9?3:L.first>=7?2:L.first>=4?1:0;
+ openOv(`<h2>${L.first>=8?'Like an Athenian local!':'Well done'}</h2><div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+ <p><b>${L.first}/${LOCALS.length}</b> right on the first try.</p><h3>Your lines</h3>
+ ${wordRows(L.log.map(l=>({r:(l.first?'✓ ':'↻ ')+l.r,gr:l.gr,en:l.en})))}
+ <div class="btns"><button class="gold" data-act="locagain">Play again</button><button data-act="hub">Arcade</button></div>`);
+}
+
+/* ================= router ================= */
+function render(){
+ document.body.classList.toggle('hide-gr',!O.gr);
+ const h=SCREEN==='hub'?renderHub():SCREEN==='taverna'?renderTaverna():SCREEN==='dojo'?renderDojo():renderLocals();
+ $('#app').innerHTML=h;
+}
+function act(a,v){
+ if(a==='hear'){say(v);return}
+ if(a==='gr'){O.gr=!O.gr;save();render();return}
+ if(a==='eng'){O.eng=!O.eng;save();render();return}
+ if(a==='slow'){O.slow=!O.slow;save();render();return}
+ if(a==='hub'){closeOv();S=null;D=null;L=null;SCREEN='hub';render();window.scrollTo(0,0);return}
+ if(a==='copyprog'){const t=progressMd();
+  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>toast('Copied progress for Obsidian'),()=>showCopy(t));else showCopy(t);return}
+ if(a==='closeov'){closeOv();return}
+ if(a==='open'){closeOv();if(v==='taverna'){S=null;SCREEN='taverna';render()}else if(v==='dojo'){D=null;SCREEN='dojo';render()}else newLocals();window.scrollTo(0,0);return}
+ if(a==='locagain'){closeOv();newLocals();window.scrollTo(0,0);return}
+ if(a==='dagain'){closeOv();newDojo(D.mode);return}
+ if(a==='dmenu'){closeOv();D=null;render();return}
+ if(SCREEN==='taverna')return tavernaAct(a,v);
+ if(SCREEN==='dojo')return dojoAct(a,v);
+ if(SCREEN==='locals')return localsAct(a,v);
+}
+function showCopy(t){openOv(`<h2>Copy progress for Obsidian</h2><p>Select all and copy it.</p><textarea style="width:100%;min-height:200px;font:14px/1.4 monospace">${esc(t)}</textarea><div class="btns"><button data-act="closeov">Done</button></div>`)}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;act(b.dataset.act,b.dataset.v)});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#ov').hidden){if(SCREEN==='taverna'&&S&&!S.over)closeOv();else if(!(S&&S.over)&&!(D&&D.over)&&!(L&&L.over))closeOv()}else if(SCREEN==='taverna'&&S&&!S.over)openPause()});
+render();
+}
+</script>
+</body>
+</html>

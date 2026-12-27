@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1d1238">
+<link rel="icon" href="data:,">
+<title>Thai Night Market</title>
+<meta name="claude:search" content="A beginner Thai arcade of three small games: a night-market errand game where you order iced tea, pork skewers and pad thai with ao or kho, the right classifier and khrap, then pay prices you hear in baht and catch a wrong total; a listening-only number dojo for spoken sums and sound pairs like sii/sip and sip-ha/ha-sip; and a short meet-the-family set of polite phrases. Tone-marked romanization first, Thai script and English as toggles, string-lit flat illustrations on a violet night.">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
+<style>
+:root{color-scheme:dark;--bg:#1d1238;--bg2:#2b1d52;--red:#d81b72;--gold:#ffb627;--paper:#fff6e6;--ink:#24123a;--muted:#c9b8e8;--line:#45327a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.5 'Noto Sans','Noto Sans Thai',system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.th{font-family:'Noto Sans Thai','Thonburi','Leelawadee UI','Tahoma','Noto Sans',sans-serif}
+.rm{font-weight:700}
+small{font-size:13px}
+h2,h3{margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 14px;background:var(--paper);color:var(--ink);font-weight:600;text-align:center}
+button:hover:not(:disabled){filter:brightness(1.06)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--paper);border:2px solid rgba(255,246,230,.35)}
+button.gold{background:var(--gold);color:var(--ink)}
+button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.lights{height:30px;background:
+ radial-gradient(circle at 50% 75%,#ffd36b 0 6px,transparent 7px) 0 0/48px 30px,
+ radial-gradient(circle at 50% 75%,#ff7ab6 0 6px,transparent 7px) 24px 0/48px 30px,
+ radial-gradient(circle at 50% 75%,rgba(255,211,107,.35) 0 13px,transparent 14px) 0 0/24px 30px,
+ linear-gradient(transparent 12px,#5b4a86 12px 14px,transparent 14px)}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--red)}
+.ttl{font:800 24px/1 'Baloo 2',sans-serif}
+.stats{display:flex;flex-wrap:wrap;gap:8px 16px}
+.stat{display:grid;line-height:1.15}
+.stat b{font-size:22px}
+.stat small{opacity:.85}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tools button{min-height:40px;padding:6px 12px;font-size:14px}
+@media(max-width:760px){header{padding:8px 12px;gap:6px 12px}.ttl{font-size:19px}header .ghost{margin-right:4px!important}.stat b{font-size:18px}.tools{gap:4px}.tools button{padding:4px 10px;font-size:13px}.list{padding:8px 12px;gap:6px}.li{font-size:14px}main{padding:12px}}
+.list{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--bg2);border-bottom:2px solid var(--line)}
+.list .lbl{font-weight:700;color:var(--gold);margin-right:4px}
+.li{display:inline-flex;align-items:center;gap:6px;background:var(--paper);color:var(--ink);border-radius:999px;padding:2px 12px 2px 4px;font-size:15px}
+.li .pic{width:34px;height:34px}
+.li.done{background:var(--gold);text-decoration:line-through}
+main{max-width:1240px;margin:0 auto;padding:16px}
+h2.where{font:800 22px/1.2 'Baloo 2',sans-serif;margin:4px 0 12px}
+h2.where small{font:400 14px 'Noto Sans',sans-serif;color:var(--muted);margin-left:8px}
+.pic{display:inline-grid;place-items:center;width:64px;height:64px;flex:none}
+.pic svg{width:100%;height:100%}
+.street{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.stall{display:flex;flex-direction:column;gap:6px;padding:10px;background:var(--bg2);color:var(--paper);border:2px solid var(--line);border-radius:18px;text-align:left}
+.stall:hover{border-color:var(--gold)}
+.art{width:100%;height:auto;display:block}
+.sign{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.sign .rm{font-size:19px;color:var(--gold)}
+.sign small{margin-left:auto;color:var(--muted);font-weight:400}
+.goods{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-flex;align-items:center;gap:4px;background:rgba(255,246,230,.1);border-radius:10px;padding:2px 8px 2px 2px;font-size:14px;font-weight:400}
+.tag .pic{width:32px;height:32px}
+.tag .rm{font-weight:700}
+.heard{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.heard b{color:var(--paper)}
+.scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.stage{background:var(--bg2);border-radius:20px;padding:14px;border:2px solid var(--line)}
+.stage .art{max-width:280px;margin:0 auto}
+@media(max-width:760px){.scene{grid-template-columns:minmax(0,1fr);gap:12px}.stage{padding:10px}.stage .art{max-width:170px}.stage .bubble{margin-top:8px;padding:10px 14px}}
+.vname{text-align:center;font-weight:700;color:var(--gold);margin:4px 0 0}
+.bubble{background:var(--paper);color:var(--ink);border-radius:18px;padding:12px 16px;margin-top:12px;position:relative}
+.bubble.v::before{content:'';position:absolute;top:-10px;left:40px;border:10px solid transparent;border-top:0;border-bottom-color:var(--paper)}
+.bubble.me{background:var(--gold);margin-left:24px}
+.bubble .rm{font-size:21px;line-height:1.3;display:block}
+.bubble .th{font-size:17px;display:block;opacity:.8}
+.bubble em{display:block;font-style:normal;color:#6a3d8f;margin-top:2px}
+.bubble .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bubble .row button{min-height:38px;padding:4px 12px;font-size:14px;background:var(--ink);color:var(--paper)}
+.who{font-size:13px;font-weight:700;opacity:.7;display:block}
+.panel{display:grid;gap:12px}
+.prompt{margin:0;font-weight:700;color:var(--gold)}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.say{display:grid;gap:0;text-align:left;padding:10px 14px}
+.say .rm{font-size:18px}
+.say .th{opacity:.75}
+.say em{font-style:normal;font-weight:400;font-size:14px;color:#6a3d8f}
+.tip{margin:0;background:var(--gold);color:var(--ink);border-radius:14px;padding:10px 14px}
+.tip .lbl{display:block}
+.builder{background:var(--bg2);border:2px solid var(--line);border-radius:18px;padding:12px;display:grid;gap:10px}
+.strip{min-height:60px;background:var(--paper);color:var(--ink);border-radius:14px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.strip .ph{color:#8d7aa8}
+.strip button{background:var(--gold);min-height:40px;padding:4px 10px;display:inline-grid;justify-items:center;line-height:1.15}
+.strip .th{font-size:13px;font-weight:400}
+.hint{font-size:14px;color:var(--muted);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips .k{width:100%;font-size:13px;color:var(--muted)}
+.chip{display:inline-grid;justify-items:center;line-height:1.2;padding:6px 12px;min-width:56px}
+.chip .th{font-size:13px;font-weight:400}
+.chip small{font-weight:400}
+.chip .pic{width:36px;height:36px}
+.money{display:flex;flex-wrap:wrap;gap:10px}
+.money button{font-size:24px;min-width:96px;background:#e8f1d8;border:3px solid #6f8f4e}
+.overlay{position:fixed;inset:0;background:rgba(14,8,30,.9);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px;z-index:5}
+.overlay[hidden]{display:none}
+.card{background:var(--paper);color:var(--ink);border-radius:22px;max-width:760px;width:100%;padding:22px}
+.card h2{font:800 32px/1.05 'Baloo 2',sans-serif;margin:0 0 8px}
+.card h3{margin:14px 0 6px}
+.card button{background:var(--ink);color:var(--paper)}
+.card button.gold{background:var(--red);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.words{width:100%;border-collapse:collapse;font-size:15px}
+.words td{padding:6px 8px;border-bottom:1px solid #e3d5ef;vertical-align:middle}
+.words td:last-child{text-align:right}
+.words .rm{font-size:17px}
+.words button{min-height:36px;padding:2px 12px;font-size:14px}
+.words .pic{width:40px;height:40px}
+.stars{font-size:34px;letter-spacing:4px;color:var(--red)}
+.mist{padding-left:18px}
+.mist li{margin:6px 0}
+.warn{background:var(--gold);color:var(--ink);padding:8px 16px;text-align:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:var(--ink);padding:10px 18px;border-radius:14px;font-weight:700;z-index:9}
+.hide-th .th{display:none!important}
+.key{font-size:15px;margin:0}
+.key b{color:var(--gold)}
+.card .key b{color:var(--red)}
+/* hub */
+.hero{background:var(--red);padding:20px 16px 22px}
+.hero-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:760px){.hero-in{grid-template-columns:minmax(0,1fr)}}
+.big{font:500 clamp(60px,12vw,132px)/1.1 'Mitr','Noto Sans Thai',sans-serif;color:var(--gold);margin:0}
+.hero h1{font:800 clamp(32px,5vw,52px)/1.05 'Baloo 2',sans-serif;margin:4px 0 8px}
+.hero p{max-width:60ch;margin:0 0 12px}
+.herop{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.herop .pic{width:clamp(56px,9vw,96px);height:clamp(56px,9vw,96px);background:rgba(255,246,230,.16);border-radius:22px;padding:8px}
+.games{max-width:1240px;margin:0 auto;padding:20px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.game{display:grid;gap:6px;align-content:start;text-align:left;padding:16px;background:var(--bg2);color:var(--paper);border:2px solid var(--line);border-radius:18px}
+.game:hover{border-color:var(--gold)}
+.game b{font:800 24px/1.1 'Baloo 2',sans-serif}
+.game .sub{color:var(--gold);font-size:18px;font-weight:700}
+.game span{font-weight:400;color:var(--muted)}
+.game .st{color:var(--gold);font-weight:700}
+.game .pics{display:flex;gap:6px}
+.game .pics .pic{width:52px;height:52px}
+.badge{display:inline-grid;place-items:center;height:52px;padding:0 10px;border-radius:14px;background:rgba(255,246,230,.12);color:var(--gold)!important;font:800 24px 'Baloo 2','Mitr',sans-serif!important}
+.pr-wrap{max-width:1240px;margin:0 auto;padding:0 16px 16px}
+.pr-card{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:14px 18px;border-radius:18px;background:linear-gradient(120deg,#2b1d52,#3a2468);border:2px dashed #6b4fa8;color:var(--paper);text-decoration:none;min-height:60px}
+.pr-card:hover{border-color:var(--gold);filter:brightness(1.06)}
+.pr-card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pr-card .pr-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,182,39,.16);color:var(--gold);font:800 22px 'Baloo 2',system-ui,sans-serif;flex:none}
+.pr-card .pr-txt{flex:1 1 220px;display:grid;gap:2px}
+.pr-card .pr-txt b{font:800 19px/1.2 'Baloo 2',system-ui,sans-serif;color:var(--gold)}
+.pr-card .pr-txt span{font-size:14px;color:var(--muted)}
+.pr-card .pr-go{font-weight:800;color:var(--gold);font-size:18px;margin-left:auto}
+.lower{max-width:1240px;margin:0 auto;padding:0 16px 32px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.box{background:var(--bg2);border-radius:18px;padding:14px 16px;border:2px solid var(--line)}
+.box h3{font:800 20px 'Baloo 2',sans-serif;color:var(--gold);margin-bottom:6px}
+.weak{display:grid;gap:6px}
+.weak div{display:flex;align-items:center;gap:10px}
+.weak .bar{height:8px;background:var(--red);border-radius:4px}
+.weak button{min-height:36px;padding:2px 10px;font-size:14px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.day{display:grid;gap:4px;text-align:left;padding:14px;background:var(--bg2);color:var(--paper);border:2px solid var(--line);border-radius:16px}
+.day b{font:800 22px/1.1 'Baloo 2',sans-serif}
+.day span{font-weight:400;color:var(--muted)}
+/* dojo & family */
+.pad{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:8px}
+.pad button{font-size:26px;font-weight:800;min-height:60px}
+.pad button.right,.opts button.right{background:var(--gold)}
+.pad button.wrong,.opts button.wrong{background:#5b2350;color:var(--paper)}
+.ear{display:grid;justify-items:center;gap:10px;background:var(--bg2);border:2px solid var(--line);border-radius:22px;padding:22px;text-align:center}
+.ear .play{font-size:22px;min-width:200px;min-height:64px;background:var(--gold)}
+.ear .shown{font-size:26px;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.opts button{display:grid;justify-items:center;gap:4px;padding:12px}
+.opts button .rm{font-size:18px}
+.opts button.right:disabled,.pad button.right:disabled{opacity:1}
+.opts.sent{grid-template-columns:minmax(0,1fr)}
+.opts.sent button{justify-items:start;text-align:left}
+.opts.sent em{font-style:normal;font-weight:400;font-size:14px;opacity:.8}
+.score{display:flex;flex-wrap:wrap;gap:6px;color:var(--paper)}
+.score b{color:var(--gold);font-size:20px}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:no-preference){.bubble{animation:pop .25s ease-out}@keyframes pop{from{transform:translateY(6px);opacity:0}}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="overlay" id="ov" hidden><div class="card" id="ovc" role="dialog" aria-modal="true"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a,R=Math.random){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pickW(pairs){const t=pairs.reduce((s,p)=>s+p[1],0);let r=Math.random()*t;for(const p of pairs){if((r-=p[1])<=0)return p[0]}return pairs[pairs.length-1][0]}
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* ================= pictures ================= */
+function drink(kind,c,o={}){
+ const bub=n=>Array.from({length:n},(_,i)=>`<circle cx="${40+((i*37)%22)}" cy="${44+((i*23)%38)}" r="${1.6+(i%3)*.9}" fill="#fff" opacity=".9"/>`).join('');
+ let s='';
+ if(kind==='glass'){
+  s=`<path d="M27 20h46l-6 68H33z" fill="#eaf4f8" stroke="#9fb7c2" stroke-width="2"/><path d="M29.6 34h40.8l-4.8 52H34.4z" fill="${c}"/>`;
+  if(o.milk)s+=`<path d="M29.6 34h40.8l-1.1 12H30.7z" fill="#fff4e0" opacity=".9"/>`;
+  if(o.ice)s+=`<rect x="38" y="${o.milk?49:37}" width="11" height="11" rx="2" fill="#fff" opacity=".55"/><rect x="52" y="${o.milk?53:41}" width="11" height="11" rx="2" fill="#fff" opacity=".45"/>`;
+  if(o.straw)s+=`<path d="M60 6l-7 62" stroke="${o.straw===2?'#2c6fd1':'#e2372c'}" stroke-width="4" stroke-linecap="round"/>`;
+  if(o.slice)s+=`<path d="M60 22l22-8v12z" fill="#ff5470" stroke="#2e7d32" stroke-width="2"/>`;
+ }
+ if(kind==='bottle'){
+  s=`<path d="M43 6h14v14c9 6 13 13 13 23v44a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6V43c0-10 4-17 13-23z" fill="${c}" stroke="#9fb7c2" stroke-width="2"/><rect x="43" y="4" width="14" height="6" rx="2" fill="${o.label}"/>${o.clear?bub(9):''}<rect x="30" y="52" width="40" height="18" fill="${o.label}"/><path d="M36 61h28" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"/>`;
+ }
+ return `<svg viewBox="0 0 100 100" aria-hidden="true">${s}</svg>`;
+}
+const svg=b=>`<svg viewBox="0 0 100 100" aria-hidden="true">${b}</svg>`;
+const PLATE=`<ellipse cx="50" cy="64" rx="44" ry="15" fill="#fff" stroke="#c9c1b4" stroke-width="2"/><ellipse cx="50" cy="61" rx="33" ry="9" fill="#f4efe6"/>`;
+const PADTHAI=svg(PLATE+[0,1,2].map(i=>`<path d="M${24+i*2} ${53+i*4}q6-7 12 0t12 0t12 0t12 0" stroke="#e3a857" stroke-width="4" fill="none" stroke-linecap="round"/>`).join('')+`<path d="M38 48a6 6 0 1 1 9 4" stroke="#ff7f5c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M55 46a6 6 0 1 1 9 4" stroke="#ff7f5c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M72 50l14 2-8 10z" fill="#8cc63f" stroke="#5a8f24" stroke-width="1.5"/>`);
+const SOMTAM=svg(PLATE+Array.from({length:16},(_,i)=>`<path d="M${26+(i*7)%46} ${52+(i*5)%12}l${6-(i%3)*4} ${3+(i%2)*2}" stroke="#a9d45f" stroke-width="3" stroke-linecap="round"/>`).join('')+`<circle cx="40" cy="56" r="5" fill="#e53935"/><circle cx="62" cy="59" r="5" fill="#e53935"/><path d="M48 50q8-5 15 1" stroke="#c62828" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="52" cy="62" r="2.2" fill="#b9793c"/><circle cx="68" cy="54" r="2.2" fill="#b9793c"/><circle cx="34" cy="60" r="2.2" fill="#b9793c"/>`);
+const MANGO=svg(PLATE+`<path d="M22 62c2-16 30-18 32 0z" fill="#fffdf6" stroke="#e5dccb" stroke-width="1.5"/><path d="M26 52q10-5 22 0" stroke="#fff" stroke-width="3" fill="none"/><circle cx="34" cy="50" r="1.6" fill="#e0b84a"/><circle cx="40" cy="49" r="1.6" fill="#e0b84a"/><path d="M50 62c4-16 30-18 36-2z" fill="#ffc42e" stroke="#e09a00" stroke-width="1.5"/><path d="M58 56q11-6 22 0M56 60q12-5 26 0" stroke="#e09a00" stroke-width="1.2" fill="none"/>`);
+const NOODLE=svg(`<path d="M62 6l-8 44M72 8l-12 42" stroke="#8a4b2a" stroke-width="3" stroke-linecap="round"/><path d="M12 50h76c0 20-17 34-38 34S12 70 12 50z" fill="#fff" stroke="#c9c1b4" stroke-width="2"/><path d="M20 64h60" stroke="#2c6fd1" stroke-width="3" stroke-dasharray="6 5"/><ellipse cx="50" cy="50" rx="38" ry="9" fill="#c47a3a"/><path d="M24 50q6-4 12 0t12 0t12 0t12 0" stroke="#fff6e0" stroke-width="3" fill="none"/><circle cx="38" cy="47" r="3" fill="#7cb342"/><circle cx="64" cy="48" r="3" fill="#7cb342"/><ellipse cx="52" cy="53" rx="6" ry="3" fill="#8d5a3c"/>`);
+const MUPING=svg(`<path d="M16 88L86 12" stroke="#d2a86a" stroke-width="4" stroke-linecap="round"/><g transform="rotate(-47 51 50)"><rect x="20" y="40" width="17" height="20" rx="6" fill="#a0522d"/><rect x="41" y="39" width="17" height="22" rx="6" fill="#8b4513"/><rect x="62" y="40" width="17" height="20" rx="6" fill="#a0522d"/><path d="M24 46h9M45 53h9M66 46h9" stroke="#5d2e0f" stroke-width="2"/></g>`);
+const STICKY=svg(`<path d="M28 34h44l7 50c0 8-58 8-58 0z" fill="#eaf6ff" opacity=".8" stroke="#9fb7c2" stroke-width="2"/><path d="M26 84c0-28 48-28 48 0c0 6-48 6-48 0z" fill="#fffdf2"/>${[[38,70],[48,66],[58,72],[44,78],[56,79],[50,74]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2.6" ry="1.4" fill="#ece5d2"/>`).join('')}<rect x="38" y="26" width="24" height="9" rx="4" fill="#e53935"/><path d="M44 26l-6-12M56 26l6-12" stroke="#e53935" stroke-width="3" stroke-linecap="round"/>`);
+const CHICKEN=svg(`<path d="M58 58l20 20" stroke="#f6eddc" stroke-width="8" stroke-linecap="round"/><circle cx="82" cy="76" r="6" fill="#f6eddc"/><circle cx="76" cy="83" r="6" fill="#f6eddc"/><path d="M26 66c-12-16-2-40 20-42s34 18 22 34c-8 10-22 16-42 8z" fill="#d98b2b" stroke="#a65e12" stroke-width="2"/>${[[34,44],[46,36],[56,46],[40,58],[52,56]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#f0b35a"/>`).join('')}`);
+const COCONUT=svg(`<circle cx="50" cy="60" r="32" fill="#7cb342" stroke="#4e7d24" stroke-width="2"/><path d="M26 44q24-18 48 0" fill="#c5e1a5"/><ellipse cx="50" cy="40" rx="15" ry="5.5" fill="#fffde7"/><path d="M58 6l-7 34" stroke="#ec407a" stroke-width="5" stroke-linecap="round"/>`);
+function picHtml(id,cls=''){const w=W[id];return `<span class="pic ${cls}">${w&&w.pic||''}</span>`}
+
+/* ================= vocabulary ================= */
+// Romanization: Paiboon-style. Tone marks: à low, â falling, á high, ǎ rising, no mark = mid.
+const CL={
+ gaeo:{th:'แก้ว',r:'gɛ̂ɛo',en:'glass'},kuat:{th:'ขวด',r:'kùat',en:'bottle'},maai:{th:'ไม้',r:'máai',en:'skewer'},
+ tung:{th:'ถุง',r:'tǔng',en:'bag'},chin:{th:'ชิ้น',r:'chín',en:'piece'},jaan:{th:'จาน',r:'jaan',en:'plate'},
+ chaam:{th:'ชาม',r:'chaam',en:'bowl'},luuk:{th:'ลูก',r:'lûuk',en:'round thing (fruit)',one:'each'}
+};
+const W={
+ nam:{th:'น้ำเปล่า',r:'náam bplàao',en:'water',cl:['kuat','gaeo'],p:10,pic:drink('bottle','#e9f6ff',{label:'#2c6fd1',clear:1})},
+ chayen:{th:'ชาเย็น',r:'chaa yen',en:'Thai iced tea',cl:['gaeo'],p:25,pic:drink('glass','#f28c28',{milk:1,ice:1,straw:1})},
+ kafae:{th:'กาแฟเย็น',r:'gaa-fɛɛ yen',en:'iced coffee',cl:['gaeo'],p:35,pic:drink('glass','#6b3f22',{ice:1,straw:2})},
+ taengmo:{th:'แตงโมปั่น',r:'dtɛɛng-moo bpàn',en:'watermelon shake',cl:['gaeo'],p:30,pic:drink('glass','#ff5470',{straw:2,slice:1})},
+ maprao:{th:'มะพร้าว',r:'má-práao',en:'coconut',cl:['luuk'],p:40,pic:COCONUT},
+ bia:{th:'เบียร์',r:'bia',en:'beer',cl:['kuat','gaeo'],p:70,pic:drink('bottle','#a8691a',{label:'#2e7d32'})},
+ muping:{th:'หมูปิ้ง',r:'mǔu bpîng',en:'grilled pork skewer',cl:['maai'],p:10,pic:MUPING},
+ khaoniao:{th:'ข้าวเหนียว',r:'kâao-nǐao',en:'sticky rice',cl:['tung'],p:10,pic:STICKY},
+ gaitod:{th:'ไก่ทอด',r:'gài tɔ̂ɔt',en:'fried chicken',cl:['chin'],p:25,pic:CHICKEN},
+ somtam:{th:'ส้มตำ',r:'sôm-dtam',en:'papaya salad',cl:['jaan'],p:50,pic:SOMTAM},
+ padthai:{th:'ผัดไทย',r:'pàt tai',en:'pad thai',cl:['jaan'],p:60,pic:PADTHAI},
+ kuaytiao:{th:'ก๋วยเตี๋ยว',r:'gǔai-dtǐao',en:'noodle soup',cl:['chaam'],p:50,pic:NOODLE},
+ mango:{th:'ข้าวเหนียวมะม่วง',r:'kâao-nǐao má-mûang',en:'mango sticky rice',cl:['jaan'],p:80,pic:MANGO}
+};
+const MARKET_ITEMS=Object.keys(W);
+const PH={
+ sawatdii:['สวัสดีครับ','sà-wàt-dii kráp','hello (also goodbye)'],raparai:['รับอะไรดีคะ','ráp à-rai dii ká?','what can I get you?'],
+ ao:['เอา…','ao…','I\'ll take…'],kho:['ขอ…','kɔ̌ɔ…','may I have…'],noi:['…หน่อย','…nɔ̀i','softener: "please, just a little"'],
+ krap:['ครับ','kráp','polite ending (men)'],ka:['ค่ะ / คะ','kâ / ká','polite ending (women): kâ says, ká asks'],pom:['ผม','pǒm','I (men)'],
+ taorai:['เท่าไหร่ครับ','tâo-rài kráp?','how much?'],baat:['บาท','bàat','baht'],la:['แก้วละ…','gɛ̂ɛo lá…','…per glass'],
+ tangmot:['ทั้งหมด','táng-mòt','in total'],daai:['ได้ครับ','dâai kráp','OK, sure'],khopkhun:['ขอบคุณครับ','kɔ̀ɔp-kun kráp','thank you'],
+ maipenrai:['ไม่เป็นไร','mâi bpen rai','no problem / you\'re welcome'],maiao:['ไม่เอาแล้วครับ','mâi ao lɛ́ɛo kráp','never mind, I\'ll pass'],
+ peng:['แพงไปหน่อย','pɛɛng bpai nɔ̀i','a bit expensive'],lot:['ลดได้ไหมครับ','lót dâai mǎi kráp?','can you lower it?'],lotmaidai:['ลดไม่ได้','lót mâi dâai','can\'t lower it'],
+ kitpit:['คิดผิดหรือเปล่าครับ','kít pìt rʉ̌ʉ-bplàao kráp?','did you add that up wrong?'],tuuk:['ถูกแล้ว','tùuk lɛ́ɛo','that\'s right / that\'s already cheap'],
+ khotot:['ขอโทษ','kɔ̌ɔ-tôot','sorry'],maichai:['ไม่ใช่','mâi châi','no, that\'s not it'],ngenmaipo:['เงินไม่พอ','ngən mâi pɔɔ','not enough money'],
+ bpaigon:['ไปก่อนนะครับ','bpai gɔ̀ɔn ná kráp','I\'m off now'],oo:['อ๋อ','ǒo','oh, I see']
+};
+const UR=['sǔun','nʉ̀ng','sɔ̌ɔng','sǎam','sìi','hâa','hòk','jèt','bpɛ̀ɛt','gâao'],UT=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+function num(n){
+ if(n<10)return{r:UR[n],th:UT[n]};
+ if(n<100){const t=Math.floor(n/10),u=n%10;
+  let r=t===1?'sìp':t===2?'yîi-sìp':UR[t]+'-sìp',th=t===1?'สิบ':t===2?'ยี่สิบ':UT[t]+'สิบ';
+  if(u){r+='-'+(u===1?'èt':UR[u]);th+=u===1?'เอ็ด':UT[u]}
+  return{r,th}}
+ if(n===100)return{r:'nʉ̀ng rɔ́ɔi',th:'หนึ่งร้อย'};
+ const h=Math.floor(n/100),rest=n%100;
+ // say "nʉ̀ng rɔ́ɔi hâa" for 105: plain "rɔ́ɔi hâa" is everyday shorthand for 150
+ const one=h===1&&rest>0&&rest<10;
+ let r=(h===1?(one?'nʉ̀ng ':''):UR[h]+' ')+'rɔ́ɔi',th=(h===1?(one?'หนึ่ง':''):UT[h])+'ร้อย';
+ if(rest){const x=rest===1?{r:'èt',th:'เอ็ด'}:num(rest);r+=' '+x.r;th+=x.th}
+ return{r,th};
+}
+
+/* ================= settings, progress, weak-spot weights ================= */
+const O={th:true,eng:true,slow:false};
+let PROG={stars:[0,0,0],dojo:{},fam:0,plays:0};
+const WEAK={
+ krap:['kráp ครับ at the end','ครับ'],chan:['pǒm ผม, not chǎn ฉัน','ผม'],order:['thing + number + classifier','ชาเย็นสองแก้วครับ'],
+ cl:['classifiers: gɛ̂ɛo, kùat, máai…','แก้ว ขวด ไม้ ถุง ชิ้น จาน ชาม ลูก'],yii:['sɔ̌ɔng 2 vs yîi (only in 20s)','สอง ยี่สิบ'],
+ sisip:['sìi 4 vs sìp 10','สี่ สิบ'],etjet:['èt (…1) vs jèt 7','สิบเอ็ด สิบเจ็ด'],hasip:['sìp-hâa 15 vs hâa-sìp 50','สิบห้า ห้าสิบ'],
+ songsam:['sɔ̌ɔng 2 vs sǎam 3','สอง สาม'],bukl:['bùak + vs lóp −','บวก ลบ'],prices:['hearing prices','เท่าไหร่'],big:['hundreds: rɔ́ɔi','ร้อย'],
+ tuuk:['tùuk: correct, and also cheap','ถูก'],fam:['family phrases','สวัสดีครับ']
+};
+let WT={krap:2,order:2,cl:2,yii:2,sisip:3,etjet:3,hasip:3};
+try{
+ const p=JSON.parse(localStorage.getItem('thm-progress')||'null');if(p)PROG=Object.assign(PROG,p);
+ const o=JSON.parse(localStorage.getItem('thm-opts')||'null');if(o)Object.assign(O,o);
+ const w=JSON.parse(localStorage.getItem('thm-weights')||'null');if(w)Object.assign(WT,w);
+}catch(e){}
+const save=()=>{try{localStorage.setItem('thm-progress',JSON.stringify(PROG));localStorage.setItem('thm-opts',JSON.stringify(O));localStorage.setItem('thm-weights',JSON.stringify(WT))}catch(e){}};
+const w=k=>WT[k]||1;
+function miss(k,n=2){if(!k)return;WT[k]=Math.min(9,w(k)+n);save()}
+function hit(k){if(!k)return;WT[k]=Math.max(1,w(k)-1);save()}
+function pingHub(){if(window.parent!==window){try{window.parent.postMessage({mandarinDone:'mandarin-arcade',lang:'th-TH'},'*')}catch(e){}}}
+
+/* ================= speech: device voice, then Claude voice ================= */
+let voice=null,voicesChecked=false,desk=null,tts=null,appState=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();if(vs.length)voicesChecked=true;voice=vs.find(v=>/^th[-_]TH/i.test(v.lang))||vs.find(v=>/^th/i.test(v.lang))||null}catch(e){}}
+if('speechSynthesis' in window){pickVoice();try{speechSynthesis.onvoiceschanged=()=>{const had=!!voice,chk=voicesChecked;pickVoice();if(SCREEN==='hub'&&(had!==!!voice||chk!==voicesChecked))render()}}catch(e){}}
+function say(...lines){
+ lines=lines.filter(Boolean).map(t=>t.replace(/…/g,' ').trim()).filter(Boolean);if(!lines.length)return;
+ if(!voice&&'speechSynthesis' in window)pickVoice();
+ if(!voice&&tts){tts.speak(lines.map(text=>({text,language:'th-TH',rate:O.slow?.7:1}))).catch(()=>{});return}
+ if(!('speechSynthesis' in window))return;
+ try{speechSynthesis.cancel();lines.forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';if(voice)u.voice=voice;u.rate=O.slow?.6:.9;speechSynthesis.speak(u)})}catch(e){}
+}
+const hasVoice=()=>!!(voice||tts);
+const canUse=()=>typeof window.claude==='object'&&window.claude&&typeof window.claude.use==='function';
+function drawIcon(){
+ const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+ g.fillStyle='#d81b72';g.beginPath();if(g.roundRect)g.roundRect(8,8,240,240,52);else g.rect(8,8,240,240);g.fill();
+ g.fillStyle='rgba(255,182,39,.25)';g.beginPath();g.arc(128,136,92,0,7);g.fill();
+ g.fillStyle='#ffb627';g.font='500 120px "Mitr","Noto Sans Thai",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('ตลาด',128,140,220);
+ return c.toDataURL('image/png');
+}
+if(canUse()){
+ (async()=>{try{
+  desk=await window.claude.use('desktop');
+  if(desk?.window){appState='inapp';try{await document.fonts.ready}catch(e){}
+   desk.app.dock.setIcon(drawIcon()).catch(()=>{});
+   desk.window.setOptions({width:1200,height:820,minWidth:400,minHeight:600,backgroundColor:'#1d1238'}).catch(()=>{});
+  }else if(desk?.install){appState=await desk.install.state()}
+  if(SCREEN==='hub')render();
+ }catch(e){}})();
+ (async()=>{try{tts=await window.claude.use('tts');if(SCREEN==='hub')render()}catch(e){}})();
+}
+
+/* ================= shared UI ================= */
+let SCREEN='hub';
+const thSpan=t=>`<span class="th" lang="th">${esc(t)}</span>`;
+function toggles(cls=''){return `<button class="${cls}" data-act="th" aria-pressed="${O.th}">Thai script ${O.th?'on':'off'}</button><button class="${cls}" data-act="eng" aria-pressed="${O.eng}">English ${O.eng?'on':'off'}</button><button class="${cls}" data-act="slow" aria-pressed="${O.slow}">Slow voice</button>`}
+function topbar(title,th,right=''){
+ return `<div class="lights"></div><header><div><button class="ghost" data-act="hub" style="min-height:40px;padding:4px 12px;margin-right:8px">← Arcade</button><span class="ttl">${title}</span> ${thSpan(th)}</div>${right}
+ <div class="tools">${toggles()}</div></header>`;
+}
+function openOv(html){$('#ovc').innerHTML=html;$('#ov').hidden=false;$('#ov').scrollTop=0;const f=$('#ovc button');if(f)f.focus({preventScroll:true})}
+function closeOv(){$('#ov').hidden=true;if(S&&!S.over)S.paused=false}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function wordRows(rows){
+ return `<table class="words"><tbody>${rows.map(r=>`<tr>${r.pic!==undefined?`<td>${r.pic}</td>`:''}<td class="rm">${r.r}</td><td>${thSpan(r.th)}</td><td>${O.eng?esc(r.en||''):''}</td><td><button data-act="hear" data-v="${esc(r.th)}" aria-label="Hear ${esc(r.r)}">▶</button></td></tr>`).join('')}</tbody></table>`;
+}
+const KEY=`<p class="key">Tone marks: <b>à</b> low, <b>â</b> falling, <b>á</b> high, <b>ǎ</b> rising, no mark = mid. Double vowels (aa, ii, ɔɔ) are long.
+ <b>bp</b> is a crisp p (between b and p), <b>dt</b> a crisp t, <b>g</b> a crisp k; <b>p t k</b> are breathy like English.
+ <b>ɛ</b> as in "bed", <b>ɔ</b> as in "saw", <b>ʉ</b> like "oo" with a smile, <b>ə</b> like "uh".</p>`;
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+function weakList(n=6){return Object.keys(WEAK).filter(k=>w(k)>1).sort((a,b)=>w(b)-w(a)).slice(0,n)}
+
+/* ================= HUB ================= */
+const GAMES=[
+ {id:'market',name:'Night Market',th:'ตลาดกลางคืน',r:'dtà-làat glaang-kʉʉn',pics:['chayen','muping','padthai'],
+  txt:'Run the family\'s errand: order with ao or kɔ̌ɔ, thing + number + classifier, end with kráp, pay the baht you hear and catch a wrong total.'},
+ {id:'dojo',name:'Number Dojo',th:'ตัวเลข',r:'dtua-lêek',badge:'15 · 50',
+  txt:'Listen only: sǎam bùak sìi, numbers to 20, prices in baht, and sound pairs like sìi/sìp and sìp-hâa/hâa-sìp.'},
+ {id:'fam',name:'Meet the Family',th:'ครอบครัว',r:'krɔ̂ɔp-krua',badge:'🙏',
+  txt:'Ten short moments with your new family: greetings with a wai, "have you eaten?", spicy food, slowing people down, congratulations.'}
+];
+function gameStat(id){
+ if(id==='market')return PROG.stars.map(s=>'★'.repeat(s)+'☆'.repeat(3-s)).join(' ');
+ if(id==='dojo'){const v=Object.values(PROG.dojo);return v.length?`Best: ${Math.max(...v)}/10 first try`:'Not played yet'}
+ if(id==='fam')return PROG.fam?`Best: ${PROG.fam}/${FAM.length} first try`:'Not played yet';
+}
+function renderHub(){
+ const noVoice=!tts&&(('speechSynthesis' in window)?(voicesChecked&&!voice):true);
+ const appBtn=appState==='available'?`<button class="gold" data-act="install">Install as a desktop app</button>`
+  :appState==='installed'&&desk?.install?.open?`<button class="gold" data-act="openapp">Open the desktop app</button>`:'';
+ const weak=weakList(7),mx=Math.max(1,...weak.map(w));
+ return `${noVoice?`<div class="warn">No Thai voice found on this device, so words can't be spoken. Read the romanization, or add a Thai voice: iPhone: Settings → Accessibility → Spoken Content → Voices → Thai. Android: Text-to-speech settings. Windows: add the Thai language with speech.</div>`:''}
+ <div class="lights"></div>
+ <section class="hero"><div class="hero-in"><div>
+  <p class="big" lang="th">ตลาด</p><h1>Thai Night Market</h1>
+  <p>Three small games for your first Thai: order food at the market, hear prices in baht, and say the right thing to your new family. Romanization with tone marks comes first; Thai script and English are switches. Anything you miss comes back more often.</p>
+  <p style="display:flex;flex-wrap:wrap;gap:8px">${appBtn}${toggles('ghost')}</p>
+ </div><div class="herop">${['chayen','muping','khaoniao','somtam','padthai','mango','maprao','kuaytiao'].map(id=>picHtml(id)).join('')}</div></div></section>
+ <section class="games">${GAMES.map(g=>`<button class="game" data-act="open" data-v="${g.id}"><span class="pics">${g.pics?g.pics.map(p=>picHtml(p)).join(''):`<span class="badge">${g.badge}</span>`}</span>
+  <b>${g.name}</b><span class="sub">${g.r} ${thSpan(g.th)}</span><span>${g.txt}</span><span class="st">${gameStat(g.id)}</span></button>`).join('')}</section>
+ <div class="pr-wrap"><a class="pr-card" href="pattern-reflex.html?lang=th-TH"><span class="pr-ic">⚡</span><span class="pr-txt"><b>Pattern Reflex · 36 Thai grammar drills</b><span>Word order, classifiers, polite particles, negation, time &amp; aspect, and everyday questions</span></span><span class="pr-go">Open →</span></a></div>
+ <section class="lower">
+  <div class="box"><h3>Reading the romanization</h3>${KEY}<p class="key" style="margin-top:8px">As a man you end polite sentences with <b>kráp</b> ครับ and say "I" as <b>pǒm</b> ผม. Women say <b>kâ</b> ค่ะ (and <b>ká</b> คะ in questions), so you'll hear that from most vendors.</p></div>
+  <div class="box"><h3>Your weak spots right now</h3><p style="margin:0 0 8px;color:var(--muted)">Starts with common beginner mix-ups, then follows your own mistakes. Higher bars come up more often.</p>
+   <div class="weak">${weak.map(k=>`<div><button class="ghost" data-act="hear" data-v="${esc(WEAK[k][1])}" aria-label="Hear">▶</button><span style="flex:1">${esc(WEAK[k][0])}</span><span class="bar" style="width:${Math.round(w(k)/mx*80)}px"></span></div>`).join('')}</div></div>
+  <div class="box"><h3>Share your progress</h3><p style="margin:0 0 10px;color:var(--muted)">Copies a short text summary (stars, scores, weak spots) to paste into a message or your notes.</p>
+   <button class="gold" data-act="copyprog">Copy my progress</button></div>
+ </section>`;
+}
+function progressMd(){
+ const d=PROG.dojo,DN={arith10:'Plus & minus to 10',arith20:'Up to 20',big:'Prices',pairs:'Sound pairs'};
+ return `### ${today()} — Thai Night Market
+- Night Market stars: ${PROG.stars.map((s,i)=>`Day ${i+1} ${s}/3`).join(', ')}
+- Number Dojo best: ${Object.keys(DN).map(k=>`${DN[k]} ${d[k]??'–'}/10`).join(', ')}
+- Meet the Family best: ${PROG.fam||0}/${FAM.length} first try
+- Weakest right now: ${weakList(6).map(k=>`${WEAK[k][0]} (${w(k)})`).join('; ')}
+- Note: scores are tap answers in the game; spoken tones are not checked.`;
+}
+
+/* ================= NIGHT MARKET ================= */
+const DAYS=[
+ {name:'Morning market',th:'ตลาดเช้า',r:'dtà-làat cháao',n:2,stalls:3,start:420,len:45,maxQ:2,pool:['nam','chayen','kafae','muping','khaoniao'],
+  blurb:'Two things, breakfast favourites, everything translated.'},
+ {name:'Lunch',th:'มื้อเที่ยง',r:'mʉ́ʉ tîang',n:3,stalls:4,start:720,len:60,maxQ:3,pool:MARKET_ITEMS,
+  blurb:'Three things, some stalls charge more. No subtitles; a translation costs 2 minutes.'},
+ {name:'Night market',th:'ตลาดกลางคืน',r:'dtà-làat glaang-kʉʉn',n:4,stalls:6,start:1080,len:75,maxQ:4,pool:MARKET_ITEMS,
+  blurb:'Four things, tight money, signs without pictures, bigger totals, and a vendor who adds up wrong.'}
+];
+const NAMES=[['Nók','นก','f'],['Dɛɛng','แดง','f'],['Ɔ̂i','อ้อย','f'],['Lék','เล็ก','f'],['Bpuu','ปู','f'],['Daao','ดาว','f'],['Chai','ชัย','m'],['Dam','ดำ','m']];
+const TITLES={f:[['Bpâa','ป้า'],['Pîi','พี่']],m:[['Lung','ลุง'],['Pîi','พี่']]};
+const COLS=['#d81b72','#1f8a8a','#f08a24','#7a4cc2','#2c6fd1','#2e9e5b'];
+const SKIN=['#f1c7a0','#d9a07a','#b97a55','#8d5a3c'];
+const OPENERS=[['ao','Ao','เอา','I\'ll take…'],['kho','Kɔ̌ɔ','ขอ','May I have…'],['chan','Chǎn ao','ฉันเอา','I take…']];
+const NUMS=[['1','nʉ̀ng','หนึ่ง',1],['2','sɔ̌ɔng','สอง',2],['yii','yîi','ยี่',2],['3','sǎam','สาม',3],['4','sìi','สี่',4],['5','hâa','ห้า',5]];
+const ENDS=[['krap','kráp','ครับ'],['noikrap','nɔ̀i kráp','หน่อยครับ'],['ka','kâ','ค่ะ']];
+const GROUPS={o:'Start with',i:'What',n:'How many',c:'Classifier',e:'End with'};
+let S=null;
+function weightedItems(pool,R){return pool.map(id=>[id,R()*(1+(WT[id]||1)*.35)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
+function newDay(d,seed){
+ seed=seed??Math.floor(Math.random()*1e9);
+ const R=rng(seed),D=DAYS[d];
+ const ids=weightedItems(D.pool,R).slice(0,D.n);
+ const list=ids.map(id=>({id,need:1+Math.floor(R()*D.maxQ),got:0}));
+ if(!list.some(l=>l.need===2))list[Math.floor(R()*list.length)].need=2;
+ const names=shuffle(NAMES,R),cols=shuffle(COLS,R);
+ const stalls=Array.from({length:D.stalls},(_,i)=>{const [nr,nt,g]=names[i],t=TITLES[g][Math.floor(R()*2)];
+  return{r:t[0]+' '+nr,th:t[1]+nt,g,type:i%2?'shop':'cart',color:cols[i%cols.length],skin:Math.floor(R()*4),hair:g==='m'?1+Math.floor(R()*2):[0,3][Math.floor(R()*2)],sells:[],heard:{}}});
+ const roomy=ex=>shuffle(stalls.filter(s=>s.sells.length<3&&!ex.includes(s)),R).sort((a,b)=>a.sells.length-b.sells.length);
+ for(const l of list){
+  const base=W[l.id].p,copies=d===0?1:2,used=[];
+  for(let c=0;c<copies;c++){const st=roomy(used)[0];used.push(st);
+   let price=c===0?base:base+Math.max(5,Math.round(base*.25/5)*5)+(R()<.5?5:0);if(price>100&&price%10)price+=5;st.sells.push({id:l.id,price})}
+ }
+ const extras=shuffle(MARKET_ITEMS.filter(k=>!ids.includes(k)),R);
+ for(const st of stalls){while(st.sells.length<2){const id=extras.find(k=>!st.sells.some(s=>s.id===k));st.sells.push({id,price:W[id].p+(R()<.5?0:5)})}st.sells=shuffle(st.sells,R)}
+ const cheapest=list.reduce((t,l)=>t+l.need*Math.min(...stalls.flatMap(s=>s.sells.filter(x=>x.id===l.id).map(x=>x.price))),0);
+ const slack=d===0?Math.max(40,Math.ceil(cheapest*.5)):d===1?Math.max(20,Math.round(cheapest*.2)):Math.max(15,Math.round(cheapest*.1));
+ const budget=Math.ceil((cheapest+slack)/10)*10;
+ const cls=Object.keys(CL).filter(k=>stalls.some(s=>s.sells.some(x=>W[x.id].cl.includes(k))));
+ S={day:d,seed,list,stalls,cls,cheapest,budget,wallet:budget,clock:D.start,close:D.start+D.len,at:null,phase:'menu',line:null,me:null,reveal:false,tip:null,order:null,b:null,orders:0,
+  miscountAt:d===2?Math.floor(R()*2):-1,words:new Set(['sawatdii','raparai','ao','kho','krap','taorai','baat','la','khopkhun','bpaigon']),mist:[],buys:[],caught:0,over:false,paused:false};
+ SCREEN='market';closeOv();render();window.scrollTo(0,0);
+}
+const DD=()=>DAYS[S.day];
+const ST=()=>S.stalls[S.at];
+const unitAt=(st,id)=>st.sells.find(s=>s.id===id).price;
+const spend=m=>{S.clock+=m};
+const mistake=(kind,text)=>S.mist.push({kind,text});
+const pe=st=>st.g==='f'?['ค่ะ','kâ']:['ครับ','kráp'];   // vendor statement ending
+const pq=st=>st.g==='f'?['คะ','ká']:['ครับ','kráp'];    // vendor question ending
+function vendor(th,r,en,ws=[]){S.line={th,r,en};S.reveal=S.day===0&&O.eng;ws.forEach(x=>S.words.add(x))}
+function fmt(m){let h=Math.floor(m/60)%24,mm=m%60,ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${String(mm).padStart(2,'0')} ${ap}`}
+function itemTag(id){const it=W[id],d=S.day;return `<span class="tag">${d<2?picHtml(id):''}<span class="rm">${it.r}</span> ${thSpan(it.th)}${d===0&&O.eng?` <small>${it.en}</small>`:''}</span>`}
+function sayBtn(act,r,th,en,v='',dis=false){return `<button class="say" data-act="${act}" data-v="${esc(v)}" ${dis?'disabled':''}><span class="rm">${r}</span>${th?thSpan(th):''}${O.eng?`<em>${en}</em>`:''}</button>`}
+function art(st){
+ const c=st.color,aw=[];
+ for(let i=0;i<8;i++){const f=i%2?'#fff6e6':c;aw.push(`<rect x="${12+i*22}" y="8" width="22" height="26" fill="${f}"/><circle cx="${23+i*22}" cy="34" r="11" fill="${f}"/>`)}
+ const hc='#2b1a14';
+ const hair=[`<circle cx="100" cy="53" r="8" fill="${hc}"/><path d="M80 77a20 20 0 0 1 40 0c-6-7-14-10-20-10s-14 3-20 10z" fill="${hc}"/>`,
+  `<path d="M79 78a21 21 0 0 1 42 0c-4-4-9-9-21-9s-17 5-21 9z" fill="${hc}"/>`,
+  `<path d="M79 72a21 18 0 0 1 42 0z" fill="${c}"/><rect x="98" y="68" width="32" height="6" rx="3" fill="${c}"/>`,
+  `<path d="M77 82a23 25 0 0 1 46 0v14h-6V84a17 17 0 0 0-34 0v12h-6z" fill="${hc}"/>`][st.hair];
+ const base=st.type==='cart'
+  ?`<rect x="14" y="112" width="172" height="20" rx="4" fill="#8a4b2a"/><rect x="14" y="112" width="172" height="5" fill="#b8693c"/><circle cx="48" cy="136" r="11" fill="#2a1a3a" stroke="#c98a5a" stroke-width="3"/><circle cx="152" cy="136" r="11" fill="#2a1a3a" stroke="#c98a5a" stroke-width="3"/>`
+  :`<rect x="8" y="112" width="184" height="38" fill="#8a4b2a"/><rect x="8" y="112" width="184" height="5" fill="#b8693c"/><rect x="146" y="46" width="36" height="42" rx="3" fill="#24123a"/><path d="M152 56h24M152 64h18M152 72h22M152 80h14" stroke="#fff6e6" stroke-width="2"/>`;
+ const bulbs=[30,52,74,126,148,170].map((x,i)=>`<circle cx="${x}" cy="${44+(i%3)*2}" r="3.2" fill="${i%2?'#ff7ab6':'#ffd36b'}"/>`).join('');
+ return `<svg class="art" viewBox="0 0 200 150" aria-hidden="true"><rect x="16" y="34" width="5" height="82" fill="#5a2a1a"/><rect x="179" y="34" width="5" height="82" fill="#5a2a1a"/>${aw.join('')}
+ <path d="M21 42q40 10 79 2t79-2" stroke="#5b4a86" stroke-width="1.2" fill="none"/>${bulbs}
+ <path d="M66 124c0-20 14-30 34-30s34 10 34 30z" fill="#fff6e6"/><path d="M87 100h26v24H87z" fill="${c}"/><circle cx="100" cy="79" r="20" fill="${SKIN[st.skin]}"/>${hair}
+ <circle cx="92" cy="80" r="2.4" fill="#2b140e"/><circle cx="108" cy="80" r="2.4" fill="#2b140e"/><circle cx="86" cy="87" r="3.5" fill="#e2372c" opacity=".3"/><circle cx="114" cy="87" r="3.5" fill="#e2372c" opacity=".3"/>
+ <path d="M93 88q7 6 14 0" stroke="#2b140e" stroke-width="2.2" fill="none" stroke-linecap="round"/>${base}</svg>`;
+}
+function renderMarketMenu(){
+ return `${topbar('Night Market','ตลาด')}<main><h2 class="where">Pick a day <small>The family's shopping list, the family's money, vendors who only speak Thai.</small></h2>
+ <div class="days">${DAYS.map((d,i)=>`<button class="day" data-act="start" data-v="${i}"><b>Day ${i+1} · ${d.name}</b><span style="color:var(--gold)">${d.r} ${thSpan(d.th)}</span><span>${d.blurb}</span><span style="color:var(--gold)">${'★'.repeat(PROG.stars[i])}${'☆'.repeat(3-PROG.stars[i])}</span></button>`).join('')}</div>
+ <div class="lower" style="padding:16px 0 0"><div class="box"><h3>How the street works</h3><p>Ask <b>… tâo-rài kráp?</b> (how much?). Order with <b>ao</b> or <b>kɔ̌ɔ</b>, then the thing, the number and its classifier, and end with <b>kráp</b>: <b>Ao chaa yen sɔ̌ɔng gɛ̂ɛo kráp</b> = "iced tea, two glasses". Pay the <b>táng-mòt … bàat</b> you hear, and say <b>kít pìt rʉ̌ʉ-bplàao kráp?</b> when the sum is wrong.</p>
+ <p style="margin-bottom:0">Food prices are usually fixed. A cart that quoted you more than the going rate may knock some off if you ask (<b>lót dâai mǎi kráp?</b>); shops don't, and nobody haggles over a 10-baht skewer.</p></div></div></main>`;
+}
+function renderMarket(){
+ if(!S)return renderMarketMenu();
+ const d=DD();
+ const right=`<div class="stats"><span class="stat"><b>${fmt(S.clock)}</b><small>closes ${fmt(S.close)} · ${Math.max(0,S.close-S.clock)} min left</small></span><span class="stat"><b>฿${S.wallet}</b><small>family money: ฿${S.budget}</small></span>
+ <span class="tools"><button data-act="book">Notebook${S.day===2?' (2 min)':''}</button><button data-act="pause">Pause</button></span></div>`;
+ const list=`<div class="list"><span class="lbl">Shopping list</span>`+S.list.map(l=>{const it=W[l.id];
+  return `<span class="li ${l.got>=l.need?'done':''}">${picHtml(l.id)}<span>${l.need} ×${O.eng?' '+it.en:''}${S.day===0?` · <b>${it.r}</b>`:''} — ${Math.min(l.got,l.need)}/${l.need}</span></span>`}).join('')+`</div>`;
+ return topbar(`Day ${S.day+1} · ${d.name}`,d.th,right)+list+`<main>${S.at===null?streetView():stallView()}</main>`;
+}
+function streetView(){
+ return `<h2 class="where">The street <small>Pick a stall. Walking there takes 4 minutes.</small></h2>
+ <div class="street">${S.stalls.map((st,i)=>`<button class="stall" data-act="go" data-v="${i}">${art(st)}
+ <span class="sign"><span class="rm">${st.r}</span>${thSpan(st.th)}<small>${st.type==='cart'?'street cart':'shop'}</small></span>
+ <span class="goods">${st.sells.map(s=>itemTag(s.id)).join('')}</span>
+ ${Object.entries(st.heard).map(([id,l])=>`<span class="heard">You heard: <b>${l.r}</b> (${W[id].r})${S.day===0&&O.eng?` = ฿${unitAt(st,id)} each`:''}</span>`).join('')}</button>`).join('')}</div>`;
+}
+function lineHtml(l,who){
+ const rv=S.reveal||(S.day===0&&O.eng);
+ return `<span class="who">${who}</span><span class="rm">${l.r}</span>${thSpan(l.th)}${rv?`<em>${esc(l.en)}</em>`:''}
+ <span class="row"><button data-act="replay">▶ Hear it again</button>${rv||!O.eng?'':`<button data-act="reveal">What does that mean?${S.day>0?' (2 min)':''}</button>`}</span>`;
+}
+function stallView(){
+ const st=ST();
+ return `<div class="scene"><div class="stage" id="stage">${art(st)}<p class="vname">${st.r} ${thSpan(st.th)} · ${st.type==='cart'?'street cart':'shop'}</p>
+ ${S.me?`<div class="bubble me"><span class="who">You</span><span class="rm">${S.me.r}</span>${thSpan(S.me.th)}</div>`:''}
+ ${S.line?`<div class="bubble v">${lineHtml(S.line,st.r)}</div>`:''}</div>
+ <div class="panel">${S.tip?`<p class="tip"><b class="lbl">Tip</b>${S.tip}</p>`:''}${actions(st)}</div></div>`;
+}
+const chipOf=(g,v)=>g==='o'?OPENERS.find(x=>x[0]===v):g==='n'?NUMS.find(x=>x[0]===v):g==='e'?ENDS.find(x=>x[0]===v):g==='c'?[v,CL[v].r,CL[v].th]:[v,W[v].r,W[v].th];
+function actions(st){
+ const p=S.phase;
+ if(p==='menu')return `<p class="prompt">Your turn. What do you say?</p><div class="acts">
+  ${sayBtn('ask','… tâo-rài kráp?','…เท่าไหร่ครับ','Ask a price (2 min)')}${sayBtn('order','Ao… / Kɔ̌ɔ…','เอา… / ขอ…','Order something (3 min)')}${sayBtn('back','Bpai gɔ̀ɔn ná kráp.','ไปก่อนนะครับ','"I\'m off": leave the stall')}</div>`;
+ if(p==='ask')return `<p class="prompt">Point at which one?</p><div class="acts">
+  ${st.sells.map(s=>`<button class="say" data-act="askItem" data-v="${s.id}">${S.day<2?picHtml(s.id):''}<span class="rm">${W[s.id].r}</span>${thSpan(W[s.id].th)}${S.day===0&&O.eng?`<em>${W[s.id].en}</em>`:''}</button>`).join('')}
+  <button class="ghost" data-act="mmenu">Back</button></div>`;
+ if(p==='build'){
+  const seq=S.b.seq,has=g=>seq.some(x=>x[0]===g),ok=['o','i','n','c'].every(has);
+  const sel=g=>(seq.find(x=>x[0]===g)||[])[1];
+  const chips=(g,arr,extra=()=>'')=>`<div class="chips"><span class="k">${GROUPS[g]}</span>${arr.map(x=>`<button class="chip" data-act="bt" data-v="${g}:${x[0]}" aria-pressed="${sel(g)===x[0]}">${extra(x)}<span class="rm">${x[1]}</span>${thSpan(x[2])}${S.day<2&&O.eng&&x[3]?`<small>${x[3]}</small>`:''}</button>`).join('')}</div>`;
+  return `<div class="builder"><p class="hint">Tap the words in the order you'd say them. Tap a word in the line to take it out.</p>
+  <div class="strip" aria-live="polite">${seq.length?seq.map(([g,v],i)=>{const x=chipOf(g,v);return `<button data-act="bx" data-v="${i}"><span class="rm">${x[1]}</span>${thSpan(x[2])}</button>`}).join(''):'<span class="ph">Your order…</span>'}</div>
+  ${chips('o',OPENERS)}
+  ${chips('i',st.sells.map(s=>[s.id,W[s.id].r,W[s.id].th]),x=>S.day<2?picHtml(x[0]):'')}
+  ${chips('n',NUMS)}
+  ${chips('c',S.cls.map(k=>[k,CL[k].r,CL[k].th,CL[k].en]))}
+  ${chips('e',ENDS)}
+  <div class="btns" style="margin-top:0"><button class="gold" data-act="sayOrder" ${ok?'':'disabled'}>Say it</button><button class="ghost" data-act="bclear">Clear</button><button class="ghost" data-act="mmenu">Back</button></div></div>`;
+ }
+ if(p==='total')return `<p class="prompt">What do you say?</p><div class="acts">
+  ${sayBtn('pay','Dâai kráp.','ได้ครับ','OK, pay')}${sayBtn('challenge','Kít pìt rʉ̌ʉ-bplàao kráp?','คิดผิดหรือเปล่าครับ','"Did you add that up wrong?" (2 min)')}
+  ${sayBtn('bargain','Pɛɛng bpai nɔ̀i, lót dâai mǎi kráp?','แพงไปหน่อย ลดได้ไหมครับ','Ask for a lower price (2 min)','',S.order.bargained)}${sayBtn('cancel','Mâi ao lɛ́ɛo kráp.','ไม่เอาแล้วครับ','Never mind')}</div>`;
+ if(p==='pay')return `<p class="prompt">How much do you hand over? (A wrong amount costs 3 min.)</p>
+  <div class="money">${S.payOpts.map(v=>`<button data-act="payAmt" data-v="${v}">฿${v}</button>`).join('')}</div><div><button class="ghost" data-act="cancel">Mâi ao lɛ́ɛo kráp (never mind)</button></div>`;
+ return '';
+}
+function payOpts(x){
+ const s=new Set([x]),t=Math.floor(x/10)%10,u=x%10,c=[];
+ if(x<100){if(u&&t&&u!==t)c.push(u*10+t);if(!u&&t>1)c.push(10+t)}  // 25↔52, 50↔15 (hâa-sìp / sìp-hâa)
+ if(x>=100)c.push(x+100,x-100);
+ c.push(x+10,x-10,x+5,x+20,x-5);
+ for(const v of c)if(v>0&&s.size<4)s.add(v);
+ return shuffle([...s]);
+}
+function priceLine(st,id){const it=W[id],p=unitAt(st,id),n=num(p),k=CL[it.cl[0]],e=pe(st);
+ return{th:`${k.th}ละ${n.th}บาท${e[0]}`,r:`${cap(k.r)} lá ${n.r} bàat ${e[1]}.`,en:`฿${p} ${k.one||'a '+k.en.replace(/ \(.*/,'')}.`}}
+function totalWords(t,st){const n=num(t),e=pe(st);return{th:`ทั้งหมด${n.th}บาท${e[0]}`,r:`Táng-mòt ${n.r} bàat ${e[1]}.`,en:`That's ฿${t} in total.`}}
+function orderCheck(seq){
+ const pos=g=>seq.findIndex(x=>x[0]===g),get=g=>(seq.find(x=>x[0]===g)||[])[1];
+ const o=get('o'),i=get('i'),n=get('n'),c=get('c'),e=get('e'),it=W[i],q=NUMS.find(x=>x[0]===n)[3];
+ const pO=pos('o'),pI=pos('i'),pN=pos('n'),pC=pos('c'),pE=pos('e');
+ const oneAfter=q===1&&pC===pN-1&&pI<pC; // "gɛ̂ɛo nʉ̀ng" (classifier + one) is also fine
+ const ordered=pO===0&&pI<pN&&pI<pC&&(pN<pC||oneAfter)&&(pE<0||pE===seq.length-1);
+ const good=[o==='kho'?'kho':'ao',i,n==='yii'?'2':n,it.cl.includes(c)?c:it.cl[0],o==='kho'&&e==='noikrap'?'noikrap':'krap'];
+ const goodR=[o==='kho'?'Kɔ̌ɔ':'Ao',it.r,chipOf('n',good[2])[1],CL[good[3]].r,good[4]==='noikrap'?'nɔ̀i kráp':'kráp'].join(' ')+'.';
+ const goodTh=[o==='kho'?'ขอ':'เอา',it.th,chipOf('n',good[2])[2],CL[good[3]].th,good[4]==='noikrap'?'หน่อยครับ':'ครับ'].join('');
+ return{o,i,n,c,e,it,q,ordered,goodR,goodTh};
+}
+function marketAct(a,v){
+ if(!S){if(a==='start')newDay(+v);return}
+ if(S.over&&!['quit','again','next'].includes(a))return;
+ const st=S.at!==null?ST():null;
+ switch(a){
+ case 'go':{spend(4);S.at=+v;S.phase='menu';S.me=null;S.tip=null;S.order=null;const s=ST(),e=pe(s),q=pq(s);
+  vendor(`สวัสดี${e[0]} รับอะไรดี${q[0]}`,`Sà-wàt-dii ${e[1]}! Ráp à-rai dii ${q[1]}?`,'Hello! What can I get you?');say(S.line.th);break}
+ case 'back':S.at=null;S.me=null;S.tip=null;say('ไปก่อนนะครับ');break;
+ case 'mmenu':S.phase='menu';break;
+ case 'ask':S.phase='ask';break;
+ case 'askItem':{spend(2);const it=W[v],l=priceLine(st,v);st.heard[v]=l;S.tip=null;
+  S.me={r:`${cap(it.r)} tâo-rài kráp?`,th:`${it.th}เท่าไหร่ครับ`};vendor(l.th,l.r,l.en,['la']);S.phase='menu';say(S.me.th,l.th);break}
+ case 'order':S.phase='build';S.b={seq:[]};S.tip=null;break;
+ case 'bt':{const [g,x]=v.split(':'),seq=S.b.seq,k=seq.findIndex(y=>y[0]===g);
+  if(k>=0&&seq[k][1]===x)seq.splice(k,1);else if(k>=0)seq[k][1]=x;else seq.push([g,x]);
+  if(g!=='e'||x)say(chipOf(g,x)[2]);break}
+ case 'bx':S.b.seq.splice(+v,1);break;
+ case 'bclear':S.b.seq=[];break;
+ case 'sayOrder':{
+  const seq=S.b.seq,k=orderCheck(seq),it=k.it,q=k.q,right=CL[it.cl[0]];
+  const myR=cap(seq.map(([g,x])=>chipOf(g,x)[1]).join(' '))+(k.e?'.':'…'),myTh=seq.map(([g,x])=>chipOf(g,x)[2]).join('');
+  S.me={r:myR,th:myTh};spend(3);
+  const tips=[];
+  if(!k.ordered){tips.push(`Thai order is <b>opener + thing + number + classifier + kráp</b>: ${k.goodR} Think "tea, two glasses".`);mistake('order',`You said <b>${myR.replace(/[.…]$/,'')}</b>. Thai order: <b>${k.goodR}</b>`);miss('order')}else hit('order');
+  if(k.o==='chan'){tips.push(`<b>Chǎn</b> ฉัน is the "I" women usually use. Men say <b>pǒm</b> ผม, and at a stall you can drop "I" altogether: <b>ao…</b>`);mistake('chan',`You started with <b>chǎn ao</b>. As a man say <b>pǒm</b>, or just <b>ao…</b>`);miss('chan')}else hit('chan');
+  if(k.n==='yii'){tips.push(`<b>Yîi</b> ยี่ only appears in the twenties (yîi-sìp = 20). On its own, 2 is <b>sɔ̌ɔng</b> สอง.`);mistake('yii',`You said <b>yîi ${CL[k.c].r}</b>. Two is <b>sɔ̌ɔng</b>: ${it.r} sɔ̌ɔng ${right.r}.`);miss('yii')}else if(q===2)hit('yii');
+  if(!it.cl.includes(k.c)){tips.push(`<b>${it.r}</b> is counted in <b>${right.r} ${right.th}</b>${O.eng?` (${right.en})`:''}, not ${CL[k.c].r}.`);mistake('cl',`<b>${it.r}</b> takes <b>${right.r} ${right.th}</b>, not ${CL[k.c].r}.`);miss('cl')}else hit('cl');
+  if(!k.e){tips.push(`End with <b>kráp</b> ครับ. Without it the order sounds curt.`);mistake('krap',`Your order had no <b>kráp</b> at the end.`);miss('krap')}
+  else if(k.e==='ka'){tips.push(`<b>Kâ</b> ค่ะ is what women say. Men end with <b>kráp</b> ครับ.`);mistake('krap',`You ended with <b>kâ</b>. Men say <b>kráp</b>.`);miss('krap')}else hit('krap');
+  if(tips.length)spend(3);else hit(k.i);
+  const unit=unitAt(st,k.i),total=unit*q;
+  let shown=total,mis=false;
+  if(S.orders===S.miscountAt){shown=total+10;mis=true}
+  S.orders++;S.order={id:k.i,q,unit,total,shown,mis,bargained:false};
+  const tw=totalWords(shown,st),e=pe(st),nn=num(q);
+  if(tips.length){vendor(`อ๋อ ${it.th}${nn.th}${right.th} ได้${e[0]} ${tw.th}`,`Ǒo, ${it.r} ${nn.r} ${right.r}. Dâai ${e[1]}! ${tw.r}`,`Oh, ${q} × ${it.en}. Sure! ${tw.en}`,['oo','daai','tangmot']);S.tip=tips.join('<br>')+' The vendor had to think. (+3 min)'}
+  else vendor(`ได้${e[0]} ${tw.th}`,`Dâai ${e[1]}! ${tw.r}`,`Sure! ${tw.en}`,['daai','tangmot']);
+  S.words.add(k.o==='kho'?'kho':'ao');if(k.e==='noikrap')S.words.add('noi');if(k.o==='chan'||k.e==='ka')S.words.add('pom');
+  S.phase='total';say(myTh,S.line.th);break}
+ case 'pay':S.phase='pay';S.payOpts=payOpts(S.order.shown);S.me={r:'Dâai kráp.',th:'ได้ครับ'};S.tip=null;break;
+ case 'payAmt':{
+  const o=S.order,x=+v,e=pe(st);
+  if(x!==o.shown){spend(3);const n=num(o.shown);
+   mistake('listen',`You handed over ฿${x}, but <b>${n.r} bàat</b> (${n.th}บาท) is ฿${o.shown}.`);
+   const sx=String(x),so=String(o.shown);miss(so.length===2&&sx.length===2&&sx[0]===so[1]?'hasip':/4/.test(so+sx)?'sisip':o.shown>=100?'big':'prices');
+   S.me={r:`(You hand over ฿${x})`,th:''};vendor(`ไม่ใช่${e[0]} ${n.th}บาท${e[0]}`,`Mâi châi ${e[1]}, ${n.r} bàat ${e[1]}.`,`No, it's ฿${o.shown}.`,['maichai']);S.payOpts=payOpts(o.shown);say(S.line.th);break}
+  hit('prices');if(o.shown>=100)hit('big');
+  if(S.wallet<x){S.me={r:'(Your wallet is too thin)',th:''};vendor(`เงินไม่พอนะ${pq(st)[0]} ไม่เป็นไร${e[0]}`,`Ngən mâi pɔɔ ná ${pq(st)[1]}. Mâi bpen rai ${e[1]}.`,"That's not enough money. No problem.",['ngenmaipo','maipenrai']);S.order=null;S.phase='menu';S.tip=`You have only ฿${S.wallet}. Buy cheaper, or fewer.`;say(S.line.th);break}
+  S.wallet-=x;
+  const l=S.list.find(l=>l.id===o.id);if(l)l.got+=o.q;
+  S.buys.push({id:o.id,q:o.q,paid:x,stall:st.r,mis:o.mis});
+  if(o.mis)mistake('over',`${st.r} said ฿${o.shown}, but ${o.q} × ฿${o.unit} is ฿${o.total}. <b>Kít pìt rʉ̌ʉ-bplàao kráp?</b> would have saved you ฿${o.shown-o.total}.`);
+  const back=Math.random()<.6?[`ขอบคุณ${e[0]}`,`Kɔ̀ɔp-kun ${e[1]}!`,'Thank you!']:[`ไม่เป็นไร${e[0]}`,`Mâi bpen rai ${e[1]}.`,"You're welcome."];
+  S.me={r:`(You hand over ฿${x}) Kɔ̀ɔp-kun kráp!`,th:'ขอบคุณครับ'};vendor(back[0],back[1],back[2],['khopkhun','maipenrai']);S.order=null;S.phase='menu';say('ขอบคุณครับ',back[0]);
+  if(S.list.every(l=>l.got>=l.need)){render();endDay(true);return}
+  break}
+ case 'challenge':{spend(2);const o=S.order,e=pe(st);S.me={r:'Kít pìt rʉ̌ʉ-bplàao kráp?',th:'คิดผิดหรือเปล่าครับ'};S.words.add('kitpit');
+  if(o.mis){o.shown=o.total;o.mis=false;S.caught++;const tw=totalWords(o.total,st);vendor(`อุ๊ย ขอโทษ${e[0]} ${tw.th}`,`Úi, kɔ̌ɔ-tôot ${e[1]}! ${tw.r}`,`Oops, sorry! ${tw.en}`,['khotot']);S.tip=`Good catch: ${o.q} × ฿${o.unit} = ฿${o.total}.`}
+  else{const n=num(o.shown);vendor(`ถูกแล้ว${e[0]} ${n.th}บาท`,`Tùuk lɛ́ɛo ${e[1]}, ${n.r} bàat.`,`That's right, ฿${o.shown}.`,['tuuk']);S.tip=`${o.q} × ฿${o.unit} = ฿${o.total}, so it was right. <b>Tùuk</b> ถูก means "correct" here; it also means "cheap".`}
+  say(S.me.th,S.line.th);break}
+ case 'bargain':{spend(2);const o=S.order,e=pe(st);o.bargained=true;S.me={r:'Pɛɛng bpai nɔ̀i, lót dâai mǎi kráp?',th:'แพงไปหน่อย ลดได้ไหมครับ'};S.words.add('peng');S.words.add('lot');
+  const base=W[o.id].p;
+  if(st.type==='shop'){vendor(`ขอโทษ${e[0]} ลดไม่ได้${e[0]}`,`Kɔ̌ɔ-tôot ${e[1]}, lót mâi dâai ${e[1]}.`,"Sorry, I can't lower it.",['khotot','lotmaidai']);S.tip='Shops keep their prices. Carts sometimes knock a little off.'}
+  else if(o.unit<=base){vendor(`ราคานี้ถูกแล้ว${e[0]}`,`Raa-kaa níi tùuk lɛ́ɛo ${e[1]}.`,"This price is already cheap.",['tuuk']);S.tip='This cart already charges the going rate. <b>Tùuk</b> ถูก here means "cheap".'}
+  else{o.unit-=5;o.total=o.unit*o.q;o.shown=o.total+(o.mis?10:0);const tw=totalWords(o.shown,st);vendor(`ได้${e[0]} ${tw.th}`,`Dâai ${e[1]}. ${tw.r}`,`OK. ${tw.en}`);S.tip='You got ฿5 off each.'}
+  say(S.me.th,S.line.th);break}
+ case 'cancel':{const e=pe(st);S.me={r:'Mâi ao lɛ́ɛo kráp.',th:'ไม่เอาแล้วครับ'};S.words.add('maiao');vendor(`ไม่เป็นไร${e[0]}`,`Mâi bpen rai ${e[1]}.`,'No problem.',['maipenrai']);S.order=null;S.phase='menu';say(S.me.th,S.line.th);break}
+ case 'reveal':if(S.day>0)spend(2);S.reveal=true;break;
+ case 'replay':if(S.line)say(S.line.th);return;
+ case 'book':if(S.day===2)spend(2);openBook();break;
+ case 'pause':openPause();return;
+ case 'resume':closeOv();return;
+ case 'restart':newDay(S.day,S.seed);return;
+ case 'home':endDay(false,'home');return;
+ case 'quit':S=null;closeOv();render();return;
+ case 'again':newDay(S.day);return;
+ case 'next':newDay(Math.min(2,S.day+1));return;
+ }
+ if(!S.over&&S.clock>=S.close){render();endDay(false,'closed');return}
+ render();
+ if(a==='go'||a==='back')window.scrollTo({top:0});
+ else if(['askItem','sayOrder','challenge','bargain','payAmt','cancel'].includes(a)&&innerWidth<760){const g=$('#stage');if(g)window.scrollTo({top:g.getBoundingClientRect().top+scrollY-8})}
+}
+function bookRows(){
+ const its=new Set([...S.list.map(l=>l.id),...S.stalls.flatMap(s=>s.sells.map(x=>x.id))]);
+ return [...[...S.words].map(k=>({th:PH[k][0],r:PH[k][1],en:PH[k][2]})),...[...its].map(id=>({pic:picHtml(id),th:W[id].th,r:W[id].r,en:W[id].en})),...S.cls.map(k=>({th:CL[k].th,r:CL[k].r,en:'classifier: '+CL[k].en}))];
+}
+const NUMNOTE=`<h3>Numbers</h3><p class="key"><b>sìp-hâa</b> = 15 but <b>hâa-sìp</b> = 50. 20 is <b>yîi-sìp</b> (never sɔ̌ɔng-sìp). Numbers ending in 1 use <b>èt</b>: sìp-èt 11, yîi-sìp-èt 21 (not jèt, 7). <b>sìi</b> 4 vs <b>sìp</b> 10. 100 is <b>(nʉ̀ng) rɔ́ɔi</b>, 120 is <b>rɔ́ɔi yîi-sìp</b>. "25 baht a glass" is <b>gɛ̂ɛo lá yîi-sìp-hâa bàat</b>.</p><h3>Romanization</h3>${KEY}`;
+function openBook(){
+ S.paused=true;
+ openOv(`<h2>Notebook</h2><p>Today's words. Tap ▶ to hear one.</p>${wordRows(bookRows())}${NUMNOTE}
+ <div class="btns"><button data-act="resume">Back to the market</button></div>`);
+}
+function openPause(){
+ S.paused=true;
+ openOv(`<h2>Paused</h2><p>Time only moves when you act.</p><div class="btns"><button class="gold" data-act="resume">Resume</button><button data-act="restart">Restart this day</button><button data-act="home">Give up and go home</button><button data-act="quit">Back to day select</button></div>`);
+}
+function endDay(win,why){
+ S.over=true;PROG.plays++;
+ const spent=S.budget-S.wallet,bad=S.mist.filter(m=>m.kind!=='over').length,overpay=[];
+ for(const b of S.buys){if(!S.list.some(l=>l.id===b.id))continue;
+  const best=Math.min(...S.stalls.flatMap(s=>s.sells.filter(x=>x.id===b.id).map(x=>x.price)));
+  if(b.paid>best*b.q)overpay.push(`${b.q} × ${W[b.id].r}: you paid ฿${b.paid}, the cheapest stall wanted ฿${best*b.q}.`)}
+ const stars=win?1+(spent<=S.cheapest?1:0)+(bad===0?1:0):0;
+ if(stars>PROG.stars[S.day])PROG.stars[S.day]=stars;save();pingHub();
+ const title=win?'Errand done!':why==='closed'?'The market closed':'You went home early';
+ const sub=win?`Everything on the list, with ${S.close-S.clock} minutes to spare.`:`Still missing: ${S.list.filter(l=>l.got<l.need).map(l=>`${l.need-Math.min(l.got,l.need)} × ${W[l.id].r}`).join(', ')}.`;
+ const learned=[...S.mist.map(m=>m.text),...overpay];
+ openOv(`<h2>${title}</h2><div class="stars" aria-label="${stars} of 3 stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><p>${sub}</p>
+ <p>You spent <b>฿${spent}</b> of ฿${S.budget}. The cheapest way was <b>฿${S.cheapest}</b>.${S.caught?` You caught ${S.caught} wrong total.`:''}</p>
+ <p><small>★ finish the list · ★ spend no more than the cheapest way · ★ no mix-ups with kráp, word order, numbers, classifiers or the amount you pay</small></p>
+ ${learned.length?`<h3>What to remember</h3><ul class="mist">${learned.map(t=>`<li>${t}</li>`).join('')}</ul>`:'<p><b>No mistakes today. Gèng mâak! เก่งมาก</b></p>'}
+ <h3>Today's words</h3>${wordRows(bookRows())}
+ <div class="btns">${win&&S.day<2?`<button class="gold" data-act="next">Next: Day ${S.day+2}</button>`:''}<button data-act="again">Play this day again</button><button data-act="quit">Day select</button><button data-act="hub">Arcade</button></div>`);
+}
+
+/* ================= NUMBER DOJO ================= */
+let D=null;
+const DM={
+ arith10:{name:'Plus & minus to 10',th:'บวก ลบ',txt:'sǎam bùak sìi … Answers 0–10, zero (sǔun) included.'},
+ arith20:{name:'Up to 20',th:'ถึงยี่สิบ',txt:'Numbers and answers up to 20: sìp-sɔ̌ɔng lóp hâa.'},
+ big:{name:'Prices',th:'ราคา',txt:'Hear a price in baht, tap it: 15 or 50, 120, 250 and friends.'},
+ pairs:{name:'Sound pairs',th:'ฟังให้ดี',txt:'sìi or sìp? sìp-èt or sìp-jèt? sìp-hâa or hâa-sìp? One word, two choices.'}
+};
+const PAIRS=[
+ {k:'sisip',a:['สี่','sìi','4'],b:['สิบ','sìp','10']},{k:'sisip',a:['สี่สิบ','sìi-sìp','40'],b:['สิบสี่','sìp-sìi','14']},
+ {k:'etjet',a:['สิบเอ็ด','sìp-èt','11'],b:['สิบเจ็ด','sìp-jèt','17']},{k:'etjet',a:['ยี่สิบเอ็ด','yîi-sìp-èt','21'],b:['ยี่สิบเจ็ด','yîi-sìp-jèt','27']},
+ {k:'hasip',a:['สิบห้า','sìp-hâa','15'],b:['ห้าสิบ','hâa-sìp','50']},{k:'hasip',a:['สิบสาม','sìp-sǎam','13'],b:['สามสิบ','sǎam-sìp','30']},
+ {k:'yii',a:['สอง','sɔ̌ɔng','2'],b:['ยี่สิบ','yîi-sìp','20']},{k:'songsam',a:['สอง','sɔ̌ɔng','2'],b:['สาม','sǎam','3']},
+ {k:'bukl',a:['บวก','bùak','+'],b:['ลบ','lóp','−']}
+];
+function newDojo(mode){D={mode,i:0,n:10,first:0,hinted:0,fixed:0,q:null,tries:0,hint:false,done:false,picked:[],log:[],over:false};nextDojo();SCREEN='dojo';render();const t=D.q.say;setTimeout(()=>{if(D&&!D.over&&SCREEN==='dojo')say(t)},300)}
+function qKeys(nums,op){const k=[];if(nums.some(n=>n===4||n===10||n===14||n===40))k.push('sisip');if(nums.some(n=>n%10===1&&n>10||n%10===7))k.push('etjet');if(nums.some(n=>n>=11&&n<=19||n%10===0&&n>=20))k.push('hasip');if(op!==undefined)k.push('bukl');return k}
+function nextDojo(){
+ const m=D.mode;let q;
+ if(m==='arith10'||m==='arith20'){
+  const mx=m==='arith10'?10:20,c=[];
+  for(let i=0;i<400&&c.length<30;i++){const plus=Math.random()<.5;let a=Math.floor(Math.random()*(mx+1)),b=Math.floor(Math.random()*(mx+1));
+   if(plus&&a+b>mx)continue;if(!plus&&b>a)[a,b]=[b,a];const r=plus?a+b:a-b;if(m==='arith20'&&a<=10&&b<=10&&r<=10)continue;
+   const keys=qKeys([a,b,r],plus);c.push([{a,b,plus,r,keys},1+keys.reduce((s,k)=>s+w(k)*.6,0)])}
+  const x=pickW(c),na=num(x.a),nb=num(x.b),nr=num(x.r);
+  q={say:`${na.th} ${x.plus?'บวก':'ลบ'} ${nb.th}`,r:`${na.r} ${x.plus?'bùak':'lóp'} ${nb.r}`,ans:x.r,keys:x.keys,
+   after:`${na.th} ${x.plus?'บวก':'ลบ'} ${nb.th} เท่ากับ ${nr.th}`,afterR:`${na.r} ${x.plus?'bùak':'lóp'} ${nb.r} tâo-gàp ${nr.r}`,opts:Array.from({length:mx+1},(_,i)=>i)};
+ }else if(m==='big'){
+  const r5=(a,b)=>5*Math.floor((a+Math.random()*(b-a))/5);
+  let n;do{n=pickW([[pick([15,50,13,30]),1+w('hasip')/3],[r5(20,100),3],[r5(100,300),1+w('big')/2],[pick([25,35,45,60,70,80]),2],[pick([11,21,31,17,27,71]),1+w('etjet')/3],[pick([4,14,40,44]),1+w('sisip')/3]])}while(n===D.last);D.last=n;
+  const s=new Set([n]),t=Math.floor(n/10)%10,u=n%10;
+  if(n<100){if(u&&t&&u!==t)s.add(u*10+t);if(!u&&t>1)s.add(10+t);if(t===1&&u>1)s.add(u*10);if(u===1)s.add(n+6);if(u===4)s.add(n+6);s.add(n>=20?n-10:n+10)}
+  else{s.add(n+100);s.add(n-100);if(t)s.add(n-t*10+(t===5?10:50))}
+  s.add(n+5);
+  const nn=num(n);q={say:`${nn.th}บาท`,r:`${nn.r} bàat`,ans:n,keys:[n>=100?'big':'prices',...qKeys([n%100])],after:`${nn.th}บาท`,afterR:`${nn.r} bàat`,opts:shuffle([...s].filter(x=>x>0)).slice(0,4)};
+  if(!q.opts.includes(n))q.opts[0]=n;q.opts=shuffle(q.opts);
+ }else{
+  const p=pickW(PAIRS.map(x=>[x,1+w(x.k)])),useA=Math.random()<.5,s=useA?p.a:p.b;
+  q={say:s[0],r:s[1],ans:s[2],keys:[p.k],after:s[0],afterR:s[1],opts:shuffle([p.a[2],p.b[2]]),pair:true};
+ }
+ D.q=q;D.tries=0;D.hint=false;D.done=false;D.picked=[];
+}
+function renderDojo(){
+ if(!D){return topbar('Number Dojo','ตัวเลข')+`<main><h2 class="where">Pick a drill <small>Ten questions each. Listening only; say the answer out loud, then tap it.</small></h2>
+ ${hasVoice()?'':'<p class="tip">No Thai voice on this device, so the questions show romanization instead of speaking.</p>'}
+ <div class="modes">${Object.entries(DM).map(([k,m])=>`<button class="day" data-act="dmode" data-v="${k}"><b>${m.name}</b>${thSpan(m.th)}<span>${m.txt}</span><span style="color:var(--gold)">${PROG.dojo[k]!=null?`Best ${PROG.dojo[k]}/10 first try`:''}</span></button>`).join('')}</div></main>`}
+ const q=D.q,showR=D.hint||D.done||!hasVoice();
+ const right=`<div class="score"><span>Question <b>${D.i+1}</b>/${D.n}</span> · <span>First try <b>${D.first}</b></span></div>`;
+ return topbar(DM[D.mode].name,'ตัวเลข',right)+`<main style="display:grid;gap:14px;max-width:900px">
+ <div class="ear"><button class="play" data-act="dplay">▶ ${D.done?'Hear it again':'Listen'}</button>
+  ${showR?`<div class="shown">${D.done?q.afterR:q.r}</div>${thSpan(D.done?q.after:q.say)}`:`<button class="ghost" data-act="dhint">Show romanization (counts as a hint)</button>`}
+  ${D.done?`<p style="margin:0;color:var(--gold);font-weight:700">${D.tries===1&&!D.hint?'First try!':D.tries===1?'Right, with a hint.':'Got it on try '+D.tries+'.'}</p>`:'<p style="margin:0;color:var(--muted)">Say it out loud first, then tap. Replaying is free.</p>'}
+ </div>
+ <div class="${q.pair||D.mode==='big'?'opts':'pad'}">${q.opts.map(o=>`<button data-act="dans" data-v="${esc(o)}" class="${D.done&&String(o)===String(q.ans)?'right':D.picked.includes(String(o))?'wrong':''}" ${D.done?'disabled':''}><span style="font-size:28px;font-weight:800">${D.mode==='big'?'฿':''}${esc(o)}</span></button>`).join('')}</div>
+ ${D.done?`<div class="btns" style="margin-top:0"><button class="gold" data-act="dnext">${D.i+1>=D.n?'See results':'Next question'}</button></div>`:''}</main>`;
+}
+function dojoAct(a,v){
+ if(a==='dmode'){newDojo(v);return}
+ if(!D)return;
+ if(a==='dplay'){say(D.done?D.q.after:D.q.say);return}
+ if(a==='dhint'){D.hint=true;render();return}
+ if(a==='dans'&&!D.done){
+  D.tries++;
+  if(String(v)===String(D.q.ans)){D.done=true;
+   if(D.tries===1&&!D.hint){D.first++;D.q.keys.forEach(hit)}else if(D.tries===1)D.hinted++;else D.fixed++;
+   D.log.push({r:D.q.afterR,th:D.q.after,first:D.tries===1&&!D.hint});say(D.q.after)}
+  else{D.picked.push(String(v));D.q.keys.forEach(k=>miss(k,D.tries===1?2:1));say(D.q.say)}
+  render();return}
+ if(a==='dnext'){D.i++;if(D.i>=D.n){endDojo();return}nextDojo();render();const t=D.q.say;setTimeout(()=>{if(D&&!D.over&&SCREEN==='dojo')say(t)},250);return}
+}
+function endDojo(){
+ D.over=true;const k=D.mode;if(PROG.dojo[k]==null||D.first>PROG.dojo[k])PROG.dojo[k]=D.first;PROG.plays++;save();pingHub();
+ openOv(`<h2>${D.first>=8?'Target hit!':'Round done'}</h2><p><b>${D.first}/10</b> first try · ${D.hinted} with a hint · ${D.fixed} corrected. Aim for 8/10, then 10/10.</p>
+ <h3>This round</h3>${wordRows(D.log.map(l=>({r:(l.first?'✓ ':'↻ ')+l.r,th:l.th,en:''})))}
+ <div class="btns"><button class="gold" data-act="dagain">Again</button><button data-act="dmenu">Other drills</button><button data-act="hub">Arcade</button></div>`);
+}
+
+/* ================= MEET THE FAMILY ================= */
+const PEOPLE={
+ mom:{name:'Your mother-in-law',r:'kun mɛ̂ɛ',th:'คุณแม่',shirt:'#d81b72',skin:'#d9a07a',hair:`<circle cx="100" cy="40" r="11" fill="#bdbdbd"/><path d="M72 72a28 28 0 0 1 56 0c-8-10-18-14-28-14s-20 4-28 14z" fill="#bdbdbd"/>`},
+ dad:{name:'Your father-in-law',r:'kun pɔ̂ɔ',th:'คุณพ่อ',shirt:'#2c6fd1',skin:'#b97a55',glasses:1,hair:`<path d="M72 66a28 24 0 0 1 56 0c-6-6-14-9-28-9s-22 3-28 9z" fill="#8a8a8a"/>`},
+ aunt:{name:'An aunt at the wedding',r:'bpâa',th:'ป้า',shirt:'#7a4cc2',skin:'#f1c7a0',hair:`<path d="M70 76a30 30 0 0 1 60 0c-8-12-18-16-30-16s-22 4-30 16z" fill="#2b1a14"/><circle cx="126" cy="54" r="7" fill="#ff80ab"/><circle cx="126" cy="54" r="3" fill="#ffd36b"/>`}
+};
+function person(p){
+ return `<svg class="art" viewBox="0 0 200 150" aria-hidden="true"><circle cx="100" cy="78" r="64" fill="rgba(255,182,39,.14)"/><path d="M50 150c0-30 22-46 50-46s50 16 50 46z" fill="${p.shirt}"/><circle cx="100" cy="72" r="28" fill="${p.skin}"/>${p.hair}
+ <circle cx="89" cy="74" r="3" fill="#2b140e"/><circle cx="111" cy="74" r="3" fill="#2b140e"/>${p.glasses?'<circle cx="89" cy="74" r="8" fill="none" stroke="#333" stroke-width="2"/><circle cx="111" cy="74" r="8" fill="none" stroke="#333" stroke-width="2"/><path d="M97 74h6" stroke="#333" stroke-width="2"/>':''}
+ <circle cx="80" cy="84" r="4.5" fill="#e2372c" opacity=".25"/><circle cx="120" cy="84" r="4.5" fill="#e2372c" opacity=".25"/><path d="M90 88q10 8 20 0" stroke="#2b140e" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`;
+}
+const ok=(th,r,en,tip='')=>({th,r,en,ok:true,tip});
+const no=(th,r,en,tip,key='fam')=>({th,r,en,ok:false,tip,key});
+const FAM=[
+ {who:'mom',th:'สวัสดีจ้ะ',r:'Sà-wàt-dii jâ.',en:'Hello, dear.',ask:'Greet her. Put your palms together and bow your head: a wai.',opts:[
+  ok('สวัสดีครับ','Sà-wàt-dii kráp.','Hello.','For elders, raise your wai so your fingertips reach your nose. Jâ in her line is a warm ending older people use.'),
+  no('สวัสดีค่ะ','Sà-wàt-dii kâ.','Hello (said by a woman).','<b>Kâ</b> is the women\'s ending. You say <b>kráp</b>.','krap'),
+  no('หวัดดี','Wàt-dii.','Hi.','<b>Wàt-dii</b> is a casual "hi" for friends. For parents use the full <b>sà-wàt-dii kráp</b>.')]},
+ {who:'dad',th:'ยินดีต้อนรับนะ',r:'Yin-dii dtɔ̂ɔn-ráp ná.',en:'Welcome!',ask:'He welcomes you into the house.',opts:[
+  ok('ขอบคุณครับ','Kɔ̀ɔp-kun kráp.','Thank you.'),
+  no('ไม่เป็นไรครับ','Mâi bpen rai kráp.','No worries.','<b>Mâi bpen rai</b> means "no problem / never mind". Answer a welcome with <b>kɔ̀ɔp-kun kráp</b>.'),
+  no('ยินดีต้อนรับครับ','Yin-dii dtɔ̂ɔn-ráp kráp.','Welcome.','That welcomes him back, but it\'s his house. Thank him: <b>kɔ̀ɔp-kun kráp</b>.')]},
+ {who:'mom',th:'ชื่ออะไรจ๊ะ',r:'Chʉ̂ʉ à-rai já?',en:'What\'s your name?',ask:'Tell her your name.',opts:[
+  ok('ผมชื่อ … ครับ','Pǒm chʉ̂ʉ … kráp.','My name is … .','<b>Pǒm</b> is "I" for men. Thais often use a short nickname, so feel free to give one.'),
+  no('ฉันชื่อ … ค่ะ','Chǎn chʉ̂ʉ … kâ.','My name is … (said by a woman).','<b>Chǎn</b> and <b>kâ</b> are what women usually say. Men say <b>pǒm … kráp</b>.','chan'),
+  no('คุณชื่ออะไรครับ','Kun chʉ̂ʉ à-rai kráp?','What\'s your name?','That asks her name back. Give yours first: <b>pǒm chʉ̂ʉ … kráp</b>.')]},
+ {who:'dad',th:'ยินดีที่ได้รู้จัก',r:'Yin-dii tîi dâai rúu-jàk.',en:'Nice to meet you.',ask:'Say it back to him.',opts:[
+  ok('ยินดีที่ได้รู้จักครับ','Yin-dii tîi dâai rúu-jàk kráp.','Nice to meet you too.'),
+  no('ยินดีด้วยครับ','Yin-dii dûay kráp.','Congratulations.','<b>Yin-dii dûay</b> means "congratulations". Echo him: <b>yin-dii tîi dâai rúu-jàk kráp</b>.'),
+  no('ขอโทษครับ','Kɔ̌ɔ-tôot kráp.','Sorry.','<b>Kɔ̌ɔ-tôot</b> is "sorry / excuse me".')]},
+ {who:'mom',th:'กินข้าวหรือยัง',r:'Gin kâao rʉ̌ʉ yang?',en:'Have you eaten yet?',ask:'Answer her. (Either honest answer works.)',opts:[
+  ok('กินแล้วครับ','Gin lɛ́ɛo kráp.','I\'ve eaten.','"Have you eaten yet?" is an everyday Thai way of saying "how are you?". Answer with the verb: <b>gin lɛ́ɛo</b>.'),
+  ok('ยังครับ','Yang kráp.','Not yet.','<b>Yang</b> = not yet. Expect to be fed right away!'),
+  no('ไม่ครับ','Mâi kráp.','No.','Plain <b>mâi</b> doesn\'t answer a "…yet?" question. Say <b>yang kráp</b> (not yet) or <b>gin lɛ́ɛo kráp</b> (I\'ve eaten).')]},
+ {who:'dad',th:'อร่อยไหม',r:'À-rɔ̀i mǎi?',en:'Is it tasty?',ask:'Tell him it\'s very tasty.',opts:[
+  ok('อร่อยมากครับ','À-rɔ̀i mâak kráp.','Very tasty.'),
+  no('มากอร่อยครับ','Mâak à-rɔ̀i kráp.','Very tasty (wrong order).','<b>Mâak</b> (very) goes after the word it describes: <b>à-rɔ̀i mâak</b>.','order'),
+  no('อร่อยไหมครับ','À-rɔ̀i mǎi kráp?','Is it tasty?','That asks him the same question. Answer: <b>à-rɔ̀i mâak kráp</b>.')]},
+ {who:'mom',th:'กินเผ็ดได้ไหม',r:'Gin pèt dâai mǎi?',en:'Can you eat spicy food?',ask:'Answer honestly.',opts:[
+  ok('ได้นิดหน่อยครับ','Dâai nít-nɔ̀i kráp.','A little.','<b>Nít-nɔ̀i</b> = a little. The safest answer at a Thai table.'),
+  ok('ได้ครับ','Dâai kráp.','Yes, I can.','Brave! Answer "<b>… dâai mǎi?</b>" questions with <b>dâai</b> (can) or <b>mâi dâai</b> (can\'t).'),
+  no('เผ็ดครับ','Pèt kráp.','Spicy.','That just says "spicy". Answer a <b>dâai mǎi?</b> question with <b>dâai</b> or <b>mâi dâai</b>.')]},
+ {who:'dad',th:'พรุ่งนี้ไปตลาดกันไหม',r:'Prûng-níi bpai dtà-làat gan mǎi?',en:'Shall we go to the market tomorrow?',ask:'He said that fast and you missed it. Ask him to slow down.',opts:[
+  ok('พูดช้าๆ ได้ไหมครับ','Pûut cháa-cháa dâai mǎi kráp?','Could you speak slowly?','Also handy: <b>mâi kâo-jai kráp</b> (I don\'t understand).'),
+  no('พูดเร็วๆ ได้ไหมครับ','Pûut reo-reo dâai mǎi kráp?','Could you speak fast?','<b>Reo</b> means fast. Slow is <b>cháa</b>: <b>pûut cháa-cháa dâai mǎi kráp?</b>'),
+  no('ไม่เป็นไรครับ','Mâi bpen rai kráp.','Never mind.','<b>Mâi bpen rai</b> drops the topic. Ask: <b>pûut cháa-cháa dâai mǎi kráp?</b>')]},
+ {who:'aunt',th:'ยินดีด้วยนะ',r:'Yin-dii dûay ná!',en:'Congratulations!',ask:'It\'s the wedding day. Answer her.',opts:[
+  ok('ขอบคุณมากครับ','Kɔ̀ɔp-kun mâak kráp.','Thank you very much.'),
+  no('ยินดีด้วยครับ','Yin-dii dûay kráp.','Congratulations.','That congratulates her back. Just thank her: <b>kɔ̀ɔp-kun mâak kráp</b>.'),
+  no('สบายดีครับ','Sà-baai dii kráp.','I\'m fine.','<b>Sà-baai dii</b> means "I\'m fine". Answer congratulations with thanks.')]},
+ {who:'mom',th:'ต่อไปนี้เราเป็นครอบครัวเดียวกันนะ',r:'Dtɔ̀ɔ bpai níi rao bpen krɔ̂ɔp-krua diao gan ná.',en:'From now on we\'re one family.',ask:'Answer with the humble, traditional phrase for joining a family.',opts:[
+  ok('ฝากตัวด้วยนะครับ','Fàak dtua dûay ná kráp.','Please take me under your wing.','Said when you join a family, a team or a new job. Elders love hearing it.'),
+  no('ไปก่อนนะครับ','Bpai gɔ̀ɔn ná kráp.','I\'m off now.','<b>Bpai gɔ̀ɔn</b> means "I\'m leaving now".'),
+  no('ไม่เข้าใจครับ','Mâi kâo-jai kráp.','I don\'t understand.','Good to know, but here say <b>fàak dtua dûay ná kráp</b>.')]}
+];
+let F=null;
+function newFam(){F={i:0,first:0,tries:0,done:false,picked:[],tip:null,log:[],over:false,opts:null};setFam();SCREEN='fam';render();const t=FAM[0].th;setTimeout(()=>{if(F&&!F.over&&SCREEN==='fam')say(t)},300)}
+function setFam(){F.opts=shuffle(FAM[F.i].opts.map((o,i)=>i));F.tries=0;F.done=false;F.picked=[];F.tip=null}
+function renderFam(){
+ const c=FAM[F.i],p=PEOPLE[c.who];
+ const right=`<div class="score"><span>Moment <b>${F.i+1}</b>/${FAM.length}</span> · <span>First try <b>${F.first}</b></span></div>`;
+ return topbar('Meet the Family','ครอบครัว',right)+`<main><div class="scene"><div class="stage" id="stage">${person(p)}<p class="vname">${O.eng?p.name+' · ':''}${p.r} ${thSpan(p.th)}</p>
+ <div class="bubble v"><span class="rm">${c.r}</span>${thSpan(c.th)}${O.eng?`<em>${esc(c.en)}</em>`:''}<span class="row"><button data-act="fhear">▶ Hear it again</button></span></div></div>
+ <div class="panel"><p class="prompt">${O.eng?c.ask:'คุณจะพูดว่าอะไร · What do you say?'}</p>
+ <div class="opts sent">${F.opts.map(i=>{const o=c.opts[i];return `<button data-act="fans" data-v="${i}" class="${F.done&&o.ok&&F.picked.includes(String(i))?'right':F.picked.includes(String(i))&&!o.ok?'wrong':''}" ${F.done?'disabled':''}><span class="rm">${o.r}</span>${thSpan(o.th)}${(F.done||F.picked.includes(String(i)))&&O.eng?`<em>${esc(o.en)}</em>`:''}</button>`}).join('')}</div>
+ ${F.tip?`<p class="tip">${F.tip}</p>`:''}
+ ${F.done?`<div class="btns" style="margin-top:0"><button class="gold" data-act="fnext">${F.i+1>=FAM.length?'See results':'Next moment'}</button></div>`:''}</div></div></main>`;
+}
+function famAct(a,v){
+ if(!F)return;
+ const c=FAM[F.i];
+ if(a==='fhear'){say(c.th);return}
+ if(a==='fans'&&!F.done){
+  const o=c.opts[+v];F.tries++;F.picked.push(String(v));say(o.th);
+  if(o.ok){F.done=true;F.tip=`<b class="lbl">Yes!</b>${o.tip||''}`;if(F.tries===1){F.first++;hit('fam')}F.log.push({r:o.r,th:o.th,en:o.en,first:F.tries===1})}
+  else{F.tip=o.tip;miss(o.key,F.tries===1?2:1)}
+  render();return}
+ if(a==='fnext'){F.i++;if(F.i>=FAM.length){endFam();return}setFam();render();window.scrollTo(0,0);const t=FAM[F.i].th;setTimeout(()=>{if(F&&!F.over&&SCREEN==='fam')say(t)},250);return}
+}
+function endFam(){
+ F.over=true;if(F.first>PROG.fam)PROG.fam=F.first;PROG.plays++;save();pingHub();
+ const stars=F.first>=9?3:F.first>=7?2:F.first>=4?1:0;
+ openOv(`<h2>${F.first>=8?'The family loves you!':'Well done'}</h2><div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+ <p><b>${F.first}/${FAM.length}</b> right on the first try.</p><h3>Your lines</h3>
+ ${wordRows(F.log.map(l=>({r:(l.first?'✓ ':'↻ ')+l.r,th:l.th,en:l.en})))}
+ <div class="btns"><button class="gold" data-act="famagain">Play again</button><button data-act="hub">Arcade</button></div>`);
+}
+
+/* ================= router ================= */
+function render(){
+ document.body.classList.toggle('hide-th',!O.th);
+ const h=SCREEN==='hub'?renderHub():SCREEN==='market'?renderMarket():SCREEN==='dojo'?renderDojo():renderFam();
+ $('#app').innerHTML=h;
+}
+function act(a,v){
+ if(a==='hear'){say(v);return}
+ if(a==='th'){O.th=!O.th;save();render();return}
+ if(a==='eng'){O.eng=!O.eng;save();render();return}
+ if(a==='slow'){O.slow=!O.slow;save();render();return}
+ if(a==='hub'){closeOv();S=null;D=null;F=null;SCREEN='hub';render();window.scrollTo(0,0);return}
+ if(a==='install'&&desk?.install){desk.install.request().then(r=>{if(r==='installed')appState='installed';render()},()=>{});return}
+ if(a==='openapp'&&desk?.install?.open){desk.install.open().catch(()=>{});return}
+ if(a==='copyprog'){const t=progressMd();
+  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>toast('Copied: paste it wherever you like'),()=>showCopy(t));else showCopy(t);return}
+ if(a==='closeov'){closeOv();return}
+ if(a==='open'){closeOv();if(v==='market'){S=null;SCREEN='market';render()}else if(v==='dojo'){D=null;SCREEN='dojo';render()}else newFam();window.scrollTo(0,0);return}
+ if(a==='famagain'){closeOv();newFam();window.scrollTo(0,0);return}
+ if(a==='dagain'){closeOv();newDojo(D.mode);return}
+ if(a==='dmenu'){closeOv();D=null;render();return}
+ if(SCREEN==='market')return marketAct(a,v);
+ if(SCREEN==='dojo')return dojoAct(a,v);
+ if(SCREEN==='fam')return famAct(a,v);
+}
+function showCopy(t){openOv(`<h2>Copy this</h2><p>Select all and copy it.</p><textarea style="width:100%;min-height:200px;font:14px/1.4 monospace">${esc(t)}</textarea><div class="btns"><button data-act="closeov">Done</button></div>`)}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;act(b.dataset.act,b.dataset.v)});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#ov').hidden){if(SCREEN==='market'&&S&&!S.over)closeOv();else if(!(S&&S.over)&&!(D&&D.over)&&!(F&&F.over))closeOv()}else if(SCREEN==='market'&&S&&!S.over)openPause()});
+render();
+}
+</script>
+</body>
+</html>
