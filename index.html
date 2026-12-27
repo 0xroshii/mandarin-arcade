@@ -47,7 +47,7 @@ header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-conte
 .li.done{background:var(--gold);text-decoration:line-through}
 main{max-width:1240px;margin:0 auto;padding:16px}
 h2.where{font:800 22px/1.2 'Baloo 2',sans-serif;margin:4px 0 12px}
-h2.where small{font:400 14px 'Noto Sans',sans-serif;color:var(--muted);margin-left:8px}
+h2.where small{font:400 14px 'Noto Sans',sans-serif;color:var(--muted);display:block;margin-top:6px;letter-spacing:normal;line-height:1.5}
 .pic{display:inline-grid;place-items:center;width:64px;height:64px;flex:none}
 .pic svg{width:100%;height:100%}
 .pic .emo{font-size:calc(var(--s,64px)*.78);line-height:1}
@@ -205,14 +205,13 @@ h2.where small{font:400 14px 'Noto Sans',sans-serif;color:var(--muted);margin-le
 .photo .pic.sm{width:min(18vh,120px);height:min(18vh,120px)}
 .photo .face{font-size:min(12vh,84px)}
 .modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
-.type-art{width:100%;height:100%;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;overflow:hidden;text-align:center;background:radial-gradient(circle at 75% 15%,#fffaf0,#f7dfb8 75%);border:2px solid #b67d4b;border-radius:inherit;box-shadow:inset 0 0 0 5px #fff5e5,0 3px 10px #0003;color:#663928;padding:6%;line-height:1.08}
-.type-art .type-mark{font:700 clamp(7px,1vw,10px)/1.1 system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#a25d32;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.type-art strong{font:700 clamp(24px,5vw,74px)/1.1 Georgia,'Noto Serif CJK SC',serif;white-space:nowrap;letter-spacing:-.06em}
-.type-art small{font:600 clamp(10px,1.5vw,16px)/1.1 system-ui,sans-serif;color:#9a5c3e;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.pic:has(.type-art){overflow:hidden}
-.opts .pic .type-art strong,.words .type-art strong,.tag .type-art strong{font-size:clamp(16px,3vw,28px)}
-.opts .pic .type-art .type-mark,.words .type-mark,.tag .type-mark{font-size:6px}
-.tone-1{color:#d15b41}.tone-2{color:#318c75}.tone-3{color:#5264ad}.tone-4{color:#9a57a0}.tone-5{color:#93785e}
+/* A cue contains no Mandarin, even when the answer is revealed. */
+.cue-art{display:grid;place-items:center;width:100%;height:100%;padding:8%;background:radial-gradient(circle at 30% 10%,#fffaf0,#f7dfb8);color:#793818;text-align:center;line-height:1.18;overflow-wrap:anywhere;container-type:inline-size}
+.cue-art strong{font-size:clamp(12px,15cqi,26px)}
+.cue-art svg{max-width:100%;max-height:100%}
+.tone-1{color:var(--t1,#ff998a)}.tone-2{color:var(--t2,#95d2ff)}.tone-3{color:var(--t3,#81edc1)}.tone-4{color:var(--t4,#edbbff)}.tone-5{color:var(--t0,#e2e5df)}
+.dojo-guide,.opts button[data-act=dans]:not(.wrong){--t1:#92271b;--t2:#134d85;--t3:#075842;--t4:#702883;--t0:#414447}
+.opts button[data-act=dans]:disabled{opacity:1}
 .dojo-guide{background:var(--paper);color:var(--ink);border-radius:18px;padding:12px 18px;display:grid;gap:5px}
 .dojo-guide .shown{font-size:22px;font-weight:700}.dojo-guide .hz{font-size:27px}
 .notebook-search{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--gold);background:var(--paper);color:var(--ink);font-size:16px}
@@ -233,11 +232,21 @@ button:focus-visible,summary:focus-visible{outline:3px solid #22b7ed;outline-off
 .lanterns{display:none}.hero{background:#0b1422;padding:0}.hero-in{max-width:1440px;padding:30px clamp(24px,6vw,94px);display:flex;align-items:center;min-height:clamp(292px,25vw,390px);background:linear-gradient(90deg,#0b1422 2%,#0b1422e6 24%,transparent 66%),var(--market) 63% 63%/cover}.hero-in>div{max-width:500px}.hero h1{font:700 clamp(40px,4.7vw,70px)/1.06 Georgia,serif;letter-spacing:-.05em;color:#fff2d7;margin:8px 0 15px}.hero p{max-width:40ch;font-size:17px;text-shadow:0 1px 4px #081320}.hero .big{font:600 24px "Microsoft YaHei",sans-serif;letter-spacing:.24em;color:var(--gold);margin:0}.hero p:last-child{margin:22px 0 0}.hero button{font-size:14px;padding:6px 12px}
 button{border-radius:8px}.ghost{border-width:1px!important}button.ghost[aria-pressed=false]{background:#101b2bbd}button.ghost[aria-pressed=true]{border-color:var(--gold)}.games{padding-block:24px;gap:18px;grid-template-columns:repeat(4,minmax(0,1fr))}.game{display:flex;flex-direction:column;align-items:stretch;overflow:hidden;gap:4px;border:1px solid var(--line);padding:0 17px 15px;border-radius:11px;box-shadow:0 6px 15px #0002;position:relative}.game:hover,.day:hover,.stall:hover{transform:translateY(-3px);border-color:var(--gold)}.game .pics,.days .day:before{display:block;content:'';height:clamp(122px,11vw,160px);margin:0 -17px 12px;background:var(--food) center /cover}.game[data-v=pets] .pics{background-image:var(--pets)}.game[data-v=dojo] .pics{background-image:var(--dojo)}.game[data-v=album] .pics{background-image:var(--album)}.game b,.day b,.box h3,h2.where,.ttl{font:700 24px/1.2 Georgia,serif;letter-spacing:-.025em}.game .hz{color:var(--gold);font-size:16px;margin-bottom:5px}.game span{font-size:15px}.game .st{margin-top:auto;padding-top:14px;color:#ffd598;font-size:14px;display:flex;justify-content:space-between}.game .st:after{content:"→";font-size:20px;line-height:1}
 .lower{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px}.box{border:1px solid var(--line);border-radius:10px;background:transparent;padding:20px}.box h3{font-size:22px;color:var(--paper)}.box p{font-size:15px}.weak{grid-template-columns:1fr 1fr;gap:6px 24px}.weak .bar{height:4px}.weak button{border-radius:50%;width:36px;height:36px;color:var(--gold);border-color:#4c5f76}.weak button:hover{background:#364456}.weak div{font-size:14px}
-header,.list{padding:14px max(calc((100% - 1160px)/2),16px);background:#192a3b;border-bottom:1px solid var(--line)}.list{background:#132132}.ttl{color:var(--gold)}main{max-width:1192px;padding-block:24px}.days,.street{grid-template-columns:repeat(auto-fit,minmax(min(100%,238px),1fr));gap:18px}.day,.stall,.stage,.builder{border-radius:12px;border:1px solid var(--line)}.day{align-content:start;padding:18px}.days .day{display:flex;flex-direction:column;align-items:stretch;padding:0 17px 16px;overflow:hidden}.days .day:before{height:145px;background:var(--market) 98% 62%/160%}.days .day:first-child:before{background:var(--food) center/cover}.days .day:last-child:before{background:var(--market) center/cover}.days .day span:last-child{margin-top:auto;padding-top:12px}.lower .box:only-child{grid-column:1/-1}.lower .box:only-child p{margin-bottom:0;max-width:90ch}.stall{padding:16px;gap:10px}.art{max-width:260px;align-self:center;filter:drop-shadow(0 7px 5px #03060f55)}.stage,.stall{background:linear-gradient(180deg,#273b4d,var(--bg2) 74%)}.sign{width:100%}.stage .art{max-width:230px}.tag{border-radius:6px}.bubble,.say,.tip{border-radius:10px}.say:hover{background:#ffdd9e}.say{border-left:4px solid var(--gold);padding-block:14px}.bubble.me{background:#ffda99}.room{background:linear-gradient(180deg,#233648 0 55%,#82513c 55%);border-radius:12px}.room .win{border-color:#ba804f;background:linear-gradient(#182448,#495c89)}.modes{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+header,.list{padding:14px max(calc((100% - 1160px)/2),16px);background:#192a3b;border-bottom:1px solid var(--line)}.list{background:#132132}.ttl{color:var(--gold)}main{max-width:1192px;padding-block:24px}.days,.street{grid-template-columns:repeat(auto-fit,minmax(min(100%,238px),1fr));gap:18px}.day,.stall,.stage,.builder{border-radius:12px;border:1px solid var(--line)}.day{align-content:start;padding:18px}.days .day{display:flex;flex-direction:column;align-items:stretch;padding:0 17px 16px;overflow:hidden}.days .day:before{height:145px;background:url("assets/lunch-market.webp") center/cover}.days .day:first-child:before{background:var(--food) center/cover}.days .day:last-child:before{background:var(--market) center/cover}.days .day span:last-child{margin-top:auto;padding-top:12px}.lower .box:only-child{grid-column:1/-1}.lower .box:only-child p{margin-bottom:0;max-width:90ch}.stall{padding:16px;gap:10px}.art{max-width:260px;align-self:center;filter:drop-shadow(0 7px 5px #03060f55)}.stage,.stall{background:linear-gradient(180deg,#273b4d,var(--bg2) 74%)}.sign{width:100%}.stage .art{max-width:230px}.tag{border-radius:6px}.bubble,.say,.tip{border-radius:10px}.say:hover{background:#ffdd9e}.say{border-left:4px solid var(--gold);padding-block:14px}.bubble.me{background:#ffda99}.room{background:linear-gradient(180deg,#233648 0 55%,#82513c 55%);border-radius:12px}.room .win{border-color:#ba804f;background:linear-gradient(#182448,#495c89)}.modes{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
 @media(max-width:990px){.games{grid-template-columns:repeat(2,1fr)}.game .pics{height:165px}.lower{grid-template-columns:1fr}.hero-in{background-position:center,70% center}.hero-in>div{max-width:46%}.hero h1{font-size:42px}.hero p{font-size:15px}}
 @media(max-width:640px){.hero-in{display:block;background:linear-gradient(0deg,#0b1422 44%,transparent 78%),var(--market) 81% top/auto 58% no-repeat;padding:146px 16px 15px}.hero-in>div{max-width:none}.hero h1{font-size:37px;margin:0 0 6px}.hero .big{display:none}.hero p:last-child{margin-top:12px;gap:5px!important}.hero button,.tools button{font-size:13px;padding:6px 9px}.games{gap:10px;padding:14px 10px}.game{padding:0 10px 12px}.game .pics{margin:0 -10px 6px;height:28vw}.game b{font-size:19px}.game .hz{font-size:13px}.game span,.game .st{font-size:13px}.game .st{padding-top:6px}.game .st:after{display:none}.weak{grid-template-columns:1fr}.lower{padding-inline:10px}.days .day:before{height:100px}.days,.street{gap:12px}.stall{padding:10px}.stall .art{width:145px}.stage .art{max-width:135px}.ttl{font-size:20px}header,.list{padding:9px 12px}.stat b{font-size:19px}.stage{padding:10px}.bubble .py{font-size:19px}main{padding:12px}.scene{gap:12px}.say{padding:8px 12px}.acts{grid-template-columns:repeat(auto-fit,minmax(min(100%,157px),1fr))}}
 
-.modes .day:before{display:block;content:"";height:84px;background:linear-gradient(90deg,#1423330a,#14233333),var(--dojo) center/cover;border-radius:7px;margin-bottom:10px}.modes .day:nth-child(2):before{background-position:50% 10%}.modes .day:nth-child(3):before{background-position:50% 95%}.modes .day:nth-child(4):before{background-position:50% 70%}.modes .day span:last-child{color:var(--gold)}.modes .day span:empty{display:none}
+.game.reflex{grid-column:1/-1;flex-direction:row;align-items:center;gap:clamp(12px,2vw,26px);padding:0 15px 0 0;text-decoration:none}
+.reflex img{align-self:stretch;width:clamp(94px,29%,280px);object-fit:cover;height:auto;max-height:116px}
+.reflex div{padding-block:13px}
+.reflex .hz{white-space:nowrap}
+.reflex-note{display:block;margin-top:4px}
+.reflex:after{content:'→';margin-left:auto;color:var(--gold);font-size:24px}
+.reflex:focus-visible{outline:3px solid #22b7ed;outline-offset:3px}
+@media(max-width:640px){.reflex img{max-height:none}.reflex .hz{display:block;margin:3px 0 0}.reflex-note{display:none}}
+.motif{width:100%;height:78px;background:radial-gradient(ellipse at center,#345368,#102030);border-radius:8px;margin-bottom:8px;color:#ffca77}
+.motif .accent{stroke:#81edc1}
+.modes .day span:last-child{color:var(--gold)}.modes .day span:empty{display:none}
 /* illustrated cards, pet corner & picture words */
 .pic{border-radius:12px;overflow:hidden;background:#162535}
 .card-art{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit;border:1.5px solid rgba(255,243,223,.22);box-shadow:0 3px 10px rgba(0,0,0,.32)}
@@ -269,7 +278,19 @@ header,.list{padding:14px max(calc((100% - 1160px)/2),16px);background:#192a3b;b
 .deckbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .deckbar .deck-meta{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:2px}
 .deckbar .deck-meta b{color:var(--gold)}
-.deckbtn{min-height:34px;padding:4px 10px;font-size:13px;font-weight:700;border-radius:999px;background:rgba(255,243,223,.09);color:var(--paper);border:1px solid rgba(255,243,223,.2)}
+.deck-list{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.deck-toggle{display:none}
+@media(max-width:640px){
+ .deckbar{padding:6px 9px}
+ .deck-toggle{display:block;flex:none;min-width:44px;font-size:13px;padding:6px 10px;background:var(--gold)}
+ .deckbar .deck-meta{line-height:1.35;margin:0}
+ .deck-toggle[aria-expanded=true]::after{content:" ▴"}
+ .deck-toggle[aria-expanded=false]::after{content:" ▾"}
+ .deckbar:has([aria-expanded=false]) .deck-list{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;padding:4px}
+ .deck-list button{flex:none;max-width:100%}
+ .deckbar:has([aria-expanded=true]) .deck-list{display:grid;grid-template-columns:1fr 1fr}
+}
+.deckbtn{min-height:44px;padding:4px 10px;font-size:13px;font-weight:700;border-radius:999px;background:rgba(255,243,223,.09);color:var(--paper);border:1px solid rgba(255,243,223,.2)}
 .deckbtn:hover{border-color:var(--gold)}
 .deckbtn[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .photo{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;background:radial-gradient(circle at 50% 40%,#243a4f,#132030);border:2px solid var(--line);border-radius:18px;padding:22px;min-height:220px;color:var(--paper);overflow:hidden}
@@ -281,7 +302,7 @@ header,.list{padding:14px max(calc((100% - 1160px)/2),16px);background:#192a3b;b
 .tray-bar{width:min(100%,440px);height:10px;border-radius:999px;background:linear-gradient(90deg,#6e4028,#b57444,#6e4028);box-shadow:0 4px 12px rgba(0,0,0,.45)}
 .photo.photo-react{padding:24px;gap:20px}
 .photo .pic.react-card{width:min(28vh,190px);height:min(28vh,190px);border-radius:18px}
-@media(max-width:640px){.room{aspect-ratio:16/9;height:auto;min-height:190px}.react-stage{gap:12px;padding:14px}.react-stage .pic.react-card,.photo .pic.react-card{width:136px;height:136px}.stamp{font-size:15px;padding:8px 14px}.opts button .pic{width:88px;height:88px}.photo .pic.tray-card{width:96px;height:96px}.modes .day:before{height:54px}}
+@media(max-width:640px){.room{aspect-ratio:16/9;height:auto;min-height:190px}.react-stage{gap:12px;padding:14px}.react-stage .pic.react-card,.photo .pic.react-card{width:136px;height:136px}.stamp{font-size:15px;padding:8px 14px}.opts button .pic{width:88px;height:88px}.photo .pic.tray-card{width:96px;height:96px}.motif{height:60px}}
  /* beginner English glosses */
  .en{display:block;font-size:13px;font-weight:500;line-height:1.25;color:inherit;opacity:.82;letter-spacing:.01em;overflow-wrap:anywhere}
  .toks button,.built button{align-content:center;gap:1px}
@@ -324,13 +345,59 @@ function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t
 /* __ASSET_MAP_START__ */
 const ASSET_MAP={};
 /* __ASSET_MAP_END__ */
+const OFFLINE=Object.keys(ASSET_MAP).length>0;
 const assetUrl=p=>ASSET_MAP[p]||p;
-const VOCAB_ART=new Set("xiansheng chaogu nver qian re shengbing gou mai qiche naicha qishui gaoxing pijiu dache shuijiao huoche xiao cai kan pengyou shangdian leng shui feiji da qipaoshui cha yizi mao lvcha xiaxue zuo dianshi xie shuiguo he dianhua baba kele sudashui motuoche shu kaiche diannao mama xuesheng rinei yiyuan mifan ren yifu yisheng jia pingguo che dianying fandian kekoukele tongxue bingqilin chi piaoliang chuzuche ditie xuexiao chezhan laoshi gongjiaoche shufu qiyou xiaojie erzi xiayu zhuozi ting".split(' '));
-const cardArt=(id,cls='')=>!VOCAB_ART.has(id)&&typeof W!=='undefined'&&W[id]?`<span class="type-art${cls?' '+cls:''}" aria-label="${esc(W[id].en)}"><span class="type-mark">✦ HSK 1 · ${esc(W[id].en)} ✦</span><strong>${esc(W[id].hz)}</strong><small>${esc(W[id].py)}</small></span>`:`<img class="card-art${cls?' '+cls:''}" src="${assetUrl(`assets/vocab/${id}.webp`)}" alt="" loading="eager" decoding="async">`;
+const VOCAB_ART=new Set("xiansheng chaogu nver qian re shengbing gou mai qiche naicha qishui gaoxing pijiu dache shuijiao huoche xiao cai kan pengyou shangdian leng shui feiji da qipaoshui cha yizi mao lvcha xiaxue zuo dianshi xie shuiguo he dianhua baba kele sudashui motuoche shu kaiche diannao mama xuesheng rinei yiyuan mifan ren yifu yisheng jia pingguo che dianying fandian kekoukele tongxue bingqilin chi piaoliang chuzuche ditie xuexiao chezhan laoshi gongjiaoche shufu qiyou xiaojie erzi xiayu zhuozi ting hsk_chuan_7a7f hsk_daxue_59275b66 hsk_kai_5f00 hsk_kanbing_770b75c5 hsk_wanfan_665a996d hsk_zaofan_65e9996d hsk_dushu_8bfb4e66 hsk_gongsi_516c53f8 hsk_haizi_5b695b50 hsk_xiaoxuesheng_5c0f5b66751f hsk_zhongxuesheng_4e2d5b66751f hsk_daxuesheng_59275b66751f".split(' '));
+const quantities={
+ '零':0,'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9,'十':10,'百':100,'千':1000,
+ '两':'2 ×','半':'½','一半':'1 / 2','多':'•••','少':'•','几':'1–9?','多少':'#?','第':'#1'
+};
+const times={'点':'3:00','分':'3:05','分钟':'60″','小时':'60′','早':'06:00','晚':'23:00','岁':'age'};
+const dates={'号':'#15','日':'15','昨天':'−1','今天':'●','明天':'+1','去年':'−1','今年':'●','明年':'+1','年':'12×','月':'1/12','星期':'7','星期日':'7/7','星期天':'7/7'};
+const hasVisualCue=id=>{
+ const hz=W[id].hz;
+ return VOCAB_ART.has(id)||hz in quantities||hz in times||hz in dates;
+};
+const meaning=id=>({'元':'currency unit (formal)','块':'currency unit (spoken)','分':'minute on a clock / cent'})[W[id].hz]||W[id].en;
+function diagram(hz){
+ const num=quantities[hz],time=times[hz],date=dates[hz];
+ const ink='#163c40',red='#ae4326';
+ const label=(v,y,size)=>`<text x="50" y="${y}" fill="${ink}" font-size="${size}" font-weight="800" text-anchor="middle">${v}</text>`;
+ const dot=(x,y,r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${red}"/>`;
+ if(num!==undefined){
+  const count=hz==='多'?10:hz==='少'?2:num;
+  const dots=count>0&&count<=10?Array.from({length:count},(_,i)=>dot(50+15*(i%5-(Math.min(5,count-5*Math.floor(i/5))-1)/2),72+14*Math.floor(i/5))).join(''):'';
+  return label(num,dots?56:63,String(num).length>3?34:48)+dots;
+ }
+ if(time){
+  if(time==='age')return `<path d="M19 80V48H81V80M10 81H90M19 58q8 14 16 0q8 14 16 0q8 14 16 0q7 14 14 0" fill="#fff9ea" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>
+   <path d="M34 46V31m16 15V31m16 15V31" stroke="${red}" stroke-width="5"/>`+[34,50,66].map(x=>dot(x,21)).join('');
+  const [h,m]=time.includes(':')?time.split(':').map(Number):[12,0];
+  const hand=(deg,len,color)=>`<path d="M50 37v-${len}" stroke="${color}" stroke-width="4" stroke-linecap="round" transform="rotate(${deg} 50 37)"/>`;
+  return `<circle cx="50" cy="37" r="30" fill="#fffbef" stroke="${ink}" stroke-width="4"/>`+
+    hand(h*30+m/2,16,ink)+hand(m*6,24,red)+dot(50,37,3)+label(time,93,22);
+ }
+ if(date){
+  const year=hz.endsWith('年'),week=hz.startsWith('星期');
+  const marks=year?12:week?7:3;
+  const sunday=hz==='星期日'||hz==='星期天';
+  const symbol=hz==='星期日'?'<path d="M66 60l12-12 4 4-12 12-6 2z" fill="#ae4326"/>':
+   hz==='星期天'?'<path d="M65 55h4l6-5v14l-6-5h-4zM79 52q5 5 0 10" stroke="#ae4326" fill="none" stroke-width="3"/>':'';
+  return `<rect x="6" y="16" width="88" height="76" rx="10" fill="#fff9ea" stroke="${ink}" stroke-width="4"/>
+   <path d="M8 33h84M28 8v14M72 8v14" stroke="${red}" stroke-width="6" stroke-linecap="round"/>`+
+   (sunday?`<g transform="translate(-12 0)">${label(date,66,26)}</g>${symbol}`:label(date,68,33))+Array.from({length:marks},(_,i)=>dot(50+(i-(marks-1)/2)*Math.min(16,70/marks),81,marks>7?2:3)).join('');
+ }
+ return '';
+}
+function cardArt(id){
+ if(VOCAB_ART.has(id))return `<img class="card-art" src="${assetUrl(`assets/vocab/${id}.webp`)}" alt="" loading="eager" decoding="async">`;
+ const svg=diagram(W[id].hz);
+ return `<span class="cue-art">${svg?`<svg aria-hidden="true" viewBox="0 0 100 100">${svg}</svg>`:`<strong>${O.eng?esc(meaning(id)):'?'}</strong>`}</span>`;
+}
 const sceneArt=(id,cls='')=>`<img class="scene-art${cls?' '+cls:''}" src="${assetUrl(`assets/scenes/${id}.webp`)}" alt="" loading="eager" decoding="async">`;
 function picHtml(id,cls=''){return `<span class="pic${cls?' '+cls:''}">${cardArt(id)}</span>`}
 
-/* ================= vocabulary (notes + HSK 1, 75 words) ================= */
+/* ================= vocabulary (notes + HSK 1) ================= */
 const MW={ge:{hz:'个',py:'gè',en:'piece',t:4},bei:{hz:'杯',py:'bēi',en:'cup / glass',t:1},ping:{hz:'瓶',py:'píng',en:'bottle',t:2},wan:{hz:'碗',py:'wǎn',en:'bowl',t:3}};
 const W={
  // Starter, Drinks, Pets & Charts (15)
@@ -495,7 +562,7 @@ const W={
  hsk_hanzi_6c495b57:{hz:'汉字',py:'Hànzì',en:'Chinese characters'}
 };
 const HSK1_IDS={numbers:["hsk_ba_516b","hsk_er_4e8c","hsk_jiu_4e5d","hsk_ling_96f6","hsk_liu_516d","hsk_qi_4e03","hsk_san_4e09","hsk_shi_5341","hsk_si_56db","hsk_wu_4e94","hsk_bai_767e","hsk_ban_534a","hsk_di_7b2c","hsk_dian_70b9","hsk_duoshao_591a5c11","hsk_fen_5206","hsk_fenzhong_5206949f","hsk_gui_8d35","hsk_hao_53f7","hsk_ji_51e0","hsk_kuai_5757","hsk_liang_4e24","hsk_pianyi_4fbf5b9c","hsk_qian_5343","hsk_sui_5c81","hsk_xiaoshi_5c0f65f6","hsk_yi_4e00","hsk_yiban_4e00534a","hsk_yuan_5143"],calendar:["hsk_jinnian_4eca5e74","hsk_jintian_4eca5929","hsk_mingnian_660e5e74","hsk_mingtian_660e5929","hsk_nian_5e74","hsk_qunian_53bb5e74","hsk_ri_65e5","hsk_xingqi_661f671f","hsk_xingqiri_661f671f65e5","hsk_xingqitian_661f671f5929","hsk_yue_6708","hsk_zuotian_66285929"],people:["hsk_dajia_59275bb6","hsk_daxuesheng_59275b66751f","hsk_didi_5f1f5f1f","erzi","hsk_gege_54e554e5","hsk_haizi_5b695b50","hsk_jiejie_59d059d0","hsk_meimei_59b959b9","hsk_nan_7537","hsk_nanpengyou_7537670b53cb","hsk_nu_5973","nver","hsk_nupengyou_5973670b53cb","hsk_nushi_597358eb","ren","tongxue","xiansheng","hsk_xiaopengyou_5c0f670b53cb","hsk_xiaoxuesheng_5c0f5b66751f","hsk_zhongxuesheng_4e2d5b66751f"],adjectives:["da","hsk_mang_5fd9","re","xiao","hsk_xin_65b0","hsk_dui_5bf9","hsk_duo_591a","hsk_hao_597d","hsk_haochi_597d5403","hsk_haokan_597d770b","hsk_haoting_597d542c","hsk_haowanr_597d73a9513f","hsk_shao_5c11","hsk_wan_665a","hsk_zao_65e9","hsk_zhen_771f"]};
-Object.keys(W).forEach(id=>{W[id].pic=cardArt(id)});
+
 const MARKET_ITEMS=['shui','pijiu','qishui','kele','naicha','lvcha','qipaoshui','sudashui','mifan','bingqilin'];
 const PH={
  nihao:['你好','nǐ hǎo','hello'],yaoshenme:['要什么？','yào shénme?','what would you like?'],
@@ -621,7 +688,11 @@ function renderHub(){
   <p>Order breakfast, meet the pets or practice by ear. Words you miss come back more often.</p>
   <p style="display:flex;flex-wrap:wrap;gap:8px">${appBtn}<button class="ghost" data-act="hz" aria-pressed="${O.hz}">汉字 ${O.hz?'shown':'hidden'}</button><button class="ghost" data-act="eng" aria-pressed="${O.eng}" title="Show English translations (turn off for Chinese-only immersion)">English ${O.eng?'on':'off'}</button><button class="ghost" data-act="slow" aria-pressed="${O.slow}">Slow voice</button></p>
  </div></div></section>
- <section class="games">${GAMES.map(g=>`<button class="game" data-act="open" data-v="${g.id}"><span class="pics" aria-hidden="true"></span><b>${g.name}</b><span class="hz">${g.hz} · ${g.py}</span><span>${g.txt}</span><span class="st">${gameStat(g.id)}</span></button>`).join('')}</section>
+ <section class="games">${GAMES.map(g=>`<button class="game" data-act="open" data-v="${g.id}"><span class="pics" aria-hidden="true"></span><b>${g.name}</b><span class="hz">${g.hz} · ${g.py}</span><span>${g.txt}</span><span class="st">${gameStat(g.id)}</span></button>`).join('')}
+ ${OFFLINE?'':`<a class="game reflex" href="pattern-reflex.html">
+  <img src="assets/pattern-reflex/study-room.webp" alt="">
+  <div><b>Pattern Reflex</b><span class="hz" lang="zh"> · 句型反应</span><span class="reflex-note">Practice Mandarin sentence patterns.</span></div>
+ </a>`}</section>
  <section class="lower">
   <div class="box"><h3>Words to review</h3><p style="margin:0 0 8px;color:var(--muted)">Tap to listen. Longer bars mean more practice in upcoming rounds.</p>
    <div class="weak">${weak.map(k=>`<div><button class="ghost" data-act="hear" data-v="${esc(WEAK[k][1])}" aria-label="Hear ${esc(WEAK[k][0])}">▶</button><span style="flex:1">${esc(WEAK[k][0])}</span><span class="bar" style="width:${Math.round(w(k)/mx*80)}px"></span></div>`).join('')}</div></div>
@@ -1020,6 +1091,17 @@ function endPets(){
 
 /* ================= NUMBER DOJO ================= */
 let D=null;
+const drillIcons={
+ arith10:'<circle cx="41" cy="40" r="22"/><path d="M31 40h20M41 30v20"/><g class="accent"><circle cx="99" cy="40" r="22"/><path d="M89 40h20"/></g>',
+ arith20:'<path d="M20 53h100M20 47v12M70 47v12M120 47v12"/><path class="accent" d="M20 44a25 25 0 0 1 50 0 25 25 0 0 1 50 0l-9-7m9 7 6-10"/>',
+ big:'<path d="M28 62V48h18v14m12 0V34h18v28m12 0V16h18v46M18 62h100"/><path class="accent" d="M24 35l44-20m-14-3 14 3-6 13"/>',
+ pairs:'<path d="M18 35v10m10-19v28m10-38v48m10-39v30m10-20v10"/><path class="accent" d="M82 35v10m10-30v50m10-38v26m10-31v36m10-23v10"/>',
+ hskNumbers:'<rect x="25" y="11" width="90" height="58" rx="5"/><path stroke-width="2" d="M42 12v56m19 0V12m18 0v56m19 0V12M26 35h88"/><path class="accent" stroke-width="9" d="M39 22h6m13 4h6m12-5h6m13 5h6M39 46h6m13 12h6m12-11h6m13 8h6"/>',
+ hskPrices:'<circle cx="52" cy="35" r="25"/><path d="M45 28h14v14H45z"/><g class="accent"><path d="M80 21a25 25 0 1 1-14 38"/><path d="M84 39h14v14H84z"/></g>',
+ hskClock:'<circle cx="70" cy="40" r="30"/><path d="M70 12v4m0 48v4M42 40h4m48 0h4"/><path class="accent" d="M70 23v17l14 8"/>',
+ hskCalendar:'<rect x="36" y="16" width="68" height="51" rx="6"/><path d="M36 30h68M52 10v12m36-12v12"/><path class="accent" stroke-width="6" d="M51 42h2m16 0h2m16 0h2M51 55h2m16 0h2m13-1 4 4 7-9"/>'
+};
+const drillIcon=k=>`<svg class="motif" aria-hidden="true" viewBox="0 0 140 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${drillIcons[k]}</svg>`;
 const DM={
  arith10:{name:'Plus & minus to 10',hz:'加减',txt:'sān … jiā … sì. Answers 0–10, zero included. Like your ChatGPT drill, but the game keeps score.'},
  arith20:{name:'Up to 20',hz:'二十以内',txt:'Operands and answers up to 20: shí\'èr jiǎn wǔ.'},
@@ -1077,7 +1159,7 @@ const optFace=o=>o==='cup'?`${picHtml('shui')}<span>× 1</span>`:o==='cup2'?`${p
 function renderDojo(){
  if(!D){return topbar('Number Dojo','数字道场')+`<main><h2 class="where">Pick a drill <small>Ten questions each. Listening only; say the answer out loud, then tap it.</small></h2>
  ${hasVoice()?'':'<p class="tip">No Chinese voice on this device, so the questions will show pinyin instead of speaking.</p>'}
- <div class="modes">${Object.entries(DM).map(([k,m])=>`<button class="day" data-act="dmode" data-v="${k}"><b>${m.name}</b><span class="hz" style="color:var(--gold)">${m.hz}</span><span>${m.txt}</span><span style="color:var(--gold)">${PROG.dojo[k]!=null?`Best ${PROG.dojo[k]}/10 first try`:''}</span></button>`).join('')}</div></main>`}
+ <div class="modes">${Object.entries(DM).map(([k,m])=>`<button class="day" data-act="dmode" data-v="${k}">${drillIcon(k)}<b>${m.name}</b><span class="hz" style="color:var(--gold)">${m.hz}</span><span>${m.txt}</span><span style="color:var(--gold)">${PROG.dojo[k]!=null?`Best ${PROG.dojo[k]}/10 first try`:''}</span></button>`).join('')}</div></main>`}
  document.body.classList.toggle('hide-hz',!O.hz);
  const q=D.q,showPy=D.hint||D.done||!hasVoice();
  const right=`<div class="score"><span>Question <b>${D.i+1}</b>/${D.n}</span><span>First try <b>${D.first}</b></span></div>`;
@@ -1276,22 +1358,28 @@ function nextAlbum(){
  if(t==='hsk')q=hskSentQ(dk);
  else if(t==='sent')q=sentenceQ(dk.sent);
  else{
-  const fresh=dk.ids.filter(x=>!A.used.has(x));
-  const pool=fresh.length?fresh:dk.ids;
+  // A meaning-only cue needs either translations or a working voice.
+  const eligible=O.eng||hasVoice()?dk.ids:dk.ids.filter(hasVisualCue);
+  const fresh=eligible.filter(x=>!A.used.has(x));
+  const pool=fresh.length?fresh:eligible;
   const id=pickW(pool.map(x=>[x,1+(WT[x]||1)*.8]));
   A.used.add(id);
-  q={kind:t,id,opts:shuffle([id,...confusers(id,3,dk.ids)]),keys:[id]};
+  const listen=hasVoice()&&(t==='hear'||(!O.eng&&!hasVisualCue(id)));
+  q={kind:listen?'hear':'see',id,opts:shuffle([id,...confusers(id,3,dk.ids)]),keys:[id]};
  }
  A.q=q;A.done=false;A.picked=[];A.tries=0;A.peek=false;
- if(t==='hear')setTimeout(()=>{if(A&&A.q===q&&!A.done&&SCREEN==='album')say(W[q.id].hz)},300);
+ if(q.kind==='hear'&&hasVoice())setTimeout(()=>{if(A&&A.q===q&&!A.done&&SCREEN==='album')say(W[q.id].hz)},300);
  if(q.hear)setTimeout(()=>{if(A&&A.q===q&&!A.done&&SCREEN==='album')say(q.right.hz)},300);
 }
 function renderAlbum(){
  if(!A)return '';
  document.body.classList.toggle('hide-hz',!O.hz);
  const q=A.q,dk=getDeck(A.deck);
- const mastered=dk.ids.filter(id=>(PROG.seen[id]||0)>0).length;
- const deckBar=`<div class="deckbar"><div class="deck-meta"><span>Deck: <b>${dk.name}</b> (${dk.ids.length} cards)</span><span><b>${mastered}/${dk.ids.length}</b> mastered</span></div>${DECKS.map(d=>`<button class="deckbtn" data-act="adeck" data-v="${d.id}" aria-pressed="${d.id===dk.id}">${d.name} (${d.ids.length})</button>`).join('')}</div><details class="box"><summary>Notebook · Search all ${ALB.length} words</summary><input class="notebook-search" type="search" placeholder="Search 汉字, pinyin or English" aria-label="Search Notebook"><div class="notebook-list">${ALB.map(id=>`<button data-act="hear" data-v="${esc(W[id].hz)}" data-search="${esc([W[id].hz,W[id].py,W[id].en].join(' ').toLowerCase())}">${picHtml(id)}${hzSpan(W[id].hz)}<span>${esc(W[id].py)} · ${esc(W[id].en)}</span></button>`).join('')}</div></details>`;
+ const mastered=d=>d.ids.filter(id=>(PROG.seen[id]||0)>0).length;
+ const deckBar=`<div class="deckbar"><div class="deck-meta"><span>Deck: <b>${dk.name}</b> (${dk.ids.length} cards)</span><span><b>${mastered(dk)}/${dk.ids.length}</b> mastered</span>
+ <button class="deck-toggle" data-act="adecks" aria-controls="deck-list" aria-expanded="false">Decks</button></div>
+ <div class="deck-list" id="deck-list">${DECKS.map(d=>`<button class="deckbtn" data-act="adeck" data-v="${d.id}" aria-pressed="${d.id===dk.id}">${d.name} · ${mastered(d)}/${d.ids.length}</button>`).join('')}</div></div>
+ <details class="box"><summary>Notebook · Search all ${ALB.length} words</summary><input class="notebook-search" type="search" placeholder="Search 汉字, pinyin or English" aria-label="Search Notebook"><div class="notebook-list">${ALB.map(id=>`<button data-act="hear" data-v="${esc(W[id].hz)}" data-search="${esc([W[id].hz,W[id].py,W[id].en].join(' ').toLowerCase())}">${hasVisualCue(id)?picHtml(id):'<span class="pic" aria-hidden="true">▶</span>'}${hzSpan(W[id].hz)}<span>${esc(W[id].py)}${O.eng?' · '+esc(W[id].en):''}</span></button>`).join('')}</div></details>`;
  const right=`<div class="score"><span>Card <b>${A.i+1}</b>/${A.n}</span><span>Score <b>${A.score}</b></span><span>Streak <b>${A.streak}</b></span></div>`;
  // English on choices: after the card ends, on peek / study mode, or on a choice you already tried
  const showEn=k=>O.eng&&(A.done||A.peek||O.peek||A.picked.includes(k));
@@ -1301,15 +1389,23 @@ function renderAlbum(){
  const studyBtn=O.eng&&q.kind!=='hear'?`<button class="ghost peek-btn" data-act="astudy" aria-pressed="${!!O.peek}" title="Keep English visible on every choice while you learn a deck">Show EN on choices: ${O.peek?'on':'off'}</button>`:'';
  const peekBar=btn=>btn||studyBtn?`<div class="peek-bar">${btn}${studyBtn}</div>`:'';
  let body='',answer='';
- if(q.kind==='see'){
-  body=`<div class="photo"><span class="cap-wrap">${picHtml(q.id)}${O.eng?`<span class="photo-cap">${esc(W[q.id].en)}</span>`:''}</span></div><p class="prompt">What is this?${O.eng?` <small class="cue">Pick the Chinese word for “${esc(W[q.id].en)}”.</small>`:''}</p>
-  ${peekBar(peekBtn('Peek English'))}
-  <div class="opts">${q.opts.map(o=>`<button data-act="aans" data-v="${o}" class="${cls(o===q.id,o)}" ${A.done?'disabled':''}><span class="py">${W[o].py}</span>${hzSpan(W[o].hz)}${showEn(o)?enSpan(W[o].en):''}</button>`).join('')}</div>`;
+ // With English hidden, never offer a row of indistinguishable abstract cards.
+ const listenForWord=q.kind==='hear'&&(!hasVoice()||(!O.eng&&!q.opts.every(hasVisualCue)));
+ const needsClue=q.kind!=='sent'&&!A.done&&!O.eng&&!hasVoice()&&!hasVisualCue(q.id);
+ if(q.kind==='see'||listenForWord){
+  const audio=hasVoice()&&(listenForWord||(!O.eng&&!hasVisualCue(q.id)));
+  const caption=O.eng&&hasVisualCue(q.id)?`<span class="photo-cap">${esc(meaning(q.id))}</span>`:'';
+  const cue=audio?'<div class="ear"><button class="play" data-act="ahear">▶ Listen</button></div>':
+   needsClue?'<div class="ear">No Mandarin voice available.<button data-act="eng">Turn on English for this clue</button></div>':
+   `<div class="photo"><span class="cap-wrap">${picHtml(q.id)}${caption}</span></div>`;
+  body=needsClue?cue:`${cue}<p class="prompt">${audio?'Which word did you hear?':'Choose the matching word.'}</p>
+  ${q.kind==='see'?peekBar(peekBtn('Peek English')):''}
+  <div class="opts">${q.opts.map(o=>`<button data-act="aans" data-v="${o}" class="${cls(o===q.id,o)}" ${A.done?'disabled':''}><span class="py">${W[o].py}</span>${hzSpan(W[o].hz)}${showEn(o)?enSpan(meaning(o)):''}</button>`).join('')}</div>`;
  }else if(q.kind==='hear'){
-  const reveal=A.done||!hasVoice()||A.peek;
-  body=`<div class="ear"><button class="play" data-act="ahear">▶ Listen</button>${reveal?`<div class="shown">${W[q.id].py}</div>${hzSpan(W[q.id].hz)}`:''}${A.done&&O.eng?`<div class="en-line">${esc(W[q.id].en)}</div>`:''}${A.peek&&!A.done?'<small class="cue">Pinyin peeked: now match it to a picture.</small>':''}</div><p class="prompt">Tap the picture you heard.</p>
+  const reveal=A.done||A.peek;
+  body=`<div class="ear">${hasVoice()?'<button class="play" data-act="ahear">▶ Listen</button>':''}${reveal?`<div class="shown">${W[q.id].py}</div>${hzSpan(W[q.id].hz)}`:''}${A.done&&O.eng?`<div class="en-line">${esc(W[q.id].en)}</div>`:''}</div><p class="prompt">Choose the matching picture or meaning.</p>
   ${peekBar(peekBtn('Peek pinyin'))}
-  <div class="opts">${q.opts.map(o=>{const sh=A.done||A.picked.includes(o);return `<button data-act="aans" data-v="${o}" aria-label="picture${O.eng?' '+esc(W[o].en):''}${sh?' '+esc(W[o].py):''}" class="${cls(o===q.id,o)}" ${A.done?'disabled':''}>${picHtml(o)}${sh?`<span class="py">${W[o].py}</span>${hzSpan(W[o].hz)}`:''}${O.eng?enSpan(W[o].en):''}</button>`}).join('')}</div>`;
+  <div class="opts">${q.opts.map(o=>{const sh=A.done||A.picked.includes(o);return `<button data-act="aans" data-v="${o}" class="${cls(o===q.id,o)}" ${A.done?'disabled':''}>${hasVisualCue(o)?picHtml(o):''}${sh?`<span class="py">${W[o].py}</span>${hzSpan(W[o].hz)}`:''}${O.eng?enSpan(meaning(o)):''}</button>`}).join('')}</div>`;
  }else if(q.stype==='hsk'){
   body=hskSentBody(q,cls);
  }else{
@@ -1326,7 +1422,12 @@ function renderAlbum(){
 }
 function albumAct(a,v){
  if(!A)return;
- if(a==='adeck'){newAlbum(v);return}
+ if(a==='adecks'){
+  const toggle=$('.deck-toggle');
+  toggle.setAttribute('aria-expanded',toggle.getAttribute('aria-expanded')!=='true');
+  return
+ }
+ if(a==='adeck'){newAlbum(v);window.scrollTo(0,0);return}
  const q=A.q,word=()=>q.kind==='sent'?q.right.hz:W[q.id].hz;
  const enOf=()=>q.kind==='sent'?q.right.en:W[q.id].en;
  if(a==='ahear'){say(word());return}

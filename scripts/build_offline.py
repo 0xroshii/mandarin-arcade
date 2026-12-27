@@ -3,7 +3,8 @@
 
 Reads index.html, base64-encodes every WebP under assets/vocab/ and assets/scenes/
 into the preloaded ASSET_MAP JS object (and replaces any literal asset paths),
-and writes the standalone HTML file to dist/mandarin-arcade-offline.html by default
+inlines the lunch panorama in CSS, and writes dist/mandarin-arcade.html
+and the test-compatible dist/mandarin-arcade-offline.html by default
 (publishing to the Obsidian Games folder requires an explicit --output).
 """
 
@@ -20,7 +21,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SOURCE = REPO_ROOT / "index.html"
 DEFAULT_ASSETS = REPO_ROOT / "assets"
 # Stage in the repo by default; publishing to the vault must be explicit (--output .../Games/mandarin-arcade.html).
-DEFAULT_OUTPUT = REPO_ROOT / "dist" / "mandarin-arcade-offline.html"
+DEFAULT_OUTPUT = REPO_ROOT / "dist" / "mandarin-arcade.html"
+TEST_OUTPUT = REPO_ROOT / "dist" / "mandarin-arcade-offline.html"
 
 EXPECTED_SCENES = [
     "pet-near-cat",
@@ -89,7 +91,7 @@ def build_offline(
     asset_map, vocab_count, scene_count = collect_assets(assets_dir)
 
     expected_vocab = extract_expected_vocab_ids(html)
-    # Typographic cards are intentional for entries without supplied WebP art.
+    # Diagrams and meaning cues are intentional for entries without WebP art.
     # Only the art-backed IDs listed in the source should require a file.
     art_ids_match = re.search(r'const VOCAB_ART=new Set\("([a-z0-9_ ]+)"\.split\(\' \'\)\)', html)
     art_ids = art_ids_match.group(1).split() if art_ids_match else expected_vocab
@@ -113,6 +115,10 @@ def build_offline(
             + ", ".join(missing_scenes),
             file=sys.stderr,
         )
+    lunch = assets_dir / "lunch-market.webp"
+    if not lunch.is_file():
+        print(f"ERROR: missing panorama: {lunch}", file=sys.stderr)
+        return 2
     if strict and (missing_vocab or missing_scenes):
         print("ERROR: --strict enabled and assets are missing.", file=sys.stderr)
         return 2
@@ -124,6 +130,7 @@ def build_offline(
         return asset_map.get(key, key)
 
     bundled = LITERAL_ASSET_RE.sub(_replace_literal, html)
+    bundled = bundled.replace("assets/lunch-market.webp", encode_file(lunch, "image/webp"))
     bundled = re.sub(r'^\s*<link rel="manifest" href="manifest\.webmanifest">\s*\n', '', bundled, count=1, flags=re.MULTILINE)
 
     # Inline favicon/apple-touch-icon if icon.png sits next to index.html
@@ -156,7 +163,7 @@ def build_offline(
     size_mb = output.stat().st_size / (1024 * 1024)
     print(
         f"Built offline bundle: {output} ({size_mb:.2f} MB) | "
-        f"vocab={vocab_count}/{len(expected_vocab)} scenes={scene_count}/{len(EXPECTED_SCENES)}"
+        f"vocab={vocab_count}/{len(expected_vocab)} scenes={scene_count}/{len(EXPECTED_SCENES)} lunch=1"
     )
     return 0
 
@@ -165,10 +172,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Bundle Mandarin Arcade for offline play.")
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--assets", type=Path, default=DEFAULT_ASSETS)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--output", type=Path, help="Write only this file instead of both default paths")
     parser.add_argument("--strict", action="store_true", help="Fail if any expected WebP is missing")
     args = parser.parse_args()
-    return build_offline(args.source, args.assets, args.output, strict=args.strict)
+    result = build_offline(args.source, args.assets, args.output or DEFAULT_OUTPUT, strict=args.strict)
+    if result == 0 and args.output is None:
+        TEST_OUTPUT.write_bytes(DEFAULT_OUTPUT.read_bytes())
+        print(f"Staged identical test build: {TEST_OUTPUT}")
+    return result
 
 
 if __name__ == "__main__":
