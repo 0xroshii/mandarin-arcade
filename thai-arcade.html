@@ -277,7 +277,8 @@ function num(n){
 }
 
 /* ================= settings, progress, weak-spot weights ================= */
-const O={th:true,eng:true,slow:false};
+const O={th:true,eng:true,slow:false,spd:0.5};
+const SPEEDS=[[0.5,'2x time'],[1,'1x'],[1.5,'1.5x'],[2,'2x']];   // Night Market clock presets: shift length = day length / spd
 let PROG={stars:[0,0,0],dojo:{},fam:0,plays:0};
 const WEAK={
  krap:['kráp ครับ at the end','ครับ'],chan:['pǒm ผม, not chǎn ฉัน','ผม'],order:['thing + number + classifier','ชาเย็นสองแก้วครับ'],
@@ -290,6 +291,7 @@ let WT={krap:2,order:2,cl:2,yii:2,sisip:3,etjet:3,hasip:3};
 try{
  const p=JSON.parse(localStorage.getItem('thm-progress')||'null');if(p)PROG=Object.assign(PROG,p);
  const o=JSON.parse(localStorage.getItem('thm-opts')||'null');if(o)Object.assign(O,o);
+ if(!SPEEDS.some(x=>x[0]===O.spd))O.spd=0.5;
  const w=JSON.parse(localStorage.getItem('thm-weights')||'null');if(w)Object.assign(WT,w);
 }catch(e){}
 const save=()=>{try{localStorage.setItem('thm-progress',JSON.stringify(PROG));localStorage.setItem('thm-opts',JSON.stringify(O));localStorage.setItem('thm-weights',JSON.stringify(WT))}catch(e){}};
@@ -437,11 +439,14 @@ function newDay(d,seed){
  const slack=d===0?Math.max(40,Math.ceil(cheapest*.5)):d===1?Math.max(20,Math.round(cheapest*.2)):Math.max(15,Math.round(cheapest*.1));
  const budget=Math.ceil((cheapest+slack)/10)*10;
  const cls=Object.keys(CL).filter(k=>stalls.some(s=>s.sells.some(x=>W[x.id].cl.includes(k))));
- S={day:d,seed,list,stalls,cls,cheapest,budget,wallet:budget,clock:D.start,close:D.start+D.len,at:null,phase:'menu',line:null,me:null,reveal:false,tip:null,order:null,b:null,orders:0,
+ S={day:d,seed,list,stalls,cls,cheapest,budget,wallet:budget,clock:D.start,close:D.start+shiftLen(d,O.spd),spd:O.spd,at:null,phase:'menu',line:null,me:null,reveal:false,tip:null,order:null,b:null,orders:0,
   miscountAt:d===2?Math.floor(R()*2):-1,words:new Set(['sawatdii','raparai','ao','kho','krap','taorai','baat','la','khopkhun','bpaigon']),mist:[],buys:[],caught:0,over:false,paused:false};
  SCREEN='market';closeOv();render();window.scrollTo(0,0);
 }
 const DD=()=>DAYS[S.day];
+const shiftLen=(d,spd)=>Math.ceil(DAYS[d].len/spd/5)*5;
+const spdLabel=spd=>SPEEDS.find(x=>x[0]===spd)[1];
+function speedBtn(){return `<button data-act="spd" aria-label="Timer speed: ${spdLabel(O.spd)}. Press to change">Timer Speed: ${spdLabel(O.spd)}</button>`}
 const ST=()=>S.stalls[S.at];
 const unitAt=(st,id)=>st.sells.find(s=>s.id===id).price;
 const spend=m=>{S.clock+=m};
@@ -471,8 +476,8 @@ function art(st){
  <path d="M93 88q7 6 14 0" stroke="#2b140e" stroke-width="2.2" fill="none" stroke-linecap="round"/>${base}</svg>`;
 }
 function renderMarketMenu(){
- return `${topbar('Night Market','ตลาด')}<main><h2 class="where">Pick a day <small>The family's shopping list, the family's money, vendors who only speak Thai.</small></h2>
- <div class="days">${DAYS.map((d,i)=>`<button class="day" data-act="start" data-v="${i}"><b>Day ${i+1} · ${d.name}</b><span style="color:var(--gold)">${d.r} ${thSpan(d.th)}</span><span>${d.blurb}</span><span style="color:var(--gold)">${'★'.repeat(PROG.stars[i])}${'☆'.repeat(3-PROG.stars[i])}</span></button>`).join('')}</div>
+ return `${topbar('Night Market','ตลาด',`<span class="tools">${speedBtn()}</span>`)}<main><h2 class="where">Pick a day <small>The family's shopping list, the family's money, vendors who only speak Thai.</small></h2>
+ <div class="days">${DAYS.map((d,i)=>`<button class="day" data-act="start" data-v="${i}"><b>Day ${i+1} · ${d.name}</b><span style="color:var(--gold)">${d.r} ${thSpan(d.th)}</span><span>${d.blurb}</span><span>${shiftLen(i,O.spd)} min shift</span><span style="color:var(--gold)">${'★'.repeat(PROG.stars[i])}${'☆'.repeat(3-PROG.stars[i])}</span></button>`).join('')}</div>
  <div class="lower" style="padding:16px 0 0"><div class="box"><h3>How the street works</h3><p>Ask <b>… tâo-rài kráp?</b> (how much?). Order with <b>ao</b> or <b>kɔ̌ɔ</b>, then the thing, the number and its classifier, and end with <b>kráp</b>: <b>Ao chaa yen sɔ̌ɔng gɛ̂ɛo kráp</b> = "iced tea, two glasses". Pay the <b>táng-mòt … bàat</b> you hear, and say <b>kít pìt rʉ̌ʉ-bplàao kráp?</b> when the sum is wrong.</p>
  <p style="margin-bottom:0">Food prices are usually fixed. A cart that quoted you more than the going rate may knock some off if you ask (<b>lót dâai mǎi kráp?</b>); shops don't, and nobody haggles over a 10-baht skewer.</p></div></div></main>`;
 }
@@ -480,7 +485,7 @@ function renderMarket(){
  if(!S)return renderMarketMenu();
  const d=DD();
  const right=`<div class="stats"><span class="stat"><b>${fmt(S.clock)}</b><small>closes ${fmt(S.close)} · ${Math.max(0,S.close-S.clock)} min left</small></span><span class="stat"><b>฿${S.wallet}</b><small>family money: ฿${S.budget}</small></span>
- <span class="tools"><button data-act="book">Notebook${S.day===2?' (2 min)':''}</button><button data-act="pause">Pause</button></span></div>`;
+ <span class="tools">${speedBtn()}<button data-act="book">Notebook${S.day===2?' (2 min)':''}</button><button data-act="pause">Pause</button></span></div>`;
  const list=`<div class="list"><span class="lbl">Shopping list</span>`+S.list.map(l=>{const it=W[l.id];
   return `<span class="li ${l.got>=l.need?'done':''}">${picHtml(l.id)}<span>${l.need} ×${O.eng?' '+it.en:''}${S.day===0?` · <b>${it.r}</b>`:''} — ${Math.min(l.got,l.need)}/${l.need}</span></span>`}).join('')+`</div>`;
  return topbar(`Day ${S.day+1} · ${d.name}`,d.th,right)+list+`<main>${S.at===null?streetView():stallView()}</main>`;
@@ -846,6 +851,9 @@ function act(a,v){
  if(a==='th'){O.th=!O.th;save();render();return}
  if(a==='eng'){O.eng=!O.eng;save();render();return}
  if(a==='slow'){O.slow=!O.slow;save();render();return}
+ if(a==='spd'){O.spd=SPEEDS[(SPEEDS.findIndex(x=>x[0]===O.spd)+1)%SPEEDS.length][0];
+  if(S&&!S.over){const rem=Math.max(0,S.close-S.clock);S.close=S.clock+(rem?Math.max(1,Math.round(rem*S.spd/O.spd)):0);S.spd=O.spd}
+  save();render();return}
  if(a==='hub'){closeOv();S=null;D=null;F=null;SCREEN='hub';render();window.scrollTo(0,0);return}
  if(a==='install'&&desk?.install){desk.install.request().then(r=>{if(r==='installed')appState='installed';render()},()=>{});return}
  if(a==='openapp'&&desk?.install?.open){desk.install.open().catch(()=>{});return}
